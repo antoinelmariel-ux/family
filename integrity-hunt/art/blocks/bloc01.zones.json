@@ -1,0 +1,153 @@
+{
+  "bloc": "01",
+  "origine_master": [
+    0,
+    0
+  ],
+  "taille": [
+    2600,
+    1540
+  ],
+  "zones": {
+    "h-vent": {
+      "type": "humour",
+      "label": "Une feuille emportée par le vent",
+      "bbox": [
+        1072,
+        10,
+        280,
+        264
+      ]
+    },
+    "h-imprimante": {
+      "type": "ambiance",
+      "label": "Bourrage d'imprimante",
+      "bbox": [
+        475,
+        480,
+        195,
+        246
+      ]
+    },
+    "h-cafes": {
+      "type": "humour",
+      "label": "Beaucoup trop de cafés",
+      "bbox": [
+        595,
+        652,
+        128,
+        236
+      ]
+    },
+    "s01": {
+      "type": "risque",
+      "label": "Le cadeau du fournisseur",
+      "bbox": [
+        840,
+        622,
+        315,
+        200
+      ]
+    },
+    "l-echantillon": {
+      "type": "leurre",
+      "label": "Remise d'un échantillon technique",
+      "bbox": [
+        1555,
+        576,
+        210,
+        210
+      ]
+    },
+    "l-anniversaire": {
+      "type": "leurre",
+      "label": "Anniversaire entre collègues",
+      "bbox": [
+        2098,
+        458,
+        255,
+        358
+      ]
+    },
+    "r-recurrent-1": {
+      "type": "recurrent",
+      "label": "Le personnage récurrent cherche son badge",
+      "bbox": [
+        1705,
+        712,
+        155,
+        182
+      ]
+    },
+    "l-felicitations": {
+      "type": "leurre",
+      "label": "Un manager félicite un collaborateur",
+      "bbox": [
+        1328,
+        676,
+        188,
+        206
+      ]
+    },
+    "h-chat": {
+      "type": "humour",
+      "label": "Un chat endormi sur une armoire",
+      "bbox": [
+        430,
+        1074,
+        80,
+        40
+      ]
+    },
+    "h-pile": {
+      "type": "humour",
+      "label": "Une pile de dossiers qui menace de tomber",
+      "bbox": [
+        500,
+        1176,
+        175,
+        282
+      ]
+    },
+    "s06": {
+      "type": "risque",
+      "label": "La prestation fictive",
+      "bbox": [
+        885,
+        1186,
+        362,
+        218
+      ]
+    },
+    "l-controle": {
+      "type": "leurre",
+      "label": "Des documents contrôlés et validés",
+      "bbox": [
+        1418,
+        1064,
+        225,
+        280
+      ]
+    },
+    "l-maintenance": {
+      "type": "leurre",
+      "label": "Un prestataire réalise effectivement une prestation",
+      "bbox": [
+        2018,
+        1002,
+        140,
+        340
+      ]
+    },
+    "h-sieste": {
+      "type": "humour",
+      "label": "Une sieste dans un fauteuil",
+      "bbox": [
+        2372,
+        1202,
+        150,
+        200
+      ]
+    }
+  }
+}
