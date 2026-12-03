@@ -101,6 +101,10 @@ class Canvas:
 
     def __init__(self, prefix):
         self.prefix, self.defs, self.n = prefix, [], 0
+        self.meta = {}      # géométrie clé (yeux, verres, mains…), relevée pour les tests
+
+    def note(self, key, value):
+        self.meta.setdefault(key, []).append(value)
 
     def uid(self, k):
         self.n += 1
@@ -141,7 +145,7 @@ def neck_shape(cv, skin, skin_dark, nl, nr, bottom=112):
 
 
 def head(cv, skin, skin_dark, eyes="calme", mouth="sourire", brows="calme", nose="rond", face=None,
-         pupils=(6, 0), hair_back="", hair_front="", extra_face="", extra_top=""):
+         pupils=(6, 0), hair_back="", hair_front="", extra_face="", extra_top="", eye_x=(41, 59), eye_r=(10.6, 10.6), eye_y=50):
     """Tête de trois quarts tournée vers la droite, dans la boîte 100 × 100 du pen."""
     face = face or {}
     o = []
@@ -156,28 +160,35 @@ def head(cv, skin, skin_dark, eyes="calme", mouth="sourire", brows="calme", nose
     fx, fy, frx, fry = face.get("forehead", (41, 43.5, 28.5, 30))
     fh = egg(fx, fy, frx, fry)
     o.append(shape(fh, skin) + brush(fh + fh[:1], 0.94))
+    cv.note("skull", fh)
     # visage : œuf penché, plus haut que large ; trait seulement à droite et en bas, plus épais en bas
     cx, cy, rx, ryt, ryb, rot_ = face.get("jaw", (45, 69, 25, 36, 24, -15))
     fc = egg(cx, cy, rx, ryt, ryb, rot=rot_, about=(cx, cy - 6))
     o.append(shape(fc, skin))
+    cv.note("face", fc)
     o.append(shape(egg(cx + 2.5, cy + 24, 29, 29, rot=rot_, about=(cx, cy - 6)), "#000", f'opacity="0.075" {cv.clip(fc)}'))
     o.append(brush(egg(cx, cy, rx, ryt, ryb, rot=rot_, about=(cx, cy - 6), t0=-38, t1=150), ramp((0, 0.7), (0.35, 1.1), (0.7, 1.35), (1, 0.5))))
     o.append(extra_face)
     # yeux : deux globes qui se chevauchent, pupilles vers l'avant, paupière en bande de peau
     px, py = pupils
-    for ex in (59, 41):
-        e_ = egg(ex, 50, 10.6, 10.6)
+    (x1, x2), (r1, r2), ey = eye_x, eye_r, eye_y
+    for ex, er in ((x2, r2), (x1, r1)):
+        e_ = egg(ex, ey, er, er)
         o.append(shape(e_, "#fffdf8") + brush(e_ + e_[:1], 0.8))
+        cv.note("eyes", (ex, ey, er))
     pr = 1.6 if eyes == "surpris" else 2.2
-    for ex in (41, 59):
-        o.append(f'<circle cx="{f(ex + px)}" cy="{f(50 + py)}" r="{pr}" fill="{INK}"/>')
-        o.append(f'<circle cx="{f(ex + px + 0.7)}" cy="{f(50 + py - 0.8)}" r="0.55" fill="#fff"/>')
+    for ex in (x1, x2):
+        o.append(f'<circle cx="{f(ex + px)}" cy="{f(ey + py)}" r="{pr}" fill="{INK}"/>')
+        o.append(f'<circle cx="{f(ex + px + 0.7)}" cy="{f(ey + py - 0.8)}" r="0.55" fill="#fff"/>')
+        cv.note("pupils", (ex + px, ey + py, pr))
     lid = LIDS.get(eyes)
     if lid:
         a, b = lid
-        band = [(31.2, 34), (68.8, 34), (68.8, b), (31.2, a)]
-        both = cv.clip(egg(41, 50, 11.2, 11.2) + egg(59, 50, 11.2, 11.2))
-        o.append(f'<g {both}>' + shape(band, skin) + brush([(31.2, a), (68.8, b)], 0.95) + "</g>")
+        xa, xb = x1 - r1 - 0.6, x2 + r2 + 0.6
+        band = [(xa, 34), (xb, 34), (xb, b), (xa, a)]
+        both = cv.clip(egg(x1, ey, r1 + 0.6, r1 + 0.6) + egg(x2, ey, r2 + 0.6, r2 + 0.6))
+        o.append(f'<g {both}>' + shape(band, skin) + brush([(xa, a), (xb, b)], 0.95) + "</g>")
+        cv.note("lid", ((xa, a), (xb, b)))
     # nez : par-dessus les yeux, dégradé vers l'ombre, pas de trait à gauche
     o.append(nose)
     # bouche
@@ -222,6 +233,26 @@ def mouth_shape(kind="sourire", dy=0):
     if kind == "moue":
         return brush(bez((47, 74), (51, 72), (56, 72.5), (60, 74.5), n=16), ramp((0, 0.4), (0.5, 0.8), (1, 0.4)))
     return ""
+
+
+def glasses(cv, frame, eye_x, eye_r, eye_y=50, rim=1.2, gap_min=1.5):
+    """Lunettes rondes vues de trois quarts : verre proche rond, verre du fond un peu écrasé, pont, branche.
+    Les verres ne se chevauchent jamais : on le vérifie ici et dans les tests."""
+    (x1, x2), (r1, r2) = eye_x, eye_r
+    L = (x1, eye_y, r1 + rim, r1 + rim)
+    R = (x2, eye_y, r2 + rim * 0.4, r2 + rim)
+    gap = (R[0] - R[2]) - (L[0] + L[2])
+    assert gap >= gap_min, f"verres qui se chevauchent (écart {gap:.1f})"
+    o = ""
+    for cx, cy, rx, ry in (L, R):
+        o += f'<ellipse cx="{f(cx)}" cy="{f(cy)}" rx="{f(rx)}" ry="{f(ry)}" fill="#ffffff" fill-opacity="0.12" stroke="{frame}" stroke-width="1.6"/>'
+        cv.note("lenses", (cx, cy, rx, ry))
+    bl, br = (L[0] + L[2], eye_y - 2), (R[0] - R[2], eye_y - 2)
+    o += brush(bez(bl, (bl[0] + 0.6, bl[1] - 1.6), (br[0] - 0.6, br[1] - 1.6), br, n=8), 1.3, frame)
+    cv.note("bridge", (bl, br))
+    o += brush([(L[0] - L[2] + 0.2, eye_y - 2), (16, eye_y)], 1.3, frame)
+    o += f'<path d="M{f(x1 - 6)},{f(eye_y - 6)} q3,-2.6 6.5,-1.4" stroke="#fff" stroke-width="1.1" fill="none" opacity="0.7" stroke-linecap="round"/>'
+    return o
 
 
 def brow(cv, color, x0, y0, x1, y1, lift=-4, thick=2.8):
@@ -281,13 +312,13 @@ def buyer_head(cv, expr="calme", with_neck=True):
     hair_front += brush(mass[3 * 20:], ramp((0, 0.9), (1, 0.5)))
     hair_front += brush(bez((22, 30), (30, 21), (42, 18), (52, 19), n=14), 1.4, "#5a3a2e", 'opacity="0.9"')
     # lunettes rondes, monture rouge, par-dessus les yeux
-    gl = ""
-    for ex in (41, 59):
-        gl += f'<circle cx="{ex}" cy="50" r="11.4" fill="#ffffff" fill-opacity="0.12" stroke="{c["frame"]}" stroke-width="1.6"/>'
-    gl += brush([(29.6, 48), (16, 50)], 1.3, c["frame"])
-    gl += f'<path d="M33,43 q4,-3 8,-1" stroke="#fff" stroke-width="1.2" fill="none" opacity="0.7" stroke-linecap="round"/>'
+    eye_x, eye_r = (39.5, 61), (8.6, 8.0)
+    gl = glasses(cv, c["frame"], eye_x, eye_r)
     # boucle d'oreille
-    ear_ring = f'<circle cx="17" cy="81" r="2.6" fill="none" stroke="#d4a537" stroke-width="1.3"/>'
+    lobe = rotp((15, 79.7), -12, (15, 65))       # bas du lobe de l'oreille avant
+    ring = (lobe[0], lobe[1] + 2.3, 2.4)
+    ear_ring = f'<circle cx="{f(ring[0])}" cy="{f(ring[1])}" r="{ring[2]}" fill="none" stroke="#d4a537" stroke-width="1.3"/>'
+    cv.note("attach", ("lobe → boucle d'oreille", lobe, (ring[0], ring[1] - ring[2]), 0.6))
     if expr == "surpris":
         eyes, mouth, b = "surpris", mouth_shape("o"), (brow(cv, hair, 30, 33, 45, 31.5, -4, 2.6) + brow(cv, hair, 54, 31.5, 69, 33, -4, 2.4))
     elif expr == "inquiet":
@@ -295,7 +326,7 @@ def buyer_head(cv, expr="calme", with_neck=True):
     else:
         eyes, mouth, b = "sourire" if expr == "sourire" else "calme", mouth_shape("sourire"), (brow(cv, hair, 30, 37, 45, 36, -3, 2.6) + brow(cv, hair, 54, 36, 69, 37, -3, 2.4))
     return head(cv, c["skin"], c["skin_dark"], eyes=eyes, mouth=mouth, brows=b,
-                nose=nose_shape(cv, c["skin"], c["skin_dark"], "rond"), pupils=(4.5, 0.5),
+                nose=nose_shape(cv, c["skin"], c["skin_dark"], "rond"), pupils=(4, 0.5), eye_x=eye_x, eye_r=eye_r,
                 face={"jaw": (45, 68, 25, 35, 23, -15), "neck": (21, 48), "with_neck": with_neck},
                 hair_front=hair_front, extra_top=gl + ear_ring)
 
@@ -402,9 +433,11 @@ def corrupter_full(cv, expr="rusé"):
     o.append(shape([(101, 139), (127, 139), (127, 143), (101, 143)], "#e9c46a"))
     o.append(shape([(117, 131), (127, 131), (127, 153), (117, 153)], "#000", 'opacity="0.12"') + brush(gift + gift[:1], 1.2) + brush(gift[1:3], 1.6))
     for d in (-1, 1):
-        lo = egg(114 + d * 5, 127, 5, 3.2, rot=d * 18)
+        lo = egg(114 + d * 5, 128.6, 5, 3.2, rot=d * 18)
         o.append(shape(lo, "#e9c46a") + brush(lo + lo[:1], 0.9))
     o.append(hand(107, 155, sk, -8, "hold"))
+    cv.note("attach", ("poignet → main", (101, 154), (107, 155), 8))
+    cv.note("attach", ("main → cadeau", (107, 155), (107, 153), 6))
     return "".join(o)
 
 
@@ -462,4 +495,12 @@ def buyer_full(cv, expr="surpris"):
     cuff = egg(90.3, 136.5, 6.6, 3.2, rot=31)
     o.append(shape(cuff, "#f6f1e6") + brush(cuff + cuff[:1], 0.9))
     o.append(hand(92, 126, sk, -75, "open"))
+    cv.note("attach", ("poignet → main", (90, 138), (92, 126), 13))
     return "".join(o)
+
+
+# Registre des personnages dessinés : chaque entrée est couverte automatiquement par tests/test_toon.py.
+CHARACTERS = {
+    "corrupteur": dict(head=corrupter_head, full=corrupter_full, exprs=("rusé", "sourire", "surpris")),
+    "acheteuse": dict(head=buyer_head, full=buyer_full, exprs=("calme", "sourire", "inquiet", "surpris")),
+}

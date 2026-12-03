@@ -16,10 +16,10 @@
       "label": "Un apiculteur sur le toit",
       "bloc": "02",
       "bbox": [
-        3262,
-        -68,
+        3242,
+        15,
         230,
-        270
+        235
       ]
     },
     "h-avion": {

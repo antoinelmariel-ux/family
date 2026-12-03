@@ -23,6 +23,22 @@ python3 blocks/bloc02_admin_est.py && node kit/render.js blocks/bloc02.svg previ
 python3 assemble.py          # régénère tous les blocs, assemble, produit previews/master.jpg
 ```
 
+## Tests
+
+```
+python3 -m pytest tests -q                      # environ 15 s, demande node + Playwright (déjà présents)
+UPDATE_BASELINES=1 python3 -m pytest tests -q   # après un changement visuel voulu : régénère les images de référence
+```
+
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/test_toon.py` | Pour chaque personnage du registre `CHARACTERS` et chaque expression : yeux dans la tête ; pupilles dans les yeux et sous la paupière ; verres de lunettes séparés, chaque œil dans son verre, pont qui relie les deux verres ; mains et accessoires attachés (poignet, cadeau, boucle d'oreille) ; SVG valide, sans NaN ni filtre de tremblé ; ids uniques et références résolues quand plusieurs personnages partagent un document ; rendu d'un seul tenant (aucun morceau qui flotte) ; aucun changement visuel par rapport aux images de `tests/baselines/`. |
+| `tests/test_pipeline.py` | Assemblage du master sans erreur ; master et fragments de blocs valides ; zones cliquables dans le master et dans leur bloc ; situations à risque sans chevauchement ; corrupteur présent ; toutes les poses du générateur `kit.py` se calculent. |
+
+Les tests ont été vérifiés en réintroduisant volontairement six défauts : les verres qui se chevauchent (bug signalé), une boucle d'oreille décrochée, une pupille cachée par la paupière, une main détachée du bras, une couleur modifiée et un filtre de tremblé ajouté. Chacun fait échouer au moins un test. Ils ont aussi révélé un défaut réel, corrigé depuis : l'apiculteur du bloc 02 et sa zone cliquable débordaient du haut de l'image.
+
+Un nouveau personnage dessiné s'ajoute à `CHARACTERS` dans `kit/toon.py` : il est alors couvert automatiquement. Pour qu'un raccord soit contrôlé, le dessin doit le déclarer avec `cv.note("attach", (libellé, point_a, point_b, tolérance))`.
+
 ## Personnages : squelette articulé
 
 Chaque personnage est calculé à partir d'un squelette : bassin, buste, épaules, coudes, mains, genoux, chevilles. Les membres sont dessinés comme des courbes effilées.

@@ -171,9 +171,9 @@ for X in (2950, 3030, 3110):
     roof.add(330, hive(x, y))
 p_bee = Person(501, hair="short", hair_color=HAIR["brun"], skin=SKIN[5], top="#f4efe6", bottom="#f4efe6", shoes="#e6dfd2",
                arms="hold_doc", expr="smile")
-x, y = roof.p(3060, 230)
-roof.add(230, p_bee.render(x, y, 1, S) + veil_hat(x, y) + bees(x + 60, y - 170, 9, 2))
-zone("h-ruches", "humour", "Un apiculteur sur le toit", x - 70, y - 260, x + 160, y + 10)
+x, y = roof.p(3060, 150)
+roof.add(150, p_bee.render(x, y, 1, S) + veil_hat(x, y) + bees(x + 60, y - 170, 9, 2))
+zone("h-ruches", "humour", "Un apiculteur sur le toit", x - 70, y - 225, x + 160, y + 10)
 # séance d'étirements
 for i, (X, c) in enumerate(((3500, "#b56576"), (3600, "#588b8b"), (3700, "#e9c46a"))):
     roof.add(230, mat(roof, X, 100, c))
