@@ -51,6 +51,17 @@ Chaque personnage est calculé à partir d'un squelette : bassin, buste, épaule
 - **Planche de référence :** `characters/planche_visages_mains.py` produit `previews/planche_visages_mains.jpg`.
 - **Variété automatique :** `rand_person(seed)` tire au sort morphologie, tête, tenue, coiffure, couleurs, âge, lunettes et barbe. La graine rend le résultat reproductible.
 
+## Personnages dessinés à la main (`kit/toon.py`) — en test
+
+Deuxième méthode, construite sur le modèle du pen « CSS Cartoon » d'Alvaro Montoro (licence MIT ; construction de la tête transposée en SVG). Elle est testée sur deux personnages, le corrupteur et l'acheteuse de la situation 01 : `characters/duo.py` → `previews/duo.jpg`, et comparaison `previews/comparaison_methodes.jpg`.
+
+- **Composition écrite à la main** pour chaque personnage, au lieu d'un assemblage de formules qui combine des pièces au hasard.
+- **Contours ouverts :** un trait seulement là où le dessin en a besoin. Le visage, par exemple, n'a de trait qu'à droite et en bas.
+- **Traits d'épaisseur variable** (`brush`), plus épais en bas et côté ombre.
+- **Ombres en aplats nets**, découpées par la forme qui les porte.
+- **Raccords soignés :** épaule arrondie qui prolonge l'emmanchure, coude fermé par une rotule, bras du fond masqué plutôt qu'à moitié visible.
+- **Aucun filtre de tremblé :** le dessin reste net.
+
 ## Conventions communes (indispensables à la fusion)
 
 - **Repère global :** chaque bloc dessine directement dans le repère du master, à l'emprise (colonne × 2 600, ligne × 1 540). Les pièces du bâtiment administratif ont toutes leur origine X à `OX = 215`, ce qui fait se raccorder parquets, plinthes et dalles.
