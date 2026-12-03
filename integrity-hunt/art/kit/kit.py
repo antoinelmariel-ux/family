@@ -175,6 +175,7 @@ BODY = {
     "pear":    dict(sh=14.5, sj=11.5, wa=13, hi=19, belly=1, T=47, th=27, sn=26, au=21, af=20, aw=8, lw=12.5, hs=1.0),
     "petite":  dict(sh=14, sj=11, wa=12, hi=13.5, belly=0, T=44, th=25, sn=24, au=19, af=18, aw=7.4, lw=10, hs=1.03),
 }
+HEAD_K = 1.15   # tête un peu plus grosse que nature : visages lisibles à l'échelle de la scène
 HEADS = {"oval": (1.0, 1.0), "round": (1.1, 0.94), "long": (0.92, 1.1), "wide": (1.13, 1.0), "narrow": (0.9, 1.0)}
 OUTFITS = ("shirt", "sweater", "tshirt", "labcoat", "dress", "coat", "cardigan")
 
@@ -209,6 +210,7 @@ def tapered(a, e, b, w0, w1, color, t0=0.0, t1=1.0, sw=1.6, hem=False):
     if len(left) < 2:
         return ""
     o = f'<polygon points="{pts(left + right[::-1])}" fill="{color}" stroke="none"/>'
+    o += f'<polygon points="{pts(left + right[::-1])}" fill="url(#vol)" stroke="none"/>'
     o += path("M" + " L".join(f"{f(x)},{f(y)}" for x, y in left), sw=sw)
     o += path("M" + " L".join(f"{f(x)},{f(y)}" for x, y in right), sw=sw)
     if hem:
@@ -238,6 +240,48 @@ def rot(p, ang, c=(0, 0)):
     r = math.radians(ang)
     x, y = p[0] - c[0], p[1] - c[1]
     return (c[0] + x * math.cos(r) - y * math.sin(r), c[1] + x * math.sin(r) + y * math.cos(r))
+
+
+def ell_pts(cx, cy, rx, ry, ang=0, n=40):
+    """Ellipse échantillonnée en polygone (éventuellement tournée de ang degrés)."""
+    return [rot((cx + rx * math.cos(2 * math.pi * i / n), cy + ry * math.sin(2 * math.pi * i / n)), ang, (cx, cy)) for i in range(n)]
+
+
+def _area(P):
+    return sum(P[i][0] * P[(i + 1) % len(P)][1] - P[(i + 1) % len(P)][0] * P[i][1] for i in range(len(P))) / 2
+
+
+def clip_poly(subj, clip):
+    """Intersection d'un polygone avec un polygone convexe (Sutherland-Hodgman) : ombres et paupières sans clipPath."""
+    if _area(clip) < 0:
+        clip = clip[::-1]
+    out = list(subj)
+    for i in range(len(clip)):
+        a, b = clip[i], clip[(i + 1) % len(clip)]
+        ins = lambda q: (b[0] - a[0]) * (q[1] - a[1]) - (b[1] - a[1]) * (q[0] - a[0]) >= 0
+
+        def cut(p_, q):
+            x1, y1 = p_; x2, y2 = q; x3, y3 = a; x4, y4 = b
+            den = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4) or 1e-9
+            t = ((x1 - x3) * (y3 - y4) - (y1 - y3) * (x3 - x4)) / den
+            return (x1 + t * (x2 - x1), y1 + t * (y2 - y1))
+        inp, out = out, []
+        if not inp:
+            break
+        prev = inp[-1]
+        for e in inp:
+            if ins(e):
+                if not ins(prev):
+                    out.append(cut(prev, e))
+                out.append(e)
+            elif ins(prev):
+                out.append(cut(prev, e))
+            prev = e
+    return out
+
+
+def fillpoly(P, fill, extra=""):
+    return f'<polygon points="{pts(P)}" fill="{fill}" stroke="none" {extra}/>' if len(P) >= 3 else ""
 
 
 def body_from_build(build, rnd_):
@@ -394,7 +438,7 @@ class Person:
         d = (f"M{-sh+6},{y0-1} L{sh-6},{y0-1} Q{sh+0.5},{y0+1} {sh},{y0+9} "
              f"C{sh},{y0+0.42*T} {wa+be},{y0+0.66*T} {hi+fl},{hem} "
              f"L{-hi-fl},{hem} C{-wa-be*0.25},{y0+0.66*T} {-sh},{y0+0.42*T} {-sh},{y0+9} Q{-sh-0.5},{y0+1} {-sh+6},{y0-1} Z")
-        out = [path(d, col)]
+        out = [path(d, col), path(d, "url(#vol)", stroke="none")]
         out.append(path(f"M{-sh+1.2},{y0+9} C{-sh+1},{y0+0.42*T} {-wa+1},{y0+0.66*T} {-hi-fl+1.5},{hem-1} L{-hi-fl+7},{hem-1} "
                         f"C{-wa+6},{y0+0.66*T} {-sh+6},{y0+0.42*T} {-sh+5.5},{y0+8} Z", shade(col, 0.84), stroke="none"))
         if self.back:
@@ -487,8 +531,11 @@ class Person:
         sx, sy = HEADS[self.headshape]
         hs = B["hs"]
         neck = tapered((0, -B["T"] + 3), (0.6, -B["T"] - 3), (1.2, -B["T"] - 10), 8.5, 7.5, self.skin)
-        cx, cy = self._tw((2, -B["T"] - 19))
+        hs = hs * HEAD_K
+        cx, cy = self._tw((2, -B["T"] - 19 - 15.5 * (hs * sy - 1) * 0.8))
         n0 = self._tw((0, 0))
+        if not self.back:
+            neck += ellipse(2.5, -B["T"] - 8, 6, 4.5, "url(#softsh)", stroke="none")
         neck_g = f'<g transform="translate({f(n0[0])},{f(n0[1])}) rotate({f(self.lean_eff)})">{neck}</g>'
         r = -self.lean_eff * 0.45 + (self.htilt if not self.sleep else 0) * 0.6
         g = self._head(0)
@@ -517,9 +564,25 @@ class Person:
         if h == "bun":
             out.append(circle(hx - 9, hy - 15, 6.5, hc, sw=1.6))
         # oreille + tête
-        if not self.back:
-            out.append(ellipse(hx - 10, hy + 1, 3.2, 4.6, self.skin, sw=1.5) + path(f"M{hx-10.6},{hy-1.5} q2.2,1.6 0.4,4", sw=0.9))
-        out.append(ellipse(hx, hy, 13.5, 15.5, self.skin if h != "hijab" else self.skin, sw=1.8))
+        if self.back:
+            out.append(ellipse(hx, hy, 13.5, 15.5, self.skin if h != "hijab" else hc, sw=1.8))
+        else:
+            # crâne + mâchoire : contour d'encre commun, sans trait à la jonction
+            sk = self.skin
+            cran = ell_pts(hx - 1.5, hy - 2.5, 13.2, 13.8)
+            jaw = ell_pts(hx + 3.5, hy + 5.5, 11.2, 10.2, -15)
+            for P in (cran, jaw):
+                out.append(f'<polygon points="{pts(P)}" fill="{sk}" stroke="{INK}" stroke-width="3.6" stroke-linejoin="round"/>')
+            out.append(fillpoly(cran, sk) + fillpoly(jaw, sk))
+            # plans d'ombre : dessous du visage, arrière du crâne
+            out.append(fillpoly(clip_poly(ell_pts(hx + 6, hy + 22, 16, 14.5), jaw), "#000", 'opacity="0.09"'))
+            out.append(fillpoly(clip_poly(ell_pts(hx - 16, hy + 1, 8, 17), cran), "#000", 'opacity="0.07"'))
+            ear_svg = ""
+            if h != "hijab":
+                ex_, ey_ = hx - 9.5, hy + 1.5
+                ear_svg = (ellipse(ex_, ey_, 3.6, 5.0, sk, sw=1.5)
+                           + ellipse(ex_ + 0.7, ey_ + 0.5, 2.1, 3.1, "#000", stroke="none", extra='opacity="0.09"')
+                           + path(f"M{ex_-1.4},{ey_-2.6} Q{ex_+1.7},{ey_-3.4} {ex_+1.4},{ey_} Q{ex_+1},{ey_+2.2} {ex_-0.6},{ey_+1.6}", sw=1.0))
         if h == "hijab":
             out.append(path(f"M{hx-11},{hy-6} C{hx-12},{hy-20} {hx+12},{hy-22} {hx+14},{hy-6} "
                             f"C{hx+14},{hy-12} {hx+4},{hy-12} {hx-2},{hy-10} L{hx-11},{hy+16} "
@@ -551,6 +614,9 @@ class Person:
             if h == "receding":
                 out.append(path(f"M{hx-12},{hy+3} C{hx-15},{hy-10} {hx-8},{hy-16} {hx-2},{hy-15} "
                                 f"C{hx-5},{hy-10} {hx-7},{hy-4} {hx-9},{hy+5} Z", hc, sw=1.5))
+            if h in ("short", "bun", "long", "bob", "ponytail", "spiky", "slick", "receding", "afro"):
+                out.append(path(f"M{hx-7},{hy-12.5} Q{hx-1},{hy-17} {hx+6},{hy-15.5}", stroke=shade(hc, 1.35), sw=1.7, extra='opacity="0.8"'))
+            out.append(ear_svg)   # oreille posée par-dessus les cheveux, comme dans le pen
             self._face(out, hx, hy)
         if self.hat == "party":
             out.append(poly([(hx - 7, hy - 13), (hx + 7, hy - 14), (hx + 2, hy - 36)], "#e9c46a", sw=1.5))
@@ -580,29 +646,52 @@ class Person:
         """Visage 3/4 tourné vers la droite. Expressions : neutral, smile, grin, laugh, talk, o, surprised,
         shocked, worried, nervous, sad, angry, sly, thinking, wink, tired, yawn, sleep."""
         e = "sleep" if self.sleep else self.expr
-        ex1, ex2, ey = hx + 1, hx + 9, hy - 1
+        ex1, ex2, ey = hx + 1.2, hx + 9.0, hy - 1.5
         light = self.hair_color in (HAIR["blanc"], HAIR["gris"], "#e6dfd2")
         bc = "#6e665c" if light else shade(self.hair_color, 0.75)
         sk = self.skin
-        # --- yeux
-        def eye(x, mode):
+        st = self.eye_style
+        base = {"dot": (-1.6, -1.6), "lidded": (-0.3, -0.3)}.get(st)
+        pup = (1.3, 0.4)
+        lids = (base, base)
+        if e == "angry":
+            lids = ((-3.4, -0.4), (-0.4, -3.2))
+        elif e in ("worried", "nervous", "sad"):
+            lids = ((-0.9, -3.9), (-3.9, -0.9))
+        elif e == "sly":
+            lids, pup = ((0.1, -0.7), (0.1, -0.7)), (2.0, 0.7)
+        elif e == "tired":
+            lids = ((0.5, 0.5), (0.5, 0.5))
+        elif e == "thinking":
+            pup = (0.7, -1.7)
+        elif e == "talk" and self.look == -1:
+            pup = (1.6, 0.4)
+
+        # --- yeux : grands globes qui se touchent, paupière supérieure en aplat de peau (comme le pen)
+        def eye(x, rx, mode, lid):
             if mode == "closed_up":
-                return path(f"M{x-2.3},{ey+0.8} Q{x},{ey-2.2} {x+2.3},{ey+0.8}", sw=1.3)
+                return path(f"M{x-rx+0.6},{ey+1.2} Q{x},{ey-3.2} {x+rx-0.6},{ey+1.2}", sw=1.5)
             if mode == "closed_down":
-                return path(f"M{x-2.2},{ey} Q{x},{ey+2.2} {x+2.2},{ey}", sw=1.3)
+                return path(f"M{x-rx+0.6},{ey} Q{x},{ey+3} {x+rx-0.6},{ey}", sw=1.5) + line(x + rx - 1, ey + 0.6, x + rx + 0.4, ey + 1.6, sw=1)
+            ry = 4.4
+            pr = 1.35
             if mode == "wide":
-                return ellipse(x, ey, 2.7, 3.3, "#fbfaf6", sw=0.9) + circle(x + 0.6, ey, 1.05, INK, sw=0)
-            st = self.eye_style
-            if st == "dot":
-                o = circle(x, ey, 1.7, INK, sw=0)
-            else:
-                o = ellipse(x, ey, 2.3, 2.8, "#fbfaf6", sw=0.9) + circle(x + 0.8, ey + 0.3, 1.35, INK, sw=0)
-            if st == "lidded" or mode == "tired":
-                o += path(f"M{x-2.6},{ey-0.3} Q{x},{ey-3.8} {x+2.6},{ey-0.3} Z", sk, sw=0.9)
-            if st == "lash":
-                o += line(x + 1.6, ey - 1.6, x + 3.2, ey - 3, sw=0.9) + line(x + 2.2, ey - 0.6, x + 3.8, ey - 1.4, sw=0.9)
+                rx, ry, pr, lid = rx + 0.3, 5.0, 1.0, None
+            o = ellipse(x, ey, rx, ry, "#fbfaf6", stroke="none")
+            px_, py_ = x + pup[0] * rx / 4, ey + pup[1]
+            o += circle(px_, py_, pr, INK, sw=0) + circle(px_ + 0.45, py_ - 0.5, 0.4, "#ffffff", sw=0)
+            if lid:
+                a, b = lid
+                sl = (b - a) / (2 * rx)
+                half = [(x - rx - 3, ey + a - 3 * sl), (x + rx + 3, ey + b + 3 * sl), (x + rx + 3, ey - 12), (x - rx - 3, ey - 12)]
+                P = clip_poly(ell_pts(x, ey, rx, ry, n=32), half)
+                if len(P) >= 3:
+                    o += f'<polygon points="{pts(P)}" fill="{sk}" stroke="{INK}" stroke-width="1.1" stroke-linejoin="round"/>'
+            o += ellipse(x, ey, rx, ry, "none", sw=1.15)
+            if st == "lash" and mode != "wide":
+                o += line(x + rx - 0.6, ey - 2.4, x + rx + 1.2, ey - 3.6, sw=0.9) + line(x + rx - 0.1, ey - 1, x + rx + 1.8, ey - 1.6, sw=0.9)
             if mode == "tired":
-                o += path(f"M{x-1.8},{ey+2.6} q1.8,1.2 3.6,0", sw=0.7)
+                o += path(f"M{x-rx+1},{ey+ry+0.8} q{rx-1},1.4 {2*rx-2},0", sw=0.7)
             return o
         if e == "sleep":
             m1 = m2 = "closed_down"
@@ -614,23 +703,26 @@ class Person:
             m1 = m2 = "wide"
         elif e in ("tired", "yawn"):
             m1 = m2 = "tired"
+            lids = ((0.5, 0.5), (0.5, 0.5))
         else:
             m1 = m2 = "open"
-        out.append(eye(ex1, m1) + eye(ex2, m2))
-        # --- sourcils
+        out.append(eye(ex1, 4.1, m1, lids[0]) + eye(ex2, 3.7, m2, lids[1]))
+        # --- sourcils : aplats effilés, épais au milieu
         bw = self.brow_w
+
         def brow(x, a, b, peak=None):
-            if peak is None:
-                return path(f"M{x-3},{ey+a} L{x+3},{ey+b}", stroke=bc, sw=bw)
-            return path(f"M{x-3},{ey+a} Q{x},{ey+peak} {x+3},{ey+b}", stroke=bc, sw=bw)
+            a, b = a - 2, b - 2
+            pk = (a + b) / 2 - 0.4 if peak is None else peak - 2
+            t = 0.6 + bw * 0.75
+            return path(f"M{x-3.6},{ey+a} Q{x},{ey+pk} {x+3.6},{ey+b} Q{x},{ey+pk+2*t} {x-3.6},{ey+a} Z", bc, stroke=bc, sw=0.5)
         if e in ("surprised", "o", "shocked", "laugh"):
             bs = brow(ex1, -6.5, -6.5, -9.5) + brow(ex2, -6.5, -6.5, -9.5)
         elif e in ("worried", "nervous", "sad"):
             bs = brow(ex1, -4.5, -7) + brow(ex2, -7, -4.5)
         elif e == "angry":
-            bs = brow(ex1, -7, -3.8) + brow(ex2, -3.8, -7)
+            bs = brow(ex1, -7, -3.4) + brow(ex2, -3.4, -7)
         elif e in ("sly", "thinking"):
-            bs = brow(ex1, -5.5, -4.2) + brow(ex2, -6, -6.5, -9)
+            bs = brow(ex1, -5.2, -4.2) + brow(ex2, -6, -6.5, -9)
         elif e == "sleep":
             bs = brow(ex1, -4.5, -4.5, -5.5) + brow(ex2, -4.5, -4.5, -5.5)
         else:
@@ -647,23 +739,21 @@ class Person:
                 out.append(circle(hx + dx_, hy + dy_, 0.55, "#a8653a", sw=0))
         # --- nez
         n = self.nose
-        if n == "pointy":
-            out.append(path(f"M{hx+11},{hy-4} L{hx+22},{hy+4} L{hx+12},{hy+6}", sk, sw=1.4))
-        elif n == "button":
-            out.append(path(f"M{hx+12},{hy+1} Q{hx+16},{hy+1} {hx+15.5},{hy+4.5} Q{hx+14},{hy+6.5} {hx+12},{hy+5.5}", sk, sw=1.3))
-        elif n == "long":
-            out.append(path(f"M{hx+11},{hy-3} Q{hx+19},{hy+4} {hx+13},{hy+7}", sk, sw=1.4))
-        elif n == "hook":
-            out.append(path(f"M{hx+11},{hy-4} Q{hx+19.5},{hy-1.5} {hx+16},{hy+6} L{hx+12},{hy+6}", sk, sw=1.4))
-        elif n == "wide":
-            out.append(path(f"M{hx+11},{hy} Q{hx+18},{hy+2} {hx+16},{hy+6.5} Q{hx+13},{hy+8} {hx+10.5},{hy+6}", sk, sw=1.4))
-        else:
-            out.append(path(f"M{hx+12},{hy-1} Q{hx+17},{hy+5} {hx+12},{hy+6}", sk, sw=1.4))
+        nd = {
+            "pointy": f"M{hx+11},{hy-4} L{hx+22},{hy+4} L{hx+12},{hy+6}",
+            "button": f"M{hx+11.5},{hy+0.5} Q{hx+16.5},{hy+0} {hx+16},{hy+4.5} Q{hx+14.5},{hy+7} {hx+11.5},{hy+5.8}",
+            "long": f"M{hx+10.5},{hy-3} Q{hx+20},{hy+4} {hx+13},{hy+7}",
+            "hook": f"M{hx+10.5},{hy-4} Q{hx+20.5},{hy-1.5} {hx+16.5},{hy+6.5} L{hx+12},{hy+6.5}",
+            "wide": f"M{hx+10.5},{hy-0.5} Q{hx+19},{hy+1.5} {hx+17},{hy+6.5} Q{hx+13.5},{hy+8.5} {hx+10.5},{hy+6}",
+        }.get(n, f"M{hx+10.5},{hy+0.5} C{hx+13},{hy-2.5} {hx+19},{hy+0} {hx+17.5},{hy+4.5} C{hx+16.5},{hy+7.5} {hx+12},{hy+7.5} {hx+10.5},{hy+5}")
+        out.append(path(nd, sk, sw=1.4) + path(nd, "url(#noseg)", stroke="none"))
         # --- bouche
         mx, my, w = hx + 7, hy + 9.5, 4 * self.mouth_w
         if e == "smile" or (e == "neutral" and self.neutral_smile):
             k = 3.5 if e == "smile" else 1.8
             out.append(path(f"M{mx-w},{my-1} Q{mx},{my+k} {mx+w},{my-1}", sw=1.4))
+            if e == "smile":
+                out.append(path(f"M{mx-w-0.2},{my-2.6} q-1,1.4 0.3,2.8", sw=0.9))
         elif e == "grin":
             out.append(path(f"M{mx-w-1},{my-1.5} Q{mx},{my+5} {mx+w+1},{my-1.5} Q{mx},{my+0.8} {mx-w-1},{my-1.5} Z", "#fbfaf6", sw=1.2))
         elif e == "laugh":
@@ -718,12 +808,12 @@ class Person:
         if self.glasses:
             gc = self.glasses if isinstance(self.glasses, str) else INK
             if self.seed % 2:
-                out.append(circle(ex1, ey, 4, "#ffffff", stroke=gc, sw=1.3, extra='fill-opacity="0.25"'))
-                out.append(circle(ex2, ey, 3.8, "#ffffff", stroke=gc, sw=1.3, extra='fill-opacity="0.25"'))
+                out.append(circle(ex1, ey, 5.0, "#ffffff", stroke=gc, sw=1.3, extra='fill-opacity="0.22"'))
+                out.append(circle(ex2, ey, 4.6, "#ffffff", stroke=gc, sw=1.3, extra='fill-opacity="0.22"'))
             else:
-                out.append(rect(ex1 - 4, ey - 3, 8, 6, "#ffffff", stroke=gc, sw=1.3, rx=1.5, extra='fill-opacity="0.25"'))
-                out.append(rect(ex2 - 3.6, ey - 3, 7.4, 6, "#ffffff", stroke=gc, sw=1.3, rx=1.5, extra='fill-opacity="0.25"'))
-            out.append(path(f"M{ex1+4},{ey} L{ex2-4},{ey} M{ex1-4},{ey} L{hx-9},{ey-1}", stroke=gc, sw=1.2))
+                out.append(rect(ex1 - 5, ey - 4, 9.6, 8, "#ffffff", stroke=gc, sw=1.3, rx=2, extra='fill-opacity="0.22"'))
+                out.append(rect(ex2 - 3.9, ey - 4, 8.4, 8, "#ffffff", stroke=gc, sw=1.3, rx=2, extra='fill-opacity="0.22"'))
+            out.append(path(f"M{ex1+4.6},{ey} L{ex2-3.9},{ey} M{ex1-5},{ey} L{hx-10},{ey-1}", stroke=gc, sw=1.2))
         if self.shades_up:
             out.append(ellipse(hx + 1, hy - 12, 4.8, 3, "#22242a", sw=1) + ellipse(hx + 10, hy - 12.5, 4.5, 3, "#22242a", sw=1)
                        + line(hx + 5.5, hy - 12.5, hx + 6, hy - 12.5, sw=1.2))
@@ -749,7 +839,7 @@ class Person:
         else:
             content = legs + arm_l + neck + torso + head + arm_r
         parts.append(content)
-        g = f'<g transform="translate({f(x)},{f(y)}) scale({f(s*facing)},{f(s)})">{"".join(parts)}</g>'
+        g = f'<g filter="url(#weight)"><g transform="translate({f(x)},{f(y)}) scale({f(s*facing)},{f(s)})">{"".join(parts)}</g></g>'
         self.screen_hands = {k: (x + v[0] * s * facing, y + v[1] * s) for k, v in self.hands.items()}
         return g
 
@@ -905,6 +995,22 @@ def defs(seed=3):
     <feTurbulence type="fractalNoise" baseFrequency="0.012 0.08" numOctaves="2" seed="11" result="g"/>
     <feColorMatrix in="g" type="matrix" values="0 0 0 0 0.5  0 0 0 0 0.4  0 0 0 0 0.3  0 0 0 -1.4 0.75"/>
   </filter>
+  <filter id="weight" x="-10%" y="-10%" width="125%" height="125%">
+    <feFlood flood-color="{INK}"/><feComposite in2="SourceAlpha" operator="in"/><feOffset dx="0.9" dy="1.1"/>
+    <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <linearGradient id="vol" x1="0" y1="0" x2="1" y2="0.3">
+    <stop offset="0" stop-color="#fff" stop-opacity="0.14"/><stop offset="0.35" stop-color="#fff" stop-opacity="0"/>
+    <stop offset="0.62" stop-color="#000" stop-opacity="0"/><stop offset="0.62" stop-color="#000" stop-opacity="0.12"/>
+    <stop offset="1" stop-color="#000" stop-opacity="0.16"/>
+  </linearGradient>
+  <linearGradient id="noseg" x1="0" y1="0" x2="1" y2="0.2">
+    <stop offset="0.3" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.17"/>
+  </linearGradient>
+  <radialGradient id="softsh">
+    <stop offset="0" stop-color="#000" stop-opacity="0.22"/><stop offset="0.55" stop-color="#000" stop-opacity="0.12"/>
+    <stop offset="1" stop-color="#000" stop-opacity="0"/>
+  </radialGradient>
   <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
     <line x1="0" y1="0" x2="0" y2="9" stroke="{INK}" stroke-width="1.1" opacity="0.45"/>
   </pattern>

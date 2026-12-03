@@ -41,6 +41,13 @@ Chaque personnage est calculé à partir d'un squelette : bassin, buste, épaule
   - traits tirés au sort par personnage : forme du nez (rond, bouton, long, busqué, large), style d'yeux (point, ovale, paupière lourde, cils), largeur des sourcils et de la bouche, taches de rousseur, rides avec l'âge ;
   - barbe en 4 styles (pleine, bouc, mal rasée, courte), jamais avec un voile ; lunettes rondes ou rectangulaires.
 - **Mains :** 10 formes (`relaxed`, `fist`, `open`, `point`, `shush`, `thumbsup`, `hold`, `pen`, `palmup`, `shake`), dessinées dans l'axe de l'avant-bras. Chaque preset de bras choisit les siennes (`HAND_MAP`), et le paramètre `hands=("open", "point")` permet de les imposer. Nouveaux presets de bras : `thumbsup`, `explain`, `explain2`, `handshake`, `facepalm`, `pocket`.
+- **Rendu inspiré du pen « CSS Cartoon » d'Alvaro Montoro** (licence MIT) : procédés transposés en SVG, aucun code repris.
+  - tête faite de deux masses (crâne, mâchoire inclinée) sous un contour d'encre commun, sans trait à la jonction ;
+  - plans d'ombre à bord net : dessous du visage, arrière du crâne, ombre du menton sur le cou, côté ombré des vêtements et des membres (`url(#vol)`) ;
+  - grands yeux qui se touchent, paupière supérieure en aplat de peau dont l'inclinaison porte l'expression ; sourcils en aplats effilés ; nez par-dessus les yeux, avec dégradé ; oreille posée sur les cheveux ; reflet sur les cheveux ;
+  - trait plus épais côté ombre : filtre `weight`, copie d'encre décalée sous chaque personnage ;
+  - têtes agrandies de 15 % (`HEAD_K`) pour que les visages se lisent à l'échelle de la scène.
+  - Comparaison : `previews/avant_apres_style.jpg`.
 - **Planche de référence :** `characters/planche_visages_mains.py` produit `previews/planche_visages_mains.jpg`.
 - **Variété automatique :** `rand_person(seed)` tire au sort morphologie, tête, tenue, coiffure, couleurs, âge, lunettes et barbe. La graine rend le résultat reproductible.
 
