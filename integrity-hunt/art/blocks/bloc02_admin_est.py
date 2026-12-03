@@ -270,7 +270,7 @@ for i, X in enumerate((3740, 3820, 3900)):
 zone("l-visio", "leurre", "Visioconférence avec un partenaire étranger", *C.p(VX, 400, 240), *C.p(VX + 240, VZ - 40))
 
 # passants et ambiance
-put(C, rand_person(545, arms="crossed", expr="talk"), 3560, 60, 1)
+put(C, rand_person(545, arms="explain", expr="talk"), 3560, 60, 1)
 put(C, rand_person(546, arms="hold_doc", expr="smile"), 3640, 55, -1, extra=lambda hds, x, y: doc(hds["R"][0] - 8, hds["R"][1] - 18, 20, 26))
 put(C, rand_person(547, arms="carry", walk=1, expr="neutral"), 4000, 40, 1,
     extra=lambda hds, x, y: coffee_cup(hds["R"][0], hds["R"][1] + 2) + coffee_cup(hds["L"][0] + 6, hds["L"][1] + 2, "#e9c46a"))
@@ -308,10 +308,10 @@ for X in (2900, 3700, 4350):
 # LEURRE : candidats en attente d'entretien (+ un « proche » discret, indice de la situation 02)
 x, y = R.p(2520, 330)
 R.add(331, chair_row(x + 20, y, 4))
-cands = [dict(arms="write", expr="worried"), dict(arms="type", expr="neutral"), dict(arms="chin", expr="smile")]
+cands = [dict(arms="write", expr="nervous"), dict(arms="type", expr="neutral"), dict(arms="chin", expr="smile")]
 for i, kw in enumerate(cands):
     put(R, rand_person(560 + i, sit=True, jacket="#2f4858" if i == 0 else None, badge=None, **kw), 2540 + i * 84, 330, 1,
-        extra=lambda hds, x, y: doc(hds["R"][0] - 10, hds["R"][1] - 10, 18, 14, lines=2))
+        extra=None if kw["arms"] == "chin" else (lambda hds, x, y: doc(hds["R"][0] - 10, hds["R"][1] - 10, 18, 14, lines=2)))
 p_rel = Person(563, hair="slick", hair_color=FOX_HAIR, skin=FOX_SKIN, streak=True, nose="pointy", top="#9cb8b0", sit=True,
                arms="phone", expr="neutral", badge=None, build=0.92)
 put(R, p_rel, 2540 + 3 * 84, 330, -1, extra=lambda hds, x, y: rect(hds["R"][0] - 3, hds["R"][1] - 8, 6, 11, "#3a3a42", sw=1))
@@ -365,7 +365,7 @@ put(R, rand_person(588, arms="hips", expr="laugh"), 3640, 50, -1)
 put(R, rand_person(589, arms="hold_doc", walk=1, expr="neutral"), 2980, 40, 1, extra=lambda hds, x, y: doc(hds["R"][0] - 8, hds["R"][1] - 18, 20, 26))
 x, y = R.p(4150, 360)
 R.add(360, printer(x, y))
-put(R, rand_person(590, arms="crossed", expr="neutral"), 4230, 320, -1)
+put(R, rand_person(590, arms="crossed", expr="tired"), 4230, 320, -1)
 art.append(R.render_items())
 
 # ------------------------------------------------------------------------------------------

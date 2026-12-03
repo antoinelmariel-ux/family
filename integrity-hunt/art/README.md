@@ -13,7 +13,8 @@ L'illustration est construite **bloc par bloc**, chaque bloc étant une zone du 
 | `assemble.py` | Assemblage des blocs en `master.svg` + `master.zones.json` + `previews/master.jpg` |
 | `kit/render.js` | Rendu PNG d'un SVG avec Playwright : `node kit/render.js in.svg out.png [échelle] [x y l h]` |
 | `blocks/blocNN_*.py` | Composition d'un bloc. Produit `blocNN.svg` (aperçu), `blocNN.frag.svg` (pour l'assemblage) et `blocNN.zones.json` |
-| `previews/` | Aperçus JPEG des blocs |
+| `characters/` | Fiche du corrupteur, planche des expressions et des gestes |
+| `previews/` | Aperçus JPEG des blocs et des planches |
 
 Régénérer un bloc, puis tout assembler :
 
@@ -35,6 +36,12 @@ Chaque personnage est calculé à partir d'un squelette : bassin, buste, épaule
   - chacun a un déhanché propre (jambe d'appui, buste incliné, tête légèrement penchée) ;
   - `lean` penche le buste à partir des hanches, `walk` fait marcher avec balancement des bras ;
   - assis vu de face ou de dos, fauteuil roulant.
+- **Visages :**
+  - 18 expressions (`expr`) : neutral, smile, grin, laugh, talk, o, surprised, shocked, worried, nervous (goutte de sueur), sad, angry, sly, thinking, wink, tired, yawn, sleep. Chacune règle sourcils, paupières et bouche ;
+  - traits tirés au sort par personnage : forme du nez (rond, bouton, long, busqué, large), style d'yeux (point, ovale, paupière lourde, cils), largeur des sourcils et de la bouche, taches de rousseur, rides avec l'âge ;
+  - barbe en 4 styles (pleine, bouc, mal rasée, courte), jamais avec un voile ; lunettes rondes ou rectangulaires.
+- **Mains :** 10 formes (`relaxed`, `fist`, `open`, `point`, `shush`, `thumbsup`, `hold`, `pen`, `palmup`, `shake`), dessinées dans l'axe de l'avant-bras. Chaque preset de bras choisit les siennes (`HAND_MAP`), et le paramètre `hands=("open", "point")` permet de les imposer. Nouveaux presets de bras : `thumbsup`, `explain`, `explain2`, `handshake`, `facepalm`, `pocket`.
+- **Planche de référence :** `characters/planche_visages_mains.py` produit `previews/planche_visages_mains.jpg`.
 - **Variété automatique :** `rand_person(seed)` tire au sort morphologie, tête, tenue, coiffure, couleurs, âge, lunettes et barbe. La graine rend le résultat reproductible.
 
 ## Conventions communes (indispensables à la fusion)
@@ -65,7 +72,7 @@ Chaque personnage est calculé à partir d'un squelette : bassin, buste, épaule
 
 - **55 personnages.**
 - **Situations à risque :** 01 (cadeau du fournisseur), 06 (prestation fictive : rapport aux pages blanches, carton « livrables » vide, tampon de validation levé).
-- **Leurres :** anniversaire avec cadeau, remise d'un échantillon technique avec bordereau, manager qui félicite un collaborateur, documents contrôlés et validés, prestataire qui répare réellement l'éclairage.
+- **Leurres :** anniversaire avec cadeau, remise d'un échantillon technique avec bordereau, manager qui félicite un collaborateur par une poignée de main, documents contrôlés et validés, prestataire qui répare réellement l'éclairage.
 - **Humour :** feuille emportée par le vent, trop de cafés, bourrage d'imprimante, pile de dossiers, chat endormi, sieste, personnage récurrent (béret, écharpe orange) qui cherche son badge.
 
 ## Bloc 02 — contenu

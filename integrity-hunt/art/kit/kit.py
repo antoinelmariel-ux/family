@@ -96,7 +96,70 @@ ARMS = {  # (coude, main) en coordonnées locales, personnage tourné vers la dr
     "cheer":   {"L": [(-24, -122), (-30, -142)], "R": [(24, -122), (30, -142)]},
     "hold_doc": {"L": [(-17, -84), (-18, -63)], "R": [(22, -92), (30, -104)]},
     "present": {"L": [(-6, -88), (20, -98)], "R": [(24, -92), (40, -96)]},
+    "thumbsup": {"L": [(-17, -84), (-18, -63)], "R": [(26, -86), (40, -90)]},
+    "explain": {"L": [(-17, -84), (-18, -63)], "R": [(24, -86), (38, -96)]},
+    "explain2": {"L": [(-6, -84), (16, -92)], "R": [(26, -88), (40, -98)]},
+    "handshake": {"L": [(-17, -84), (-18, -63)], "R": [(22, -82), (36, -80)]},
+    "facepalm": {"L": [(-17, -84), (-18, -63)], "R": [(22, -100), (12, -128)]},
+    "pocket": {"L": [(-22, -84), (-15, -66)], "R": [(22, -84), (15, -66)]},
 }
+
+# Forme des mains déduite du geste (L, R). Formes : relaxed, fist, open, point, shush, thumbsup, hold, pen, palmup, shake, hidden
+HAND_MAP = {
+    "down": ("relaxed", "relaxed"), "offer": ("relaxed", "hold"), "offer_low": ("relaxed", "hold"), "give2": ("hold", "hold"),
+    "point": ("relaxed", "point"), "wave": ("relaxed", "open"), "hips": ("fist", "fist"), "phone": ("relaxed", "hold"),
+    "shush": ("relaxed", "shush"), "carry": ("hold", "hold"), "chin": ("relaxed", "fist"), "crossed": ("hidden", "fist"),
+    "reach": ("open", "open"), "shrug": ("palmup", "palmup"), "type": ("relaxed", "relaxed"), "write": ("relaxed", "pen"),
+    "stamp": ("relaxed", "hold"), "cheer": ("fist", "fist"), "hold_doc": ("relaxed", "hold"), "present": ("hold", "hold"),
+    "thumbsup": ("relaxed", "thumbsup"), "explain": ("relaxed", "palmup"), "explain2": ("open", "palmup"),
+    "handshake": ("relaxed", "shake"), "facepalm": ("relaxed", "open"), "pocket": ("hidden", "hidden"),
+}
+
+
+def _finger(a, b, w, skin):
+    d = f"M{f(a[0])},{f(a[1])} L{f(b[0])},{f(b[1])}"
+    return (f'<path d="{d}" stroke="{INK}" stroke-width="{w + 2.2}" stroke-linecap="round" fill="none"/>'
+            f'<path d="{d}" stroke="{skin}" stroke-width="{w}" stroke-linecap="round" fill="none"/>')
+
+
+def hand_svg(kind, skin, ang):
+    """Main dessinée dans le repère de l'avant-bras (x = direction du poignet vers les doigts)."""
+    up = rot((0, -1), -ang)          # « haut » du monde exprimé dans le repère de la main
+    o = ""
+    if kind == "hidden":
+        return ""
+    if kind in ("open", "palmup", "shake"):
+        spread = 2.4 if kind == "open" else 0.7
+        extra = 1.6 if kind == "open" else 0.6
+        for i, (dy, ln) in enumerate(((-2.7, 5.4), (-0.9, 6.6), (0.9, 6.2), (2.7, 4.9))):
+            o += _finger((5.5, dy * 0.9), (5.5 + ln + extra, dy * spread), 2.0, skin)
+        o += ellipse(3.2, 0, 4.4, 4.1, skin, sw=1.3)
+        o += _finger((2, -2.8), (5.2 + extra, -7.2 - extra), 2.2, skin)
+        return o
+    if kind in ("fist", "point", "shush", "thumbsup"):
+        o += ellipse(3.6, 0, 4.7, 4.4, skin, sw=1.3)
+        o += path("M7.6,-2.8 q1.4,1 0,2 M7.9,-0.6 q1.4,1 0,2 M7.6,1.6 q1.3,0.9 0,1.8", sw=0.8)
+        if kind == "point":
+            o += _finger((6, -2.4), (13.5, -2.6), 2.0, skin)
+        elif kind == "shush":
+            o += _finger((4 + up[0] * 2, up[1] * 2), (4 + up[0] * 10, up[1] * 10), 2.0, skin)
+        elif kind == "thumbsup":
+            o += _finger((3 + up[0] * 2, up[1] * 2), (3 + up[0] * 8, up[1] * 8), 3.0, skin)
+        else:
+            o += path("M1.5,-3.4 q3,-1 5,0.6", skin, sw=1)
+        return o
+    # relaxed, hold, pen
+    o += ellipse(2.8, 0, 4.8, 4.2, skin, sw=1.3)
+    if kind in ("hold", "pen"):
+        for dy in (-1.8, 0.2, 2.2):
+            o += path(f"M6.2,{dy-1} q2.6,0.9 0,2", skin, sw=0.9)
+        o += _finger((1.5, -3.2), (6, -4.8), 2.0, skin)
+        if kind == "pen":
+            o += line(4, 3, 12, -8, stroke="#2f4858", sw=1.8) + line(11.2, -7, 12.6, -9, stroke="#e9c46a", sw=1.8)
+    else:
+        o += path("M6.6,-1.6 L8.6,-1.4 M6.8,0.6 L8.8,0.8", sw=0.8)
+        o += ellipse(1.2, -3.3, 2.5, 1.6, skin, sw=1.1)
+    return o
 
 
 # Morphologies. sh : demi-largeur des épaules (contour), sj : articulation de l'épaule, wa : taille,
@@ -192,8 +255,8 @@ class Person:
                  jacket=None, legwear="pants", shoes=None, glasses=False, beard=False, tie=None,
                  badge=None, arms="down", expr="neutral", look=1, back=False, sit=False, walk=0,
                  build=1.0, height=1.0, age=0, hat=None, scarf=None, wheelchair=False, sleep=False,
-                 head_tilt=0, lean=0, nose="round", mustache=None, streak=False, pin=False, vest=False,
-                 bowtie=None, shades_up=False, body=None, head=None, outfit=None):
+                 head_tilt=0, lean=0, nose=None, mustache=None, streak=False, pin=False, vest=False,
+                 bowtie=None, shades_up=False, body=None, head=None, outfit=None, hands=None):
         rnd = random.Random(seed)
         self.seed = seed
         self.skin = skin or rnd.choice(SKIN)
@@ -224,6 +287,21 @@ class Person:
         self.sway = rnd.uniform(1.2, 3.2)
         self.htilt = rnd.uniform(-5, 5)
         self.hands = {}
+        # traits du visage propres au personnage
+        if self.nose is None:
+            self.nose = rnd.choice(["round", "round", "button", "long", "hook", "wide"])
+        self.eye_style = rnd.choice(["dot", "dot", "oval", "lidded", "lash" if legwear == "skirt" or hair in ("long", "bun", "bob", "ponytail", "hijab") else "oval"])
+        self.brow_w = rnd.uniform(1.0, 2.4)
+        self.mouth_w = rnd.uniform(0.85, 1.2)
+        self.freckles = self.skin in SKIN[:2] and self.hair_color in (HAIR["roux"], HAIR["blond"], HAIR["auburn"]) and rnd.random() < 0.6
+        self.beard_style = None if hair == "hijab" else (rnd.choice(["full", "goatee", "stubble", "short"]) if beard is True else beard)
+        self.neutral_smile = rnd.random() < 0.45
+        if hands:
+            self.hand_kinds = (hands.get("L", "relaxed"), hands.get("R", "relaxed"))
+        elif self.arms_name in HAND_MAP:
+            self.hand_kinds = HAND_MAP[self.arms_name]
+        else:
+            self.hand_kinds = ("relaxed", "hold")
 
     # -- squelette -----------------------------------------------------------------------------
     def _rig(self):
@@ -398,8 +476,10 @@ class Person:
         else:
             o += tapered(S, E, H, aw * 1.15, aw * 0.85, col)
         ang = math.degrees(math.atan2(H[1] - E[1], H[0] - E[0]))
-        o += (f'<g transform="translate({f(H[0])},{f(H[1])}) rotate({f(ang)})">'
-              + ellipse(1.5, 0, 5.4, 4.3, self.skin, sw=1.4) + ellipse(0.5, -3.6, 2.6, 1.7, self.skin, sw=1.1) + "</g>")
+        kind = self.hand_kinds[0 if side == "L" else 1]
+        if self.back and kind in ("relaxed", "hold", "pen"):
+            kind = "relaxed"
+        o += f'<g transform="translate({f(H[0])},{f(H[1])}) rotate({f(ang)})">' + hand_svg(kind, self.skin, ang) + "</g>"
         return o
 
     def _head_placed(self):
@@ -438,7 +518,7 @@ class Person:
             out.append(circle(hx - 9, hy - 15, 6.5, hc, sw=1.6))
         # oreille + tête
         if not self.back:
-            out.append(ellipse(hx - 10, hy + 1, 3.2, 4.6, self.skin, sw=1.5))
+            out.append(ellipse(hx - 10, hy + 1, 3.2, 4.6, self.skin, sw=1.5) + path(f"M{hx-10.6},{hy-1.5} q2.2,1.6 0.4,4", sw=0.9))
         out.append(ellipse(hx, hy, 13.5, 15.5, self.skin if h != "hijab" else self.skin, sw=1.8))
         if h == "hijab":
             out.append(path(f"M{hx-11},{hy-6} C{hx-12},{hy-20} {hx+12},{hy-22} {hx+14},{hy-6} "
@@ -489,9 +569,6 @@ class Person:
         if self.hat == "beanie":
             out.append(path(f"M{hx-13},{hy-7} C{hx-14},{hy-28} {hx+15},{hy-28} {hx+14},{hy-8} Z", "#7a1f2b", sw=1.6)
                        + rect(hx - 14, hy - 11, 28.5, 6, shade("#7a1f2b", 1.2), sw=1.3, rx=2) + circle(hx, hy - 27, 3.5, "#7a1f2b", sw=1.2))
-        if self.shades_up:
-            out.append(ellipse(hx + 1, hy - 12, 4.8, 3, "#22242a", sw=1) + ellipse(hx + 10, hy - 12.5, 4.5, 3, "#22242a", sw=1)
-                       + line(hx + 5.5, hy - 12.5, hx + 6, hy - 12.5, sw=1.2))
         tilt = self.head_tilt
         g = "".join(out)
         tr = f' transform="rotate({tilt} {hx} {hy+12})"' if tilt else ""
@@ -500,52 +577,156 @@ class Person:
         return f"<g{tr}>{g}</g>"
 
     def _face(self, out, hx, hy):
+        """Visage 3/4 tourné vers la droite. Expressions : neutral, smile, grin, laugh, talk, o, surprised,
+        shocked, worried, nervous, sad, angry, sly, thinking, wink, tired, yawn, sleep."""
+        e = "sleep" if self.sleep else self.expr
         ex1, ex2, ey = hx + 1, hx + 9, hy - 1
-        if self.sleep or self.expr == "sleep":
-            out.append(path(f"M{ex1-2},{ey} Q{ex1},{ey+2} {ex1+2},{ey} M{ex2-2},{ey} Q{ex2},{ey+2} {ex2+2},{ey}", sw=1.3))
-        else:
-            out.append(circle(ex1, ey, 1.7, INK, sw=0))
-            out.append(circle(ex2, ey, 1.6, INK, sw=0))
-            if self.expr in ("worried", "surprised"):
-                out.append(path(f"M{ex1-3},{ey-6} L{ex1+2},{ey-7} M{ex2-2},{ey-7} L{ex2+3},{ey-5}", sw=1.3))
-            elif self.expr == "sly":
-                out.append(path(f"M{ex1-3},{ey-4} L{ex1+3},{ey-5} M{ex2-3},{ey-5} L{ex2+3},{ey-6}", sw=1.4))
+        light = self.hair_color in (HAIR["blanc"], HAIR["gris"], "#e6dfd2")
+        bc = "#6e665c" if light else shade(self.hair_color, 0.75)
+        sk = self.skin
+        # --- yeux
+        def eye(x, mode):
+            if mode == "closed_up":
+                return path(f"M{x-2.3},{ey+0.8} Q{x},{ey-2.2} {x+2.3},{ey+0.8}", sw=1.3)
+            if mode == "closed_down":
+                return path(f"M{x-2.2},{ey} Q{x},{ey+2.2} {x+2.2},{ey}", sw=1.3)
+            if mode == "wide":
+                return ellipse(x, ey, 2.7, 3.3, "#fbfaf6", sw=0.9) + circle(x + 0.6, ey, 1.05, INK, sw=0)
+            st = self.eye_style
+            if st == "dot":
+                o = circle(x, ey, 1.7, INK, sw=0)
             else:
-                out.append(path(f"M{ex1-3},{ey-5} Q{ex1},{ey-7} {ex1+3},{ey-5} M{ex2-2},{ey-5} Q{ex2+1},{ey-7} {ex2+3},{ey-5}", sw=1.1))
+                o = ellipse(x, ey, 2.3, 2.8, "#fbfaf6", sw=0.9) + circle(x + 0.8, ey + 0.3, 1.35, INK, sw=0)
+            if st == "lidded" or mode == "tired":
+                o += path(f"M{x-2.6},{ey-0.3} Q{x},{ey-3.8} {x+2.6},{ey-0.3} Z", sk, sw=0.9)
+            if st == "lash":
+                o += line(x + 1.6, ey - 1.6, x + 3.2, ey - 3, sw=0.9) + line(x + 2.2, ey - 0.6, x + 3.8, ey - 1.4, sw=0.9)
+            if mode == "tired":
+                o += path(f"M{x-1.8},{ey+2.6} q1.8,1.2 3.6,0", sw=0.7)
+            return o
+        if e == "sleep":
+            m1 = m2 = "closed_down"
+        elif e in ("laugh", "grin"):
+            m1 = m2 = "closed_up"
+        elif e == "wink":
+            m1, m2 = "open", "closed_up"
+        elif e in ("surprised", "o", "shocked"):
+            m1 = m2 = "wide"
+        elif e in ("tired", "yawn"):
+            m1 = m2 = "tired"
+        else:
+            m1 = m2 = "open"
+        out.append(eye(ex1, m1) + eye(ex2, m2))
+        # --- sourcils
+        bw = self.brow_w
+        def brow(x, a, b, peak=None):
+            if peak is None:
+                return path(f"M{x-3},{ey+a} L{x+3},{ey+b}", stroke=bc, sw=bw)
+            return path(f"M{x-3},{ey+a} Q{x},{ey+peak} {x+3},{ey+b}", stroke=bc, sw=bw)
+        if e in ("surprised", "o", "shocked", "laugh"):
+            bs = brow(ex1, -6.5, -6.5, -9.5) + brow(ex2, -6.5, -6.5, -9.5)
+        elif e in ("worried", "nervous", "sad"):
+            bs = brow(ex1, -4.5, -7) + brow(ex2, -7, -4.5)
+        elif e == "angry":
+            bs = brow(ex1, -7, -3.8) + brow(ex2, -3.8, -7)
+        elif e in ("sly", "thinking"):
+            bs = brow(ex1, -5.5, -4.2) + brow(ex2, -6, -6.5, -9)
+        elif e == "sleep":
+            bs = brow(ex1, -4.5, -4.5, -5.5) + brow(ex2, -4.5, -4.5, -5.5)
+        else:
+            bs = brow(ex1, -4.8, -5.2, -6.8) + brow(ex2, -5.2, -4.8, -6.8)
+        out.append(bs)
+        # --- rides, taches de rousseur
         if self.age:
             out.append(path(f"M{ex2+4},{ey+1} l3,1 M{ex2+4},{ey+3} l3,0", sw=0.9))
-            out.append(path(f"M{hx+3},{hy+6} q3,2 6,0", sw=0.9))
-        # nez
-        if self.nose == "pointy":
-            out.append(path(f"M{hx+11},{hy-4} L{hx+22},{hy+4} L{hx+12},{hy+6}", self.skin, sw=1.4))
+            out.append(path(f"M{hx-3},{hy-10} q5,-1.5 10,0 M{hx-1},{hy-12.5} q4,-1.2 8,0", sw=0.7))
+            out.append(path(f"M{hx+10},{hy+4} q-1.5,3 0.5,6", sw=0.8))
+            out.append(path(f"M{ex1-1.6},{ey+3} q1.6,1 3.2,0 M{ex2-1.6},{ey+3} q1.6,1 3.2,0", sw=0.6))
+        if self.freckles:
+            for dx_, dy_ in ((8, 3), (10.5, 4.2), (12, 2.6), (3.5, 3.4), (5.6, 4.6)):
+                out.append(circle(hx + dx_, hy + dy_, 0.55, "#a8653a", sw=0))
+        # --- nez
+        n = self.nose
+        if n == "pointy":
+            out.append(path(f"M{hx+11},{hy-4} L{hx+22},{hy+4} L{hx+12},{hy+6}", sk, sw=1.4))
+        elif n == "button":
+            out.append(path(f"M{hx+12},{hy+1} Q{hx+16},{hy+1} {hx+15.5},{hy+4.5} Q{hx+14},{hy+6.5} {hx+12},{hy+5.5}", sk, sw=1.3))
+        elif n == "long":
+            out.append(path(f"M{hx+11},{hy-3} Q{hx+19},{hy+4} {hx+13},{hy+7}", sk, sw=1.4))
+        elif n == "hook":
+            out.append(path(f"M{hx+11},{hy-4} Q{hx+19.5},{hy-1.5} {hx+16},{hy+6} L{hx+12},{hy+6}", sk, sw=1.4))
+        elif n == "wide":
+            out.append(path(f"M{hx+11},{hy} Q{hx+18},{hy+2} {hx+16},{hy+6.5} Q{hx+13},{hy+8} {hx+10.5},{hy+6}", sk, sw=1.4))
         else:
-            out.append(path(f"M{hx+12},{hy-1} Q{hx+17},{hy+5} {hx+12},{hy+6}", self.skin, sw=1.4))
-        mx, my = hx + 7, hy + 9
-        if self.expr in ("smile", "laugh"):
-            out.append(path(f"M{mx-4},{my-1} Q{mx},{my+4} {mx+4},{my-1}", "#8a3b2e" if self.expr == "laugh" else "none", sw=1.4))
-        elif self.expr in ("surprised", "o", "talk"):
-            out.append(ellipse(mx, my, 2.2, 2.6 if self.expr != "talk" else 1.8, "#6e2b22", sw=1.2))
-        elif self.expr == "worried":
-            out.append(path(f"M{mx-4},{my+1} Q{mx},{my-2} {mx+4},{my+1}", sw=1.4))
-        elif self.expr == "sly":
-            out.append(path(f"M{mx-4},{my} Q{mx+1},{my+2} {mx+4},{my-2}", sw=1.4))
-        else:
+            out.append(path(f"M{hx+12},{hy-1} Q{hx+17},{hy+5} {hx+12},{hy+6}", sk, sw=1.4))
+        # --- bouche
+        mx, my, w = hx + 7, hy + 9.5, 4 * self.mouth_w
+        if e == "smile" or (e == "neutral" and self.neutral_smile):
+            k = 3.5 if e == "smile" else 1.8
+            out.append(path(f"M{mx-w},{my-1} Q{mx},{my+k} {mx+w},{my-1}", sw=1.4))
+        elif e == "grin":
+            out.append(path(f"M{mx-w-1},{my-1.5} Q{mx},{my+5} {mx+w+1},{my-1.5} Q{mx},{my+0.8} {mx-w-1},{my-1.5} Z", "#fbfaf6", sw=1.2))
+        elif e == "laugh":
+            out.append(path(f"M{mx-w-0.5},{my-1.5} Q{mx},{my+8} {mx+w+0.5},{my-1.5} Z", "#7a2a24", sw=1.3)
+                       + path(f"M{mx-w+0.6},{my-1} L{mx+w-0.6},{my-1} L{mx+w-1.2},{my+0.6} L{mx-w+1.2},{my+0.6} Z", "#fbfaf6", stroke="none")
+                       + ellipse(mx + 0.5, my + 3.2, 2.2, 1.2, "#e07a7a", stroke="none"))
+        elif e == "talk":
+            out.append(path(f"M{mx-w+0.8},{my-0.5} Q{mx},{my+4} {mx+w-0.8},{my-0.5} Q{mx},{my+0.6} {mx-w+0.8},{my-0.5} Z", "#6e2b22", sw=1.1))
+        elif e in ("o", "surprised"):
+            out.append(ellipse(mx, my + 0.5, 2.1, 2.7, "#6e2b22", sw=1.2))
+        elif e in ("shocked", "yawn"):
+            out.append(ellipse(mx, my + 1.5, 3.2, 4.2, "#6e2b22", sw=1.2) + ellipse(mx, my + 3.5, 1.8, 1, "#e07a7a", stroke="none"))
+        elif e in ("worried", "nervous"):
+            out.append(path(f"M{mx-w},{my+1} q{w/3},-1.6 {2*w/3},0 q{w/3},1.6 {2*w/3},0 q{w/3},-1.6 {2*w/3},0", sw=1.2))
+        elif e in ("sad", "angry"):
+            out.append(path(f"M{mx-w},{my+1.5} Q{mx},{my-2.2} {mx+w},{my+1.5}", sw=1.4))
+        elif e == "sly":
+            out.append(path(f"M{mx-w},{my} Q{mx+1},{my+2} {mx+w},{my-2.6}", sw=1.4) + path(f"M{mx+w+0.6},{my-3.2} q0.8,0.8 0,1.8", sw=0.8))
+        elif e == "thinking":
+            out.append(path(f"M{mx-2},{my+0.6} L{mx+3},{my-0.6}", sw=1.4))
+        elif e == "wink":
+            out.append(path(f"M{mx-w},{my-1} Q{mx},{my+3} {mx+w},{my-1.5}", sw=1.4))
+        elif e != "sleep":
             out.append(path(f"M{mx-3},{my} L{mx+3},{my}", sw=1.4))
-        out.append(circle(hx + 10, hy + 5, 2.6, "#e0745a", sw=0, extra='opacity="0.25"'))
+        else:
+            out.append(ellipse(mx, my + 0.5, 1.4, 1.1, "#6e2b22", sw=1))
+        blush = 0.45 if e in ("laugh", "grin", "nervous") else 0.25
+        out.append(circle(hx + 10, hy + 5, 2.6, "#e0745a", sw=0, extra=f'opacity="{blush}"'))
+        if e == "nervous":
+            out.append(path(f"M{hx-6},{hy-10} q-2.4,4 0,5.6 q2.4,-1.6 0,-5.6 Z", "#bfe3f2", sw=0.8))
+        # --- pilosité
+        hc = self.hair_color
+        bs_ = self.beard_style
+        if bs_ in ("full", "short"):
+            low = 20 if bs_ == "full" else 15
+            out.append(path(f"M{hx-9},{hy+4} C{hx-8},{hy+low-2} {hx+8},{hy+low} {hx+14},{hy+8} "
+                            f"C{hx+10},{hy+12} {hx+4},{hy+12} {hx+2},{hy+9} C{hx-2},{hy+11} {hx-6},{hy+9} {hx-9},{hy+4} Z", hc, sw=1.4))
+            out.append(path(f"M{hx+3},{hy+7.5} Q{hx+8},{hy+5.5} {hx+13},{hy+7.5} Q{hx+8},{hy+8.8} {hx+3},{hy+7.5} Z", hc, sw=1))
+        elif bs_ == "goatee":
+            out.append(path(f"M{hx+3},{hy+12} Q{hx+7},{hy+19} {hx+11},{hy+12} Q{hx+7},{hy+14} {hx+3},{hy+12} Z", hc, sw=1.1))
+            out.append(path(f"M{hx+3},{hy+7.5} Q{hx+8},{hy+5.5} {hx+13},{hy+7.5} Q{hx+8},{hy+8.8} {hx+3},{hy+7.5} Z", hc, sw=1))
+        elif bs_ == "stubble":
+            rr = random.Random(self.seed)
+            for _ in range(22):
+                a_ = rr.uniform(0.2, 2.6)
+                out.append(circle(hx + 3 + math.cos(a_) * 9, hy + 5 + math.sin(a_) * 8, 0.45, shade(hc, 0.8), sw=0))
         if self.mustache == "handlebar":
             mc = self.hair_color if self.hair_color not in ("#e6dfd2",) else INK
             out.append(path(f"M{hx+11},{hy+6.5} C{hx+8},{hy+8.5} {hx+4},{hy+8} {hx+2},{hy+4} C{hx+4},{hy+6} {hx+7},{hy+6} {hx+11},{hy+5.5} Z", mc, sw=1)
                        + path(f"M{hx+11},{hy+6.5} C{hx+14},{hy+8.5} {hx+18},{hy+7.5} {hx+19},{hy+3} C{hx+17},{hy+5.5} {hx+14},{hy+6} {hx+11},{hy+5.5} Z", mc, sw=1))
-        if self.beard:
-            out.append(path(f"M{hx-9},{hy+4} C{hx-8},{hy+18} {hx+8},{hy+20} {hx+14},{hy+8} "
-                            f"C{hx+10},{hy+12} {hx+4},{hy+12} {hx+2},{hy+9} C{hx-2},{hy+11} {hx-6},{hy+9} {hx-9},{hy+4} Z",
-                            self.hair_color, sw=1.4))
+        # --- lunettes
         if self.glasses:
             gc = self.glasses if isinstance(self.glasses, str) else INK
-            out.append(circle(ex1, ey, 4, "#ffffff", stroke=gc, sw=1.3, extra='fill-opacity="0.25"'))
-            out.append(circle(ex2, ey, 3.8, "#ffffff", stroke=gc, sw=1.3, extra='fill-opacity="0.25"'))
+            if self.seed % 2:
+                out.append(circle(ex1, ey, 4, "#ffffff", stroke=gc, sw=1.3, extra='fill-opacity="0.25"'))
+                out.append(circle(ex2, ey, 3.8, "#ffffff", stroke=gc, sw=1.3, extra='fill-opacity="0.25"'))
+            else:
+                out.append(rect(ex1 - 4, ey - 3, 8, 6, "#ffffff", stroke=gc, sw=1.3, rx=1.5, extra='fill-opacity="0.25"'))
+                out.append(rect(ex2 - 3.6, ey - 3, 7.4, 6, "#ffffff", stroke=gc, sw=1.3, rx=1.5, extra='fill-opacity="0.25"'))
             out.append(path(f"M{ex1+4},{ey} L{ex2-4},{ey} M{ex1-4},{ey} L{hx-9},{ey-1}", stroke=gc, sw=1.2))
-
+        if self.shades_up:
+            out.append(ellipse(hx + 1, hy - 12, 4.8, 3, "#22242a", sw=1) + ellipse(hx + 10, hy - 12.5, 4.5, 3, "#22242a", sw=1)
+                       + line(hx + 5.5, hy - 12.5, hx + 6, hy - 12.5, sw=1.2))
 
     def render(self, x, y, facing=1, s=1.0):
         s = s * self.height

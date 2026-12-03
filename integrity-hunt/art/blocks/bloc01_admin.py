@@ -89,8 +89,8 @@ put(roof, rand_person(302, sit=True, back=True, arms="type"), 400, 110, 1)
 put(roof, rand_person(303, arms="offer", expr="smile", top="#4f6d3a", badge=None), 1230, 40, -1,
     extra=lambda hds, x, y: rect(hds["R"][0] - 22, hds["R"][1] - 8, 22, 14, "#588b8b", sw=1.4, rx=3) + line(hds["R"][0] - 22, hds["R"][1] - 6, hds["R"][0] - 36, hds["R"][1] + 4, stroke="#588b8b", sw=3))
 put(roof, rand_person(304, top="#e07a2a", badge="#e07a2a", arms="chin", expr="neutral"), 1640, 250, 1)
-put(roof, rand_person(305, arms="point", expr="talk"), 600, 60, 1)
-put(roof, rand_person(306, arms="crossed", expr="smile"), 680, 70, -1)
+put(roof, rand_person(305, arms="explain2", expr="talk"), 600, 60, 1)
+put(roof, rand_person(306, arms="crossed", expr="thinking"), 680, 70, -1)
 art.append(roof.render_items())
 
 
@@ -223,11 +223,11 @@ workstation(A, 960, 300, 102, arms="phone", expr="talk")
 workstation(A, 2120, 120, 103, facing_viewer=False, content="table")
 workstation(A, 160, 150, 104, facing_viewer=False, content="call")
 # le manager félicite un collaborateur (leurre)
-put(A, rand_person(105, hair="short", jacket="#2f4858", tie="#e0a458", arms="offer", expr="smile", age=1), 1150, 50, 1)
-put(A, rand_person(106, hair="bun", arms="offer", expr="laugh"), 1235, 50, -1)
+put(A, rand_person(105, hair="short", jacket="#2f4858", tie="#e0a458", arms="handshake", expr="grin", age=1), 1150, 50, 1)
+put(A, rand_person(106, hair="bun", arms="handshake", expr="laugh"), 1235, 50, -1)
 zone("l-felicitations", "leurre", "Un manager félicite un collaborateur", *A.p(1100, 50, 200), *A.p(1290, 40))
 # discussion à deux près de la fenêtre
-put(A, rand_person(107, arms="crossed", expr="talk"), 1660, 360, 1)
+put(A, rand_person(107, arms="explain", expr="talk"), 1660, 360, 1)
 put(A, rand_person(108, arms="hold_doc", expr="smile"), 1735, 350, -1, extra=lambda hds, x, y: doc(hds["R"][0] - 8, hds["R"][1] - 18, 20, 26))
 # agent d'entretien
 put(A, rand_person(109, top="#5c8a8a", bottom="#5c8a8a", badge=None, arms="carry", expr="neutral"), 1900, 40, -1,
@@ -369,7 +369,7 @@ put(F, rand_person(205, arms="hold_doc", expr="talk"), 2010, 110, -1, extra=lamb
 put(F, rand_person(206, arms="chin", expr="laugh"), 560, 40, 1, extra=lambda hds, x, y: coffee_cup(hds["R"][0] + 2, hds["R"][1] + 4))
 put(F, rand_person(207, arms="offer", expr="talk"), 640, 30, -1, extra=lambda hds, x, y: coffee_cup(hds["R"][0], hds["R"][1] + 2, "#bfe0d8"))
 put(F, rand_person(208, arms="phone", walk=1, expr="talk"), 1080, 30, 1, extra=lambda hds, x, y: rect(hds["R"][0] - 3, hds["R"][1] - 8, 6, 11, "#3a3a42", sw=1))
-put(F, rand_person(209, arms="point", expr="smile"), 1660, 120, 1)
+put(F, rand_person(209, arms="thumbsup", expr="wink"), 1660, 120, 1)
 x, y = F.p(2290, 60)
 F.add(60, rect(x - 14, y - 34, 28, 34, "#5c6b73", sw=1.6, rx=2) + doc(x - 10, y - 44, 18, 14, rot=-20, lines=1))
 art.append(F.render_items())
