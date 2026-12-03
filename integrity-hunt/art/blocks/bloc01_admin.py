@@ -1,6 +1,7 @@
 """Bloc 01 — Bâtiment administratif, aile ouest (coupe) : toit-terrasse, étage Achats, étage Finance.
 
 Situations à risque contenues : 01 (cadeau du fournisseur, Achats), 06 (prestation fictive, Finance).
+Dans les deux, le tiers est LE CORRUPTEUR (personnage récurrent, voir kit/campus.py), déguisé.
 Leurres : anniversaire avec cadeau, remise d'un échantillon technique, contrôle de documents,
 prestataire qui travaille réellement.
 Humour : feuille emportée par le vent, trop de cafés, pile de dossiers, chat, sieste, personnage récurrent.
@@ -152,8 +153,7 @@ A.add(DZ1 + 71, chair_back(px - 2, py))
 put(A, Person(14, hair="short", hair_color=HAIR["noir"], skin=SKIN[2], top="#f4efe6", jacket=None, tie="#3d5a80", glasses=True,
               badge="#3d5a80", sit=True, arms="write", expr="o", look=-1), DX1 + 110, DZ1 + 70, -1)
 # le fournisseur (badge visiteur orange), regard par-dessus l'épaule, cadeau tenu bas
-p_sup = Person(15, hair="receding", hair_color=HAIR["chatain"], skin=SKIN[1], top="#f1e3c8", jacket="#5c6b73", tie="#a44a3f",
-               badge="#e07a2a", arms="offer_low", expr="sly", look=-1, build=1.08)
+p_sup = corrupter("fournisseur", arms="offer_low", expr="sly", look=-1)   # le corrupteur, déguisé en fournisseur
 put(A, p_sup, DX1 - 40, DZ1 - 10, 1,
     extra=lambda hds, x, y: gift(hds["R"][0] - 4, hds["R"][1] - 12, 24, 17, "#b5323a", "#e9c46a"))
 x, y = A.p(DX1 - 95, DZ1 - 20)
@@ -295,8 +295,7 @@ put(F, Person(42, hair="bun", hair_color=HAIR["brun"], skin=SKIN[1], top="#f4efe
               sit=True, arms="stamp", expr="neutral"), DX6 + 120, DZ6 + 70, 1,
     extra=lambda hds, x, y: stamp(hds["R"][0], hds["R"][1] + 6))
 # le prestataire : présente un rapport ouvert… aux pages blanches ; carton « livrables » vide à ses pieds
-p_pre = Person(43, hair="short", hair_color=HAIR["noir"], skin=SKIN[4], top="#f1e3c8", jacket="#6b4e71", badge="#e07a2a", arms="present",
-               expr="smile", look=1, build=1.05)
+p_pre = corrupter("consultant", arms="present", expr="smile")   # le corrupteur, déguisé en consultant
 def blank_report(hds, x, y):
     cx, cy = hds["R"][0] - 2, hds["R"][1] - 8
     return (path(f"M{cx-34},{cy-14} L{cx-2},{cy-18} L{cx-2},{cy+16} L{cx-34},{cy+20} Z", "#fbfaf6", sw=1.4)

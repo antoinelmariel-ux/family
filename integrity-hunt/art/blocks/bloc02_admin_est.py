@@ -2,6 +2,7 @@
 internationale, Ressources humaines, pignon est.
 
 Situations à risque contenues : 08 (l'intermédiaire douteux), 02 (le recrutement de complaisance).
+Dans les deux, le tiers est LE CORRUPTEUR, déguisé ; le « proche » candidat a son air de famille.
 Leurres : visioconférence avec un partenaire étranger, candidats en attente d'entretien,
 accueil d'un nouvel arrivant avec son kit.
 Humour : voyageur en décalage horaire, avion en papier, plante trop arrosée, apiculteur sur le toit,
@@ -251,8 +252,7 @@ px, py = C.p(TX + 70, TZ + 60)
 C.add(TZ + 61, chair_back(px, py, "#2f4858"))
 put(C, rand_person(530, hair="bun", hair_color=HAIR["noir"], skin=SKIN[3], jacket="#2f4858", top="#f4efe6", badge="#3d5a80", glasses=True,
                    sit=True, arms="chin", expr="o", legwear="pants", age=0), TX + 70, TZ + 60, 1)
-p_int = Person(531, hair="short", hair_color=HAIR["noir"], skin=SKIN[2], top="#f4efe6", jacket="#22304a", tie="#c8a04a", badge="#e07a2a",
-               arms={"L": [(-10, -86), (14, -82)], "R": [(24, -96), (40, -104)]}, expr="sly", lean=6, build=1.05)
+p_int = corrupter("intermediaire", arms={"L": [(-10, -86), (14, -82)], "R": [(24, -96), (40, -104)]}, expr="sly", lean=6)
 put(C, p_int, TX + 230, TZ - 20, -1, extra=lambda hds, x, y: tablet_photo(hds["R"][0] - 4, hds["R"][1] - 6)
     + rect(hds["L"][0] - 3, hds["L"][1] - 2, 6, 4, "#e9c46a", sw=0.6))
 x, y = C.p(TX + 260, TZ - 50)
@@ -312,8 +312,8 @@ cands = [dict(arms="write", expr="worried"), dict(arms="type", expr="neutral"), 
 for i, kw in enumerate(cands):
     put(R, rand_person(560 + i, sit=True, jacket="#2f4858" if i == 0 else None, badge=None, **kw), 2540 + i * 84, 330, 1,
         extra=lambda hds, x, y: doc(hds["R"][0] - 10, hds["R"][1] - 10, 18, 14, lines=2))
-p_rel = Person(563, hair="spiky", hair_color=HAIR["blond"], skin=SKIN[0], top="#9cb8b0", glasses="#a44a3f", sit=True, arms="phone",
-               expr="neutral", badge=None)
+p_rel = Person(563, hair="slick", hair_color=FOX_HAIR, skin=FOX_SKIN, streak=True, nose="pointy", top="#9cb8b0", sit=True,
+               arms="phone", expr="neutral", badge=None, build=0.92)
 put(R, p_rel, 2540 + 3 * 84, 330, -1, extra=lambda hds, x, y: rect(hds["R"][0] - 3, hds["R"][1] - 8, 6, 11, "#3a3a42", sw=1))
 zone("l-candidats", "leurre", "Des candidats attendent leur entretien", *R.p(2500, 330, 210), *R.p(2860, 320))
 put(R, rand_person(564, hair="hijab", arms="hold_doc", expr="smile", badge="#3d5a80"), 2480, 190, 1,
@@ -329,9 +329,8 @@ px, py = R.p(MX + 100, MZ + 70)
 R.add(MZ + 71, chair_back(px, py, "#8e5572"))
 put(R, rand_person(570, hair="short", hair_color=HAIR["gris"], skin=SKIN[4], jacket="#355c4b", top="#f4efe6", badge="#3d5a80", sit=True,
                    arms="write", expr="neutral", age=1, beard=True), MX + 100, MZ + 70, -1)
-p_par = Person(571, hair="spiky", hair_color=HAIR["blond"], skin=SKIN[0], top="#f1e3c8", jacket="#7a6a55", tie="#7d4a8a", badge="#e07a2a",
-               glasses="#a44a3f", age=1, arms={"L": [(-6, -92), (12, -108)], "R": [(22, -86), (38, -84)]}, expr="smile", build=1.1)
-put(R, p_par, MX - 50, MZ - 10, 1, extra=lambda hds, x, y: cv_doc(hds["R"][0] - 4, hds["R"][1] - 14) + contract_doc(hds["L"][0] - 14, hds["L"][1] - 24))
+p_par = corrupter("partenaire", arms={"L": [(-6, -88), (14, -94)], "R": [(22, -86), (38, -84)]}, expr="smile")
+put(R, p_par, MX - 50, MZ - 10, 1, extra=lambda hds, x, y: cv_doc(hds["R"][0] - 4, hds["R"][1] - 14, hair=FOX_HAIR) + contract_doc(hds["L"][0] - 6, hds["L"][1] - 16))
 zone("s02", "risque", "Le recrutement de complaisance", *R.p(MX - 110, MZ - 10, 210), *R.p(MX + 205, MZ - 10))
 
 # LEURRE : accueil d'un nouvel arrivant (kit d'accueil)

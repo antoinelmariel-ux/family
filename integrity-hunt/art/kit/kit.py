@@ -104,7 +104,8 @@ class Person:
                  jacket=None, legwear="pants", shoes=None, glasses=False, beard=False, tie=None,
                  badge=None, arms="down", expr="neutral", look=1, back=False, sit=False, walk=0,
                  build=1.0, height=1.0, age=0, hat=None, scarf=None, wheelchair=False, sleep=False,
-                 head_tilt=0, lean=0):
+                 head_tilt=0, lean=0, nose="round", mustache=None, streak=False, pin=False, vest=False,
+                 bowtie=None, shades_up=False):
         rnd = random.Random(seed)
         self.skin = skin or rnd.choice(SKIN)
         self.hair = hair
@@ -119,6 +120,8 @@ class Person:
         self.expr, self.look, self.back, self.sit, self.walk = expr, look, back, sit, walk
         self.build, self.height, self.age, self.hat, self.scarf = build, height, age, hat, scarf
         self.wheelchair, self.sleep, self.head_tilt, self.lean = wheelchair, sleep, head_tilt, lean
+        self.nose, self.mustache, self.streak, self.pin, self.vest = nose, mustache, streak, pin, vest
+        self.bowtie, self.shades_up = bowtie, shades_up
         self.hands = {}
 
     # -- pièces --------------------------------------------------------------------------------
@@ -176,6 +179,20 @@ class Person:
         if self.scarf:
             out.append(path(f"M-9,{y0} Q0,{y0+8} 9,{y0} L8,{y0+4} Q0,{y0+12} -8,{y0+4} Z", self.scarf, sw=1.4))
             out.append(limb([(4, y0 + 5), (7, y0 + 26)], 5, self.scarf))
+        if self.vest:
+            for sg in (-1, 1):
+                pv = [(sg * (sw - 0.5), y0 + 6), (sg * 5, y0), (sg * 4, y1), (sg * (hw - 0.5), y1)]
+                out.append(poly(pv, "#d6df3c", sw=1.4))
+                out.append(line(sg * (sw - 1), y0 + 30, sg * 5, y0 + 30, stroke="#f4f4f0", sw=3))
+                out.append(line(sg * (sw - 0.5), y0 + 38, sg * 4.5, y0 + 38, stroke="#f4f4f0", sw=3))
+        if self.bowtie:
+            out.append(poly([(0, y0 + 2), (-6, y0 - 1), (-6, y0 + 5)], self.bowtie, sw=1.1)
+                       + poly([(0, y0 + 2), (6, y0 - 1), (6, y0 + 5)], self.bowtie, sw=1.1) + circle(0, y0 + 2, 1.6, self.bowtie, sw=0.8))
+        if self.pin:
+            px_, py_ = 10 * b, y0 + 13
+            out.append(poly([(px_ - 3.5, py_), (px_ + 3.5, py_), (px_, py_ + 5.5)], "#d4a537", sw=0.9)
+                       + poly([(px_ - 3.5, py_), (px_ - 3, py_ - 3.5), (px_ - 1.2, py_)], "#d4a537", sw=0.8)
+                       + poly([(px_ + 1.2, py_), (px_ + 3, py_ - 3.5), (px_ + 3.5, py_)], "#d4a537", sw=0.8))
         if self.badge:
             out.append(path(f"M-6,{y0} L2,{y0+26} L8,{y0}", stroke=self.badge, sw=1.4))
             out.append(rect(-2, y0 + 25, 9, 11, "#fbf6ec", sw=1.2, rx=1))
@@ -238,6 +255,12 @@ class Person:
                                 f"C{hx+13},{hy-16} {hx+16},{hy-10} {hx+14},{hy-5} "
                                 f"C{hx+8},{hy-10} {hx+1},{hy-10} {hx-4},{hy-7} C{hx-7},{hy-4} {hx-8},{hy} {hx-9},{hy+5} Z",
                                 hc, sw=1.6))
+            if h == "slick":
+                out.append(path(f"M{hx-12},{hy+3} C{hx-15},{hy-14} {hx-2},{hy-19} {hx+8},{hy-17} "
+                                f"C{hx+14},{hy-15} {hx+15},{hy-11} {hx+13},{hy-8} C{hx+6},{hy-12} {hx-2},{hy-11} {hx-7},{hy-6} "
+                                f"C{hx-9},{hy-3} {hx-9},{hy+1} {hx-9},{hy+5} Z", hc, sw=1.6))
+            if self.streak and h in ("slick", "short", "spiky", "receding"):
+                out.append(path(f"M{hx-7},{hy-6} C{hx-5},{hy-11} {hx-1},{hy-14} {hx+6},{hy-14.5}", stroke="#d9d7d0", sw=2))
             if h == "spiky":
                 out.append(path(f"M{hx-10},{hy-14} L{hx-7},{hy-20} L{hx-3},{hy-17} L{hx+1},{hy-21} L{hx+4},{hy-17} "
                                 f"L{hx+9},{hy-19} L{hx+11},{hy-13} Z", hc, sw=1.4))
@@ -254,6 +277,19 @@ class Person:
         if self.hat == "beret":
             out.append(path(f"M{hx-14},{hy-9} C{hx-14},{hy-24} {hx+16},{hy-26} {hx+16},{hy-10} C{hx+6},{hy-13} {hx-6},{hy-13} {hx-14},{hy-9} Z",
                             "#6b2f4a", sw=1.5))
+        if self.hat == "fedora":
+            out.append(path(f"M{hx-11},{hy-11} C{hx-12},{hy-30} {hx+13},{hy-31} {hx+13},{hy-11} Z", "#4a3f3a", sw=1.6)
+                       + rect(hx - 11.5, hy - 17, 25, 5, "#7a1f2b", sw=1)
+                       + ellipse(hx + 1, hy - 11, 20, 4.5, "#4a3f3a", sw=1.6))
+        if self.hat == "cap":
+            out.append(path(f"M{hx-13},{hy-6} C{hx-13},{hy-25} {hx+14},{hy-25} {hx+14},{hy-8} Z", "#7a1f2b", sw=1.6)
+                       + path(f"M{hx+9},{hy-9} L{hx+27},{hy-6} L{hx+12},{hy-4} Z", "#7a1f2b", sw=1.4))
+        if self.hat == "beanie":
+            out.append(path(f"M{hx-13},{hy-7} C{hx-14},{hy-28} {hx+15},{hy-28} {hx+14},{hy-8} Z", "#7a1f2b", sw=1.6)
+                       + rect(hx - 14, hy - 11, 28.5, 6, shade("#7a1f2b", 1.2), sw=1.3, rx=2) + circle(hx, hy - 27, 3.5, "#7a1f2b", sw=1.2))
+        if self.shades_up:
+            out.append(ellipse(hx + 1, hy - 12, 4.8, 3, "#22242a", sw=1) + ellipse(hx + 10, hy - 12.5, 4.5, 3, "#22242a", sw=1)
+                       + line(hx + 5.5, hy - 12.5, hx + 6, hy - 12.5, sw=1.2))
         tilt = self.head_tilt
         g = "".join(out)
         tr = f' transform="rotate({tilt} {hx} {hy+12})"' if tilt else ""
@@ -278,7 +314,10 @@ class Person:
             out.append(path(f"M{ex2+4},{ey+1} l3,1 M{ex2+4},{ey+3} l3,0", sw=0.9))
             out.append(path(f"M{hx+3},{hy+6} q3,2 6,0", sw=0.9))
         # nez
-        out.append(path(f"M{hx+12},{hy-1} Q{hx+17},{hy+5} {hx+12},{hy+6}", self.skin, sw=1.4))
+        if self.nose == "pointy":
+            out.append(path(f"M{hx+11},{hy-4} L{hx+22},{hy+4} L{hx+12},{hy+6}", self.skin, sw=1.4))
+        else:
+            out.append(path(f"M{hx+12},{hy-1} Q{hx+17},{hy+5} {hx+12},{hy+6}", self.skin, sw=1.4))
         mx, my = hx + 7, hy + 9
         if self.expr in ("smile", "laugh"):
             out.append(path(f"M{mx-4},{my-1} Q{mx},{my+4} {mx+4},{my-1}", "#8a3b2e" if self.expr == "laugh" else "none", sw=1.4))
@@ -291,6 +330,10 @@ class Person:
         else:
             out.append(path(f"M{mx-3},{my} L{mx+3},{my}", sw=1.4))
         out.append(circle(hx + 10, hy + 5, 2.6, "#e0745a", sw=0, extra='opacity="0.25"'))
+        if self.mustache == "handlebar":
+            mc = self.hair_color if self.hair_color not in ("#e6dfd2",) else INK
+            out.append(path(f"M{hx+11},{hy+6.5} C{hx+8},{hy+8.5} {hx+4},{hy+8} {hx+2},{hy+4} C{hx+4},{hy+6} {hx+7},{hy+6} {hx+11},{hy+5.5} Z", mc, sw=1)
+                       + path(f"M{hx+11},{hy+6.5} C{hx+14},{hy+8.5} {hx+18},{hy+7.5} {hx+19},{hy+3} C{hx+17},{hy+5.5} {hx+14},{hy+6} {hx+11},{hy+5.5} Z", mc, sw=1))
         if self.beard:
             out.append(path(f"M{hx-9},{hy+4} C{hx-8},{hy+18} {hx+8},{hy+20} {hx+14},{hy+8} "
                             f"C{hx+10},{hy+12} {hx+4},{hy+12} {hx+2},{hy+9} C{hx-2},{hy+11} {hx-6},{hy+9} {hx-9},{hy+4} Z",

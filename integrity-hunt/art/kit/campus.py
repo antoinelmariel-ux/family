@@ -426,3 +426,35 @@ def wall_section(x, y_top, y_bot, thick=40):
 
 def doorway(r, X, Z0, Z1, h=210, col="#5a4632"):
     return poly([r.p(X, Z0), r.p(X, Z1), r.p(X, Z1, h), r.p(X, Z0, h)], col, sw=2)
+
+
+# ------------------------------------------------------------------------------------------
+# LE CORRUPTEUR — personnage récurrent des situations à risque (nom de code : « le Renard »)
+# Invariants (jamais modifiés par un déguisement) : grand et mince, nez long et pointu,
+# moustache en guidon, cheveux noirs gominés avec une mèche argentée (si visibles),
+# pin's doré en tête de renard sur la poitrine.
+# ------------------------------------------------------------------------------------------
+FOX_HAIR = "#1f1a1c"
+FOX_SKIN = "#eebf98"
+
+DISGUISES = {
+    # situation : tenue
+    "fournisseur":   dict(top="#f1e3c8", jacket="#5c6b73", tie="#7a1f2b", bottom="#3b3f46"),                     # 01
+    "partenaire":    dict(top="#f4efe6", jacket="#8a6a45", tie="#355c4b", bottom="#4a4036", glasses="#7a1f2b"),  # 02
+    "transitaire":   dict(top="#5c6b73", vest=True, hat="cap", bottom="#2f3a4a"),                                # 03
+    "delegue":       dict(top="#f4efe6", jacket="#2f4858", bowtie="#7a1f2b", bottom="#2f3a4a", glasses=True),    # 04
+    "candidat":      dict(top="#9cb8b0", jacket="#4a4a52", bottom="#3b3b3b"),                                    # 05 (prestataire candidat)
+    "consultant":    dict(top="#f1e3c8", jacket="#6b4e71", bottom="#2f3a4a", glasses=True),                      # 06
+    "associatif":    dict(top="#7a1f2b", hat="beanie", scarf="#e9c46a", bottom="#5c6b73"),                       # 07
+    "intermediaire": dict(top="#f4efe6", jacket="#22304a", tie="#c8a04a", bottom="#22304a", shades_up=True),    # 08
+    "vendeur":       dict(top="#e0a458", jacket="#4a4036", bottom="#3b3f46"),                                    # 09 (fournisseur des achats fractionnés)
+    "incognito":     dict(top="#f1e3c8", jacket="#b8a27a", hat="fedora", bottom="#5c4a36"),                      # 10 (trench et chapeau)
+}
+
+
+def corrupter(disguise, arms="down", expr="sly", badge="#e07a2a", **kw):
+    p = dict(hair="slick", hair_color=FOX_HAIR, skin=FOX_SKIN, nose="pointy", mustache="handlebar", streak=True, pin=True,
+             build=0.92, height=1.08, shoes="#2a211c", badge=badge, arms=arms, expr=expr)
+    p.update(DISGUISES[disguise])
+    p.update(kw)
+    return Person(9000 + list(DISGUISES).index(disguise), **p)

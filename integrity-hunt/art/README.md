@@ -61,3 +61,35 @@ python3 assemble.py          # régénère tous les blocs, assemble, produit pre
   - **02, le recrutement de complaisance :** un partenaire tend un CV dont la photo lui ressemble, en brandissant un contrat de partenariat (anneaux entrelacés). Indice supplémentaire : parmi les candidats qui attendent, un jeune homme porte les mêmes cheveux blonds et les mêmes lunettes rouges.
 - **Leurres :** visioconférence avec un partenaire étranger, candidats en attente d'entretien, accueil d'un nouvel arrivant avec son kit.
 - **Humour :** apiculteur et ruches sur le toit, voyageur en décalage horaire avec une valise couverte d'autocollants, avion en papier, plante trop arrosée. Le personnage récurrent fouille une corbeille.
+
+## Le corrupteur, personnage récurrent des situations à risque
+
+Pour qu'on s'y retrouve, le tiers qui propose ou sollicite l'avantage est **toujours le même personnage**, déguisé selon la scène. Sa fiche est dans `characters/fiche_corrupteur.py`, avec l'aperçu `previews/fiche_corrupteur.jpg`. Pour l'utiliser dans un bloc : `corrupter("fournisseur", arms=..., expr=...)`.
+
+**Invariants, jamais modifiés :**
+- grand et mince ;
+- nez long et pointu ;
+- moustache en guidon ;
+- cheveux noirs gominés avec une mèche argentée (quand ils sont visibles) ;
+- pin's doré en tête de renard.
+
+Aucun autre personnage ne porte cette combinaison.
+
+**Déguisements :**
+
+| Situation | Déguisement | Placé dans |
+|---|---|---|
+| 01 | Fournisseur (costume gris, cravate bordeaux) | Bloc 01 ✅ |
+| 02 | Partenaire (veste en tweed, lunettes rouges) | Bloc 02 ✅ |
+| 03 | Transitaire (gilet de chantier, casquette) | À faire |
+| 04 | Délégué au congrès (nœud papillon) | À faire |
+| 05 | Prestataire candidat, lié au membre du jury | À faire |
+| 06 | Consultant (veste prune, lunettes) | Bloc 01 ✅ |
+| 07 | Représentant associatif (bonnet, écharpe) | À faire |
+| 08 | Intermédiaire (costume bleu nuit, lunettes de soleil relevées) | Bloc 02 ✅ |
+| 09 | Vendeur des achats fractionnés | À faire |
+| 10 | Incognito (imperméable, chapeau) | À faire |
+
+**Indice supplémentaire en situation 02 :** le jeune candidat qui attend, et dont la photo figure sur le CV, a l'air de famille du corrupteur (mêmes cheveux, même mèche, même nez), sans moustache.
+
+**À ne pas confondre** avec le personnage récurrent des gags (béret, écharpe orange, cheveux roux), qui cherche son badge.

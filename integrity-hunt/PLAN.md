@@ -176,6 +176,17 @@ Chaque situation à risque a un **jumeau visuel normal** ailleurs dans l'image, 
 - Les montants sont écrits sans séparateur de milliers (`4900`) pour éviter l'écart entre la notation FR et EN. Le symbole € est conservé, sauf avis contraire du LFB.
 - Toute enseigne indispensable est traitée en pictogramme. Si du texte s'avère inévitable, il passe dans un calque séparé exporté en deux versions, ce qui complexifie la production : à éviter.
 
+### 4.3 bis Le corrupteur récurrent (décision du 3 décembre 2026)
+
+Le tiers qui propose ou sollicite l'avantage est toujours le même personnage, déguisé. On le reconnaît à des invariants : moustache en guidon, nez pointu, mèche argentée, pin's renard. Ce choix rend le jeu plus lisible, avec un fil rouge à suivre, et ajoute de l'humour.
+
+**Point de vigilance pédagogique :** un « méchant » unique et extérieur pourrait laisser croire que la corruption vient toujours d'un tiers reconnaissable. Plusieurs situations reposent d'abord sur le comportement d'un collaborateur : 05 (conflit d'intérêts), 09 (fractionnement) et 10 (silence). Trois parades :
+- en 05 et 09, le corrupteur n'apparaît que comme tiers intéressé (prestataire candidat, vendeur). Le panneau met l'accent sur ce que le collaborateur doit faire : déclarer, respecter les seuils, demander conseil ;
+- les leurres continuent de montrer des tiers au cordon orange qui se comportent normalement (échantillon, maintenance) ;
+- reconnaître le personnage ne suffit pas, puisqu'il s'agit de comprendre la situation. Le panneau le rappelle.
+
+**Option à valider :** présenter le personnage sur l'écran d'accueil, par exemple « Il est partout, mais jamais sous le même costume », avec la fiche de ses invariants. Cela ferait de la recherche un jeu en deux temps : le repérer, puis comprendre.
+
 ### 4.4 Humour et personnage récurrent
 - On reprend les 7 gags du §09 et on les répartit, un par grande zone.
 - Le personnage récurrent apparaît 5 à 8 fois, toujours à la recherche d'un objet (par exemple son badge), qu'on retrouve à la fin. Pour rester original et éviter tout risque juridique, il **ne doit pas** emprunter les codes de *Où est Charlie ?* : pas de pull rayé rouge et blanc, pas de bonnet à pompon, pas de lunettes rondes réunies sur un même personnage.
@@ -359,6 +370,8 @@ Ce journal sera tenu dans `docs/decisions.md`.
 | Date | Décision | Par |
 |---|---|---|
 | 2026-12-03 | Création du dossier projet `integrity-hunt/`, indépendant des autres fichiers du dépôt | — |
+| 2026-12-03 | Illustration produite par blocs assemblables (kit commun, script `art/assemble.py`) | Demande du porteur |
+| 2026-12-03 | **Un personnage corrupteur récurrent**, reconnaissable à des invariants et déguisé selon la scène, est présent dans les 10 situations (voir `art/README.md`) | Demande du porteur |
 
 ---
 
