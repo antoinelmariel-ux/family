@@ -448,13 +448,13 @@ DISGUISES = {
     "associatif":    dict(top="#7a1f2b", hat="beanie", scarf="#e9c46a", bottom="#5c6b73"),                       # 07
     "intermediaire": dict(top="#f4efe6", jacket="#22304a", tie="#c8a04a", bottom="#22304a", shades_up=True),    # 08
     "vendeur":       dict(top="#e0a458", jacket="#4a4036", bottom="#3b3f46"),                                    # 09 (fournisseur des achats fractionnés)
-    "incognito":     dict(top="#f1e3c8", jacket="#b8a27a", hat="fedora", bottom="#5c4a36"),                      # 10 (trench et chapeau)
+    "incognito":     dict(top="#b8a27a", outfit="coat", hat="fedora", bottom="#5c4a36"),                      # 10 (trench et chapeau)
 }
 
 
 def corrupter(disguise, arms="down", expr="sly", badge="#e07a2a", **kw):
     p = dict(hair="slick", hair_color=FOX_HAIR, skin=FOX_SKIN, nose="pointy", mustache="handlebar", streak=True, pin=True,
-             build=0.92, height=1.08, shoes="#2a211c", badge=badge, arms=arms, expr=expr)
+             body="lanky", head="long", height=1.0, shoes="#2a211c", badge=badge, arms=arms, expr=expr)
     p.update(DISGUISES[disguise])
     p.update(kw)
     return Person(9000 + list(DISGUISES).index(disguise), **p)

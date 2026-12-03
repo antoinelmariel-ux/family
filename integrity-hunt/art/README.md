@@ -22,6 +22,21 @@ python3 blocks/bloc02_admin_est.py && node kit/render.js blocks/bloc02.svg previ
 python3 assemble.py          # régénère tous les blocs, assemble, produit previews/master.jpg
 ```
 
+## Personnages : squelette articulé
+
+Chaque personnage est calculé à partir d'un squelette : bassin, buste, épaules, coudes, mains, genoux, chevilles. Les membres sont dessinés comme des courbes effilées.
+
+- **Silhouettes :**
+  - 8 morphologies (`BODY` : average, slim, lanky, broad, round, stocky, pear, petite), qui font varier carrure, taille, hanches, ventre, longueur du buste et des jambes, et épaisseur des membres ;
+  - 5 formes de tête (`HEADS`) ;
+  - 7 tenues (`outfit` : chemise rentrée avec ceinture, pull, t-shirt, blouse de labo, robe, manteau long, gilet ouvert).
+- **Poses :**
+  - la consigne d'une pose est la cible de la main (presets `ARMS` ou coordonnées). Le coude est placé par cinématique inverse, avec des longueurs de bras constantes ;
+  - chacun a un déhanché propre (jambe d'appui, buste incliné, tête légèrement penchée) ;
+  - `lean` penche le buste à partir des hanches, `walk` fait marcher avec balancement des bras ;
+  - assis vu de face ou de dos, fauteuil roulant.
+- **Variété automatique :** `rand_person(seed)` tire au sort morphologie, tête, tenue, coiffure, couleurs, âge, lunettes et barbe. La graine rend le résultat reproductible.
+
 ## Conventions communes (indispensables à la fusion)
 
 - **Repère global :** chaque bloc dessine directement dans le repère du master, à l'emprise (colonne × 2 600, ligne × 1 540). Les pièces du bâtiment administratif ont toutes leur origine X à `OX = 215`, ce qui fait se raccorder parquets, plinthes et dalles.

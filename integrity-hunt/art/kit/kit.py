@@ -99,14 +99,103 @@ ARMS = {  # (coude, main) en coordonnées locales, personnage tourné vers la dr
 }
 
 
+# Morphologies. sh : demi-largeur des épaules (contour), sj : articulation de l'épaule, wa : taille,
+# hi : hanches, belly : ventre, T : longueur du buste, th/sn : cuisse/tibia, au/af : bras/avant-bras,
+# aw/lw : épaisseur des bras/jambes, hs : échelle de la tête.
+BODY = {
+    "average": dict(sh=17, sj=13, wa=14.5, hi=15, belly=0, T=50, th=28, sn=27, au=22, af=21, aw=8.5, lw=11.5, hs=1.0),
+    "slim":    dict(sh=15, sj=11.5, wa=12, hi=12.5, belly=0, T=50, th=29, sn=28, au=22, af=21, aw=7.4, lw=10, hs=0.97),
+    "lanky":   dict(sh=15.5, sj=12, wa=12, hi=12.5, belly=0, T=55, th=32, sn=31, au=24, af=23, aw=7.4, lw=10, hs=0.95),
+    "broad":   dict(sh=21, sj=16, wa=16, hi=15.5, belly=0, T=52, th=28, sn=27, au=23, af=22, aw=10.2, lw=13, hs=0.98),
+    "round":   dict(sh=18, sj=14, wa=20, hi=18.5, belly=7, T=50, th=26, sn=25, au=21, af=20, aw=9.6, lw=13, hs=1.02),
+    "stocky":  dict(sh=19.5, sj=15, wa=18, hi=17, belly=3, T=46, th=25, sn=24, au=20, af=19, aw=10, lw=13.5, hs=1.04),
+    "pear":    dict(sh=14.5, sj=11.5, wa=13, hi=19, belly=1, T=47, th=27, sn=26, au=21, af=20, aw=8, lw=12.5, hs=1.0),
+    "petite":  dict(sh=14, sj=11, wa=12, hi=13.5, belly=0, T=44, th=25, sn=24, au=19, af=18, aw=7.4, lw=10, hs=1.03),
+}
+HEADS = {"oval": (1.0, 1.0), "round": (1.1, 0.94), "long": (0.92, 1.1), "wide": (1.13, 1.0), "narrow": (0.9, 1.0)}
+OUTFITS = ("shirt", "sweater", "tshirt", "labcoat", "dress", "coat", "cardigan")
+
+
+def _quad(a, e, b, n=16):
+    """Courbe passant par a, e (au milieu) et b."""
+    cx, cy = 2 * e[0] - (a[0] + b[0]) / 2, 2 * e[1] - (a[1] + b[1]) / 2
+    out = []
+    for i in range(n + 1):
+        t = i / n
+        out.append(((1 - t) ** 2 * a[0] + 2 * (1 - t) * t * cx + t * t * b[0],
+                    (1 - t) ** 2 * a[1] + 2 * (1 - t) * t * cy + t * t * b[1]))
+    return out
+
+
+def tapered(a, e, b, w0, w1, color, t0=0.0, t1=1.0, sw=1.6, hem=False):
+    """Membre courbe et effilé : remplissage + contours latéraux (extrémités ouvertes, cachées par mains/pieds/torse)."""
+    P = _quad(a, e, b)
+    n = len(P) - 1
+    left, right = [], []
+    for i, (x, y) in enumerate(P):
+        t = i / n
+        if t < t0 - 1e-6 or t > t1 + 1e-6:
+            continue
+        j0, j1 = max(0, i - 1), min(n, i + 1)
+        dx, dy = P[j1][0] - P[j0][0], P[j1][1] - P[j0][1]
+        L = math.hypot(dx, dy) or 1
+        nx, ny = -dy / L, dx / L
+        w = (w0 + (w1 - w0) * t) / 2
+        left.append((x + nx * w, y + ny * w))
+        right.append((x - nx * w, y - ny * w))
+    if len(left) < 2:
+        return ""
+    o = f'<polygon points="{pts(left + right[::-1])}" fill="{color}" stroke="none"/>'
+    o += path("M" + " L".join(f"{f(x)},{f(y)}" for x, y in left), sw=sw)
+    o += path("M" + " L".join(f"{f(x)},{f(y)}" for x, y in right), sw=sw)
+    if hem:
+        o += line(left[-1][0], left[-1][1], right[-1][0], right[-1][1], sw=sw)
+    return o
+
+
+def ik(S, T, a, b, hint):
+    """Cinématique inverse à deux segments : coude le plus proche de l'indice."""
+    dx, dy = T[0] - S[0], T[1] - S[1]
+    d = math.hypot(dx, dy) or 0.01
+    d2 = min(max(d, abs(a - b) + 0.5), a + b - 0.5)
+    ux, uy = dx / d, dy / d
+    ca = max(-1.0, min(1.0, (a * a + d2 * d2 - b * b) / (2 * a * d2)))
+    al = math.acos(ca)
+    best = None
+    for sg in (1, -1):
+        c, s_ = math.cos(sg * al), math.sin(sg * al)
+        ex, ey = S[0] + a * (ux * c - uy * s_), S[1] + a * (ux * s_ + uy * c)
+        dd = (ex - hint[0]) ** 2 + (ey - hint[1]) ** 2
+        if best is None or dd < best[0]:
+            best = (dd, (ex, ey))
+    return best[1], (S[0] + ux * d2, S[1] + uy * d2)
+
+
+def rot(p, ang, c=(0, 0)):
+    r = math.radians(ang)
+    x, y = p[0] - c[0], p[1] - c[1]
+    return (c[0] + x * math.cos(r) - y * math.sin(r), c[1] + x * math.sin(r) + y * math.cos(r))
+
+
+def body_from_build(build, rnd_):
+    if build <= 0.93:
+        return rnd_.choice(["slim", "lanky", "petite"])
+    if build >= 1.12:
+        return rnd_.choice(["round", "stocky"])
+    if build >= 1.05:
+        return rnd_.choice(["broad", "stocky", "average"])
+    return rnd_.choice(["average", "average", "pear", "petite", "slim", "broad"])
+
+
 class Person:
     def __init__(self, seed=0, skin=None, hair="short", hair_color=None, top=None, bottom=None,
                  jacket=None, legwear="pants", shoes=None, glasses=False, beard=False, tie=None,
                  badge=None, arms="down", expr="neutral", look=1, back=False, sit=False, walk=0,
                  build=1.0, height=1.0, age=0, hat=None, scarf=None, wheelchair=False, sleep=False,
                  head_tilt=0, lean=0, nose="round", mustache=None, streak=False, pin=False, vest=False,
-                 bowtie=None, shades_up=False):
+                 bowtie=None, shades_up=False, body=None, head=None, outfit=None):
         rnd = random.Random(seed)
+        self.seed = seed
         self.skin = skin or rnd.choice(SKIN)
         self.hair = hair
         self.hair_color = hair_color or rnd.choice(list(HAIR.values())[:6])
@@ -117,79 +206,156 @@ class Person:
         self.shoes = shoes or rnd.choice(["#2a211c", "#5a3a26", "#3c3c46", "#8a5a3a"])
         self.glasses, self.beard, self.tie, self.badge = glasses, beard, tie, badge
         self.arms = ARMS[arms] if isinstance(arms, str) else arms
+        self.arms_name = arms if isinstance(arms, str) else None
         self.expr, self.look, self.back, self.sit, self.walk = expr, look, back, sit, walk
         self.build, self.height, self.age, self.hat, self.scarf = build, height, age, hat, scarf
         self.wheelchair, self.sleep, self.head_tilt, self.lean = wheelchair, sleep, head_tilt, lean
         self.nose, self.mustache, self.streak, self.pin, self.vest = nose, mustache, streak, pin, vest
         self.bowtie, self.shades_up = bowtie, shades_up
+        self.body = body or body_from_build(build, rnd)
+        self.B = BODY[self.body]
+        self.headshape = head or rnd.choice(list(HEADS))
+        self.outfit = outfit or ("shirt" if jacket else rnd.choice(["shirt", "shirt", "sweater", "tshirt", "cardigan"]))
+        if self.outfit == "dress":
+            self.legwear = "skirt"
+            self.bottom = self.top
+        # attitude propre au personnage (déhanché, inclinaisons)
+        self.weight = rnd.choice([-1, 1])
+        self.sway = rnd.uniform(1.2, 3.2)
+        self.htilt = rnd.uniform(-5, 5)
         self.hands = {}
 
-    # -- pièces --------------------------------------------------------------------------------
-    def _legs(self):
-        b = self.build
-        out = []
+    # -- squelette -----------------------------------------------------------------------------
+    def _rig(self):
+        B = self.B
+        hj = B["hi"] * 0.48
+        legs = {}
         if self.sit:
-            hip = -48
-            for dx, col in ((-5, shade(self.bottom, 0.8)), (3, self.bottom)):
-                p = [(dx - 2, hip), (dx + 20, hip + 1), (dx + 21, -8)]
-                if self.legwear == "skirt":
-                    out.append(limb([(dx + 16, hip + 6), (dx + 21, -8)], 5.5, self.skin))
+            hip = (-2.0, -48.0)
+            for side, dx, dy in (("L", -3, -1), ("R", 3, 1)):
+                Hj = (hip[0] + dx, hip[1] + dy)
+                if self.back:   # vu de dos : cuisses vers le bureau (fuyantes), tibias sous la chaise
+                    K = (Hj[0] + 4 + dx, Hj[1] - 4)
+                    A = (K[0] + 2 + dx, -7.0)
                 else:
-                    out.append(limb(p, 11 * b, col))
-                out.append(ellipse(dx + 25, -4, 8, 4, self.shoes, sw=1.6))
-            if self.legwear == "skirt":
-                out.append(path(f"M-14,{hip-10} L14,{hip-10} L{18},{hip+6} L-8,{hip+8} Z", self.bottom))
-            return "".join(out)
-        sw_ = self.walk
-        if self.legwear == "skirt":
-            out.append(limb([(-5, -36), (-6 - sw_ * 6, -7)], 5.5, self.skin))
-            out.append(limb([(5, -36), (6 + sw_ * 10, -7)], 5.5, self.skin))
-            out.append(ellipse(-4 - sw_ * 6, -3, 7, 3.6, self.shoes, sw=1.5))
-            out.append(ellipse(9 + sw_ * 10, -3, 7, 3.6, self.shoes, sw=1.5))
-            out.append(path(f"M{-14*b},-64 L{14*b},-64 L{19*b},-31 L{-19*b},-31 Z", self.bottom))
+                    K = (Hj[0] + B["th"] * 0.95, Hj[1] + 2)
+                    A = (K[0] + 2, -7.0)
+                legs[side] = (Hj, K, A, 0)
+            tilt = 3 if not self.back else 0
         else:
-            back = [(-6 * b, -62), (-7 * b - sw_ * 7, -34), (-7 * b - sw_ * 14, -7)]
-            front = [(6 * b, -62), (7 * b + sw_ * 8, -34), (8 * b + sw_ * 16, -7)]
-            out.append(limb(back, 11.5 * b, shade(self.bottom, 0.82)))
-            out.append(ellipse(back[-1][0] + 3, -3, 8, 4, self.shoes, sw=1.5))
-            out.append(limb(front, 11.5 * b, self.bottom))
-            out.append(ellipse(front[-1][0] + 4, -3, 8, 4, self.shoes, sw=1.5))
+            w = self.walk
+            if w:
+                ang = {"R": (20 * w, -3 * w), "L": (-17 * w, -36 * w)}
+            else:
+                free = "L" if self.weight == 1 else "R"
+                ang = {free: (-4, -14), ("R" if free == "L" else "L"): (1.5, -1)}
+            raw = {}
+            shift = 0 if w else self.weight * 1.8
+            for side, sx in (("L", -hj), ("R", hj)):
+                a1, kn = ang[side]
+                Hj = (shift + sx, 0.0)
+                K = (Hj[0] + B["th"] * math.sin(math.radians(a1)), Hj[1] + B["th"] * math.cos(math.radians(a1)))
+                a2 = a1 + kn
+                A = (K[0] + B["sn"] * math.sin(math.radians(a2)), K[1] + B["sn"] * math.cos(math.radians(a2)))
+                raw[side] = (Hj, K, A, a2)
+            low = max(raw["L"][2][1], raw["R"][2][1])
+            dy = -(low + 7)
+            for side, (Hj, K, A, a2) in raw.items():
+                legs[side] = ((Hj[0], Hj[1] + dy), (K[0], K[1] + dy), (A[0], A[1] + dy), a2)
+            hip = (shift, dy)
+            tilt = 0 if w else -self.weight * self.sway * 0.8
+        lean = self.lean + tilt
+        return hip, legs, lean
+
+    def _tw(self, p):
+        """Repère du buste -> repère local."""
+        q = rot(p, self.lean_eff)
+        return (self.hip[0] + q[0], self.hip[1] + q[1])
+
+    # -- dessin -------------------------------------------------------------------------------
+    def _legs(self):
+        B, out = self.B, []
+        lw = B["lw"]
+        pants = self.legwear != "skirt"
+        for side in ("L", "R"):
+            Hj, K, A, a2 = self.legs[side]
+            col = self.bottom if side == "R" else shade(self.bottom, 0.82)
+            if pants:
+                out.append(tapered(Hj, K, A, lw * 1.15, lw * 0.78, col))
+            else:
+                out.append(tapered(Hj, K, A, lw * 0.75, lw * 0.5, self.skin if side == "R" else shade(self.skin, 0.9)))
+            r_ = max(0, -a2) * 0.5 if not self.sit else 0
+            out.append(f'<g transform="translate({f(A[0])},{f(A[1])}) rotate({f(r_)})">'
+                       + path("M-5,-2 C-6,4 -1,6 6,6 C12,6 14,3 12,0 C9,-3 2,-4 -5,-2 Z", self.shoes if side == "R" else shade(self.shoes, 0.85), sw=1.5)
+                       + "</g>")
+        hx, hy = self.hip
+        hi, wa = B["hi"], B["wa"]
+        if pants:
+            out.append(path(f"M{-hi+hx},{hy-4} L{hi+hx},{hy-4} L{hi*0.95+hx},{hy+7} Q{hx},{hy+15} {-hi*0.95+hx},{hy+7} Z", self.bottom, sw=1.6))
+        elif self.sit:
+            K = self.legs["R"][1]
+            out.append(path(f"M{hx-hi},{hy-6} L{hx+hi},{hy-6} L{K[0]+7},{K[1]-3} L{K[0]+8},{K[1]+9} L{hx-hi},{hy+10} Z", self.bottom, sw=1.6))
+        else:
+            ln = B["th"] * 0.95
+            fl = 7 + 6 * self.walk
+            out.append(path(f"M{hx-wa-1},{hy-6} L{hx+wa+1},{hy-6} L{hx+hi+fl},{hy+ln} Q{hx},{hy+ln+4} {hx-hi-fl+2},{hy+ln} Z", self.bottom, sw=1.6))
         return "".join(out)
 
-    def _torso(self, oy):
-        b = self.build
-        sw, hw = 17 * b, 15 * b
-        belly = 3 * (b - 1) * 10
-        y0, y1 = -112 + oy, -62 + oy
+    def _torso(self):
+        B = self.B
+        T, sh, wa, hi, be = B["T"], B["sh"], B["wa"], B["hi"], B["belly"]
+        y0 = -T
+        o = self.outfit
         col = self.jacket or self.top
-        d = (f"M{-sw},{y0+6} Q{-sw-1},{y0} {-sw+6},{y0-1} L{sw-6},{y0-1} Q{sw+1},{y0} {sw},{y0+6} "
-             f"Q{sw+belly},{(y0+y1)/2} {hw},{y1} L{-hw},{y1} Q{-sw-belly*0.3},{(y0+y1)/2} {-sw},{y0+6} Z")
+        if o == "labcoat":
+            col = "#f4f2ec"
+        elif o == "coat" and not self.jacket:
+            col = self.top
+        hem = {"labcoat": B["th"] * 1.1, "coat": B["th"] * 1.15, "cardigan": 9}.get(o, 7 if self.jacket else -1)
+        fl = 6 if hem > 20 else 0
+        d = (f"M{-sh+6},{y0-1} L{sh-6},{y0-1} Q{sh+0.5},{y0+1} {sh},{y0+9} "
+             f"C{sh},{y0+0.42*T} {wa+be},{y0+0.66*T} {hi+fl},{hem} "
+             f"L{-hi-fl},{hem} C{-wa-be*0.25},{y0+0.66*T} {-sh},{y0+0.42*T} {-sh},{y0+9} Q{-sh-0.5},{y0+1} {-sh+6},{y0-1} Z")
         out = [path(d, col)]
-        out.append(path(f"M{-sw+1},{y0+8} Q{-sw-belly*0.3+1},{(y0+y1)/2} {-hw+1},{y1-1} L{-hw+7},{y1-1} Q{-sw+6},{(y0+y1)/2} {-sw+5},{y0+6} Z",
-                        shade(col, 0.82), stroke="none"))
+        out.append(path(f"M{-sh+1.2},{y0+9} C{-sh+1},{y0+0.42*T} {-wa+1},{y0+0.66*T} {-hi-fl+1.5},{hem-1} L{-hi-fl+7},{hem-1} "
+                        f"C{-wa+6},{y0+0.66*T} {-sh+6},{y0+0.42*T} {-sh+5.5},{y0+8} Z", shade(col, 0.84), stroke="none"))
         if self.back:
             return "".join(out)
-        if self.jacket:
-            out.append(poly([(-5, y0 - 1), (5, y0 - 1), (1, y0 + 18)], self.top, sw=1.4))
-            out.append(path(f"M-5,{y0-1} L-1,{y0+24} M5,{y0-1} L2,{y0+24}", sw=1.3))
+        if o == "sweater":
+            out.append(path(f"M{hi-0.5},{hem-5} L{-hi+0.5},{hem-5}", stroke=shade(col, 0.75), sw=1.4))
+            out.append(path(f"M-6,{y0} Q0,{y0+7} 6,{y0}", shade(col, 0.85), sw=1.3))
+        elif o in ("labcoat", "coat", "cardigan") or self.jacket:
+            inner = self.top if (self.jacket or o != "labcoat") else "#cfe3e1"
+            vb = y0 + (24 if o != "cardigan" else hem - y0 - 2)
+            out.append(poly([(-5, y0 - 1), (5, y0 - 1), (2, vb)], inner if o != "coat" else shade(col, 0.9), sw=1.3))
+            out.append(path(f"M-5,{y0-1} L-1,{y0+26} M5,{y0-1} L2,{y0+26}", sw=1.3))
+            if hem > 20:
+                out.append(path(f"M2,{y0+24} L{3},{hem}", sw=1.3))
+            if o == "labcoat":
+                out.append(rect(sh - 10, y0 + 0.6 * T, 7, 8, "none", stroke="#9a9a9a", sw=1) + line(sh - 8, y0 + 0.6 * T - 3, sh - 8, y0 + 0.6 * T + 4, stroke="#3d5a80", sw=1.4))
+            if o == "coat":
+                out.append(line(-hi, -2, hi, -2, stroke=shade(col, 0.7), sw=3))
         else:
-            out.append(path(f"M-5,{y0} Q0,{y0+6} 5,{y0}", sw=1.3))
+            out.append(poly([(-6, y0 - 1), (0, y0 + 4), (-1, y0 + 8)], shade(col, 1.12), sw=1.1)
+                       + poly([(6, y0 - 1), (0, y0 + 4), (2, y0 + 8)], shade(col, 1.12), sw=1.1))
+            if self.legwear != "skirt" and o in ("shirt", "tshirt"):
+                out.append(line(-hi + 1.5, -3, hi - 1.5, -3, stroke="#3a2a20", sw=2.6))
         if self.tie:
             out.append(poly([(-2, y0 + 1), (2, y0 + 1), (3, y0 + 22), (0, y0 + 26), (-3, y0 + 22)], self.tie, sw=1.2))
         if self.scarf:
             out.append(path(f"M-9,{y0} Q0,{y0+8} 9,{y0} L8,{y0+4} Q0,{y0+12} -8,{y0+4} Z", self.scarf, sw=1.4))
-            out.append(limb([(4, y0 + 5), (7, y0 + 26)], 5, self.scarf))
+            out.append(tapered((4, y0 + 5), (5.5, y0 + 15), (7, y0 + 26), 5.5, 5, self.scarf, hem=True))
         if self.vest:
             for sg in (-1, 1):
-                pv = [(sg * (sw - 0.5), y0 + 6), (sg * 5, y0), (sg * 4, y1), (sg * (hw - 0.5), y1)]
+                pv = [(sg * (sh - 0.5), y0 + 6), (sg * 5, y0), (sg * 4, -1), (sg * (hi - 0.5), -1)]
                 out.append(poly(pv, "#d6df3c", sw=1.4))
-                out.append(line(sg * (sw - 1), y0 + 30, sg * 5, y0 + 30, stroke="#f4f4f0", sw=3))
-                out.append(line(sg * (sw - 0.5), y0 + 38, sg * 4.5, y0 + 38, stroke="#f4f4f0", sw=3))
+                out.append(line(sg * (sh - 1), y0 + 0.6 * T, sg * 5, y0 + 0.6 * T, stroke="#f4f4f0", sw=3))
+                out.append(line(sg * (sh - 0.5), y0 + 0.76 * T, sg * 4.5, y0 + 0.76 * T, stroke="#f4f4f0", sw=3))
         if self.bowtie:
             out.append(poly([(0, y0 + 2), (-6, y0 - 1), (-6, y0 + 5)], self.bowtie, sw=1.1)
                        + poly([(0, y0 + 2), (6, y0 - 1), (6, y0 + 5)], self.bowtie, sw=1.1) + circle(0, y0 + 2, 1.6, self.bowtie, sw=0.8))
         if self.pin:
-            px_, py_ = 10 * b, y0 + 13
+            px_, py_ = sh * 0.6, y0 + 13
             out.append(poly([(px_ - 3.5, py_), (px_ + 3.5, py_), (px_, py_ + 5.5)], "#d4a537", sw=0.9)
                        + poly([(px_ - 3.5, py_), (px_ - 3, py_ - 3.5), (px_ - 1.2, py_)], "#d4a537", sw=0.8)
                        + poly([(px_ + 1.2, py_), (px_ + 3, py_ - 3.5), (px_ + 3.5, py_)], "#d4a537", sw=0.8))
@@ -199,19 +365,55 @@ class Person:
             out.append(rect(-2, y0 + 25, 9, 4, self.badge, sw=0, rx=1))
         return "".join(out)
 
-    def _arm_pts(self, side, oy):
-        b = self.build
-        sx = (-13 if side == "L" else 13) * b
-        e, h = self.arms[side]
-        return [(sx, -105 + oy), (e[0], e[1] + oy), (h[0], h[1] + oy)]
-
-    def _arm(self, side, oy):
-        p = self._arm_pts(side, oy)
-        col = self.jacket or self.top
+    def _arm(self, side):
+        B = self.B
+        sj = B["sj"]
+        S = self._tw((-sj if side == "L" else sj, -B["T"] + 7))
+        e_old, h_old = self.arms[side]
+        S_old = (-13 if side == "L" else 13, -105 - (14 if False else 0))
+        k = (B["au"] + B["af"]) / 43.0
+        swing = 0
+        if self.walk and self.arms_name == "down":
+            swing = (14 if side == "L" else -14) * self.walk
+        tgt = (S[0] + (h_old[0] - S_old[0]) * k, S[1] + (h_old[1] - S_old[1]) * k)
+        hint = (S[0] + (e_old[0] - S_old[0]) * k, S[1] + (e_old[1] - S_old[1]) * k)
+        # bras le long du corps : la main reste à l'extérieur de la silhouette
+        sg = -1 if side == "L" else 1
+        if tgt[1] > S[1] + 18 and (tgt[0] - self.hip[0]) * sg < B["sh"] + 2.5 and (h_old[0] - S_old[0]) * sg > -6:
+            tgt = (self.hip[0] + sg * (B["sh"] + 2.5), tgt[1])
+            hint = (self.hip[0] + sg * (B["sh"] + 4.5), hint[1])
+        if swing:
+            tgt = rot(tgt, -swing, S)
+            hint = rot(hint, -swing, S)
+        E, H = ik(S, tgt, B["au"], B["af"], hint)
+        self.hands[side] = H
+        col = "#f4f2ec" if self.outfit == "labcoat" else (self.jacket or self.top)
         if side == "L":
-            col = shade(col, 0.85)
-        self.hands[side] = p[-1]
-        return limb(p, 8.5 * self.build, col) + circle(p[-1][0], p[-1][1], 4.6, self.skin, sw=1.5)
+            col = shade(col, 0.86)
+        aw = B["aw"]
+        o = ""
+        if self.outfit == "tshirt" and not self.jacket:
+            o += tapered(S, E, H, aw * 1.0, aw * 0.72, self.skin if side == "R" else shade(self.skin, 0.92))
+            o += tapered(S, E, H, aw * 1.2, aw * 1.0, col, t1=0.42, hem=True)
+        else:
+            o += tapered(S, E, H, aw * 1.15, aw * 0.85, col)
+        ang = math.degrees(math.atan2(H[1] - E[1], H[0] - E[0]))
+        o += (f'<g transform="translate({f(H[0])},{f(H[1])}) rotate({f(ang)})">'
+              + ellipse(1.5, 0, 5.4, 4.3, self.skin, sw=1.4) + ellipse(0.5, -3.6, 2.6, 1.7, self.skin, sw=1.1) + "</g>")
+        return o
+
+    def _head_placed(self):
+        B = self.B
+        sx, sy = HEADS[self.headshape]
+        hs = B["hs"]
+        neck = tapered((0, -B["T"] + 3), (0.6, -B["T"] - 3), (1.2, -B["T"] - 10), 8.5, 7.5, self.skin)
+        cx, cy = self._tw((2, -B["T"] - 19))
+        n0 = self._tw((0, 0))
+        neck_g = f'<g transform="translate({f(n0[0])},{f(n0[1])}) rotate({f(self.lean_eff)})">{neck}</g>'
+        r = -self.lean_eff * 0.45 + (self.htilt if not self.sleep else 0) * 0.6
+        g = self._head(0)
+        return neck_g + (f'<g transform="translate({f(cx)},{f(cy)}) rotate({f(r)}) scale({f(sx*hs)},{f(sy*hs)}) translate(-2,131)">'
+                         + g + "</g>")
 
     def _head(self, oy):
         out = []
@@ -344,9 +546,10 @@ class Person:
             out.append(circle(ex2, ey, 3.8, "#ffffff", stroke=gc, sw=1.3, extra='fill-opacity="0.25"'))
             out.append(path(f"M{ex1+4},{ey} L{ex2-4},{ey} M{ex1-4},{ey} L{hx-9},{ey-1}", stroke=gc, sw=1.2))
 
+
     def render(self, x, y, facing=1, s=1.0):
         s = s * self.height
-        oy = 14 if self.sit else 0
+        self.hip, self.legs, self.lean_eff = self._rig()
         parts = []
         if not self.sit:
             parts.append(ellipse(0, 0, 22, 5, INK, sw=0, extra='opacity="0.13"'))
@@ -355,22 +558,17 @@ class Person:
             parts.append(circle(-6, -24, 19, "none", stroke="#8a8a8a", sw=1.2))
             parts.append(circle(22, -6, 6, "#3c3c46", sw=1.5))
             parts.append(path("M-22,-50 L-22,-88 M-22,-50 L18,-50 L22,-10", sw=3.2))
-        body = [self._legs(), ]
-        order_back = "L"
-        arm_back = self._arm(order_back, oy)
-        torso = self._torso(oy)
-        arm_front = self._arm("R", oy)
-        head = self._head(oy)
+        legs = self._legs()
+        torso = f'<g transform="translate({f(self.hip[0])},{f(self.hip[1])}) rotate({f(self.lean_eff)})">{self._torso()}</g>'
+        arm_l, arm_r = self._arm("L"), self._arm("R")
+        head = self._head_placed()
+        neck, head = head.split("</g>", 1)[0] + "</g>", head.split("</g>", 1)[1]
         if self.back:
-            content = "".join(body) + arm_back + torso + arm_front + head
-            # vu de dos : bras dessinés derrière le torse
-            content = "".join(body) + arm_back + arm_front + torso + head
+            content = legs + arm_l + arm_r + neck + torso + head
         else:
-            content = "".join(body) + arm_back + torso + head + arm_front
+            content = legs + arm_l + neck + torso + head + arm_r
         parts.append(content)
-        lean = f" rotate({self.lean} 0 0)" if self.lean else ""
-        g = f'<g transform="translate({f(x)},{f(y)}) scale({f(s*facing)},{f(s)}){lean}">{"".join(parts)}</g>'
-        # mains en coordonnées écran
+        g = f'<g transform="translate({f(x)},{f(y)}) scale({f(s*facing)},{f(s)})">{"".join(parts)}</g>'
         self.screen_hands = {k: (x + v[0] * s * facing, y + v[1] * s) for k, v in self.hands.items()}
         return g
 
@@ -558,5 +756,9 @@ def rand_person(seed, **kw):
              expr=r.choice(["neutral", "smile", "smile", "talk"]))
     if p["jacket"] and r.random() < 0.4:
         p["tie"] = r.choice(["#a44a3f", "#3d5a80", "#e0a458"])
+    p["body"] = body_from_build(p["build"], r) if r.random() < 0.5 else r.choice(list(BODY))
+    p["head"] = r.choice(list(HEADS))
+    if not p["jacket"]:
+        p["outfit"] = r.choice(["shirt", "sweater", "tshirt", "cardigan"] + (["dress"] if skirt else []))
     p.update(kw)
     return Person(seed, **p)
