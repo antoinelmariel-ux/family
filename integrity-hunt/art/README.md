@@ -9,18 +9,22 @@ L'illustration est construite **bloc par bloc**, chaque bloc étant une zone du 
 | Chemin | Rôle |
 |---|---|
 | `kit/kit.py` | Kit commun : palette, projection, personnages paramétrables (`Person`, `rand_person`), objets, filtre « encre » et grain papier |
+| `kit/campus.py` | Éléments partagés : constantes du master, classe `Block`, mobilier, structure des bâtiments, objets de raccord |
+| `assemble.py` | Assemblage des blocs en `master.svg` + `master.zones.json` + `previews/master.jpg` |
 | `kit/render.js` | Rendu PNG d'un SVG avec Playwright : `node kit/render.js in.svg out.png [échelle] [x y l h]` |
-| `blocks/blocNN_*.py` | Composition d'un bloc. Produit `blocNN.svg` et `blocNN.zones.json` |
+| `blocks/blocNN_*.py` | Composition d'un bloc. Produit `blocNN.svg` (aperçu), `blocNN.frag.svg` (pour l'assemblage) et `blocNN.zones.json` |
 | `previews/` | Aperçus JPEG des blocs |
 
-Pour régénérer le bloc 01 :
+Régénérer un bloc, puis tout assembler :
 
 ```
-python3 blocks/bloc01_admin.py && node kit/render.js blocks/bloc01.svg previews/bloc01.png
+python3 blocks/bloc02_admin_est.py && node kit/render.js blocks/bloc02.svg previews/bloc02.jpg
+python3 assemble.py          # régénère tous les blocs, assemble, produit previews/master.jpg
 ```
 
 ## Conventions communes (indispensables à la fusion)
 
+- **Repère global :** chaque bloc dessine directement dans le repère du master, à l'emprise (colonne × 2 600, ligne × 1 540). Les pièces du bâtiment administratif ont toutes leur origine X à `OX = 215`, ce qui fait se raccorder parquets, plinthes et dalles.
 - **Taille d'un bloc :** 2 600 × 1 540 unités. Le master est une grille de blocs. Le §6.3 du plan vise un master d'environ 10 400 px de large.
 - **Projection oblique « maison de poupée » :** 1 unité de profondeur décale le point de +0,25 en x et de −0,6 en y. Il n'y a pas de point de fuite, ce qui permet de poser les blocs côte à côte sans rupture de perspective.
 - **Bâtiments en coupe :** un étage mesure 576 unités (dalle de 36, mur du fond de 300, sol de 240). Les dalles d'un bloc voisin doivent tomber sur les mêmes ordonnées globales (bloc 01 : 330, 906, 1 482).
@@ -33,11 +37,14 @@ python3 blocks/bloc01_admin.py && node kit/render.js blocks/bloc01.svg previews/
 
 | | Colonne 1 | Colonne 2 | Colonne 3 | Colonne 4 |
 |---|---|---|---|---|
-| **Ligne 1** | **B01** Admin ouest : toit, Achats [01], Finance [06] ✅ | B02 Admin est : Dir. commerciale int. [08], RH [02] | B03 Centre de congrès [04] | B04 Laboratoire R&D |
+| **Ligne 1** | **B01** Admin ouest : toit, Achats [01], Finance [06] ✅ | **B02** Admin est : Dir. commerciale int. [08], RH [02] ✅ | B03 Centre de congrès [04] | B04 Laboratoire R&D |
 | **Ligne 2** | B05 Admin ouest bas : salles de réunion [05], bureaux admin [09] | B06 Hall d'accueil des partenaires [07] et parvis | B07 Restaurant et terrasse | B08 Site de production |
 | **Ligne 3** | B09 Allées et parking vélos [10] | B10 Jardins et circulation | B11 Quai logistique [03] | B12 Entrepôt |
 
-**Fusion :** un script `assemble.py` (à écrire avec le bloc 02) reprend le contenu de chaque bloc, le décale à son origine et dessine les éléments de raccord. Ce sont les éléments à cheval sur deux blocs : ciel continu, arbres, allées, cloisons coupées. Il applique ensuite une seule fois le filtre « encre » et le grain papier sur l'ensemble.
+**Fusion (`assemble.py`) :** chaque bloc est découpé à son emprise, puis le tremblé « encre » et le grain papier sont appliqués une seule fois sur l'ensemble. Trois règles de raccord :
+1. **Cloison à la couture :** à l'intérieur d'un bâtiment, une cloison coupée tombe pile sur la limite des blocs (bloc 01 | bloc 02 : `ADMIN_SPLIT_X`). Le bloc de droite dessine sa section et sa face. Le bloc de gauche ne place rien dans les 40 unités qui la précèdent.
+2. **Objets de raccord :** un objet à cheval sur deux blocs (édicule du toit, arbre…) est défini une seule fois dans `campus.py` et appelé par les deux blocs. Le découpage reconstitue l'objet entier.
+3. **Structures continues** (toit, dalles, ciel) : chaque bloc les dessine avec les mêmes fonctions et les mêmes paramètres, un peu au-delà de son emprise.
 
 ## Bloc 01 — contenu
 
@@ -45,3 +52,12 @@ python3 blocks/bloc01_admin.py && node kit/render.js blocks/bloc01.svg previews/
 - **Situations à risque :** 01 (cadeau du fournisseur), 06 (prestation fictive : rapport aux pages blanches, carton « livrables » vide, tampon de validation levé).
 - **Leurres :** anniversaire avec cadeau, remise d'un échantillon technique avec bordereau, manager qui félicite un collaborateur, documents contrôlés et validés, prestataire qui répare réellement l'éclairage.
 - **Humour :** feuille emportée par le vent, trop de cafés, bourrage d'imprimante, pile de dossiers, chat endormi, sieste, personnage récurrent (béret, écharpe orange) qui cherche son badge.
+
+## Bloc 02 — contenu
+
+- **43 personnages** (98 sur le master à deux blocs).
+- **Situations à risque :**
+  - **08, l'intermédiaire douteux :** un visiteur au cordon orange, penché vers la directrice, lui montre sur une tablette une photo où il serre la main d'un officiel devant un bâtiment à colonnes. Sur la table, un document marqué d'un grand « % ».
+  - **02, le recrutement de complaisance :** un partenaire tend un CV dont la photo lui ressemble, en brandissant un contrat de partenariat (anneaux entrelacés). Indice supplémentaire : parmi les candidats qui attendent, un jeune homme porte les mêmes cheveux blonds et les mêmes lunettes rouges.
+- **Leurres :** visioconférence avec un partenaire étranger, candidats en attente d'entretien, accueil d'un nouvel arrivant avec son kit.
+- **Humour :** apiculteur et ruches sur le toit, voyageur en décalage horaire avec une valise couverte d'autocollants, avion en papier, plante trop arrosée. Le personnage récurrent fouille une corbeille.

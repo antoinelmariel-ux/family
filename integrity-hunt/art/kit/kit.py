@@ -489,9 +489,9 @@ def defs(seed=3):
 </defs>"""
 
 
-def paper_overlay(w, h):
-    return (f'<rect width="{w}" height="{h}" filter="url(#paper)" opacity="0.4" style="mix-blend-mode:multiply"/>'
-            f'<rect width="{w}" height="{h}" filter="url(#fibers)" opacity="0.12" style="mix-blend-mode:multiply"/>')
+def paper_overlay(w, h, x=0, y=0):
+    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" filter="url(#paper)" opacity="0.4" style="mix-blend-mode:multiply"/>'
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" filter="url(#fibers)" opacity="0.12" style="mix-blend-mode:multiply"/>')
 
 
 HAIRSTYLES = ["short", "short", "long", "bob", "bun", "ponytail", "afro", "bald", "receding", "spiky", "hijab"]

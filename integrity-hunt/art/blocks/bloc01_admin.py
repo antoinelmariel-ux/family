@@ -5,8 +5,8 @@ Leurres : anniversaire avec cadeau, remise d'un échantillon technique, contrôl
 prestataire qui travaille réellement.
 Humour : feuille emportée par le vent, trop de cafés, pile de dossiers, chat, sieste, personnage récurrent.
 
-Sortie : bloc01.svg (+ bloc01.zones.json : emprises des scènes, repère du bloc).
-Placement prévu dans le master : origine du bloc en (0, 0).
+Sortie : bloc01.svg (aperçu), bloc01.frag.svg (pour l'assemblage), bloc01.zones.json (repère global).
+Emprise dans le master : colonne 0, ligne 0.
 """
 import json
 import os
@@ -15,327 +15,33 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "kit"))
-from kit import *  # noqa
+from campus import *  # noqa
 
-W, H = 2600, 1540
-S = 1.2                       # échelle des personnages dans les pièces
-OX = 215                       # face intérieure du mur pignon ouest
-STOREY = 576                   # hauteur d'un étage à l'écran (dalle 36 + mur du fond 300 + sol 240)
-ROOF_Y, ACH_Y, FIN_Y = 330, 906, 1482
-zones = {}
-rnd = random.Random(42)
-
-
-def zone(key, kind, label, x0, y0, x1, y1):
-    zones[key] = {"type": kind, "label": label, "bbox": [round(x0), round(y0), round(x1 - x0), round(y1 - y0)]}
-
-
-# ------------------------------------------------------------------------------------------
-# Mobilier (Room + coordonnées monde)
-# ------------------------------------------------------------------------------------------
-def desk(r, X, Z, w=170, d=80, h=68, col="#c9a27a", panel=True):
-    out = r.box(X, Z, w, d, 6, col, Y=h - 6)
-    if panel:
-        out = r.box(X + 4, Z + 2, w - 8, 3, h - 16, shade(col, 0.88), Y=10) + out
-    out = r.box(X, Z, 6, d, h - 6, shade(col, 0.8)) + r.box(X + w - 6, Z, 6, d, h - 6, shade(col, 0.8)) + out
-    return out
-
-
-def chair_back(x, y, col="#3c4a5a"):
-    """Dossier de chaise derrière une personne assise face au spectateur (y = sol écran)."""
-    return (rect(x - 20, y - 128, 40, 62, col, rx=10) + rect(x - 4, y - 66, 8, 30, "#4a4a52", sw=1.4))
-
-
-def office_chair(x, y, col="#3c4a5a", facing=1):
-    g = (path("M-14,-4 L14,-4 M0,-4 L0,-22", sw=3) + circle(-14, -3, 3, "#333", sw=1) + circle(14, -3, 3, "#333", sw=1)
-         + rect(-18, -30, 36, 9, col, rx=4) + rect(-22, -76, 10, 50, col, rx=4))
-    return f'<g transform="translate({f(x)},{f(y)}) scale({facing},1)">{g}</g>'
-
-
-def table(r, X, Z, w, d, h=66, col="#e8d5b0"):
-    out = ""
-    for lx, lz in ((X + 8, Z + 6), (X + w - 14, Z + 6), (X + 8, Z + d - 10), (X + w - 14, Z + d - 10)):
-        out = r.box(lx, lz, 6, 6, h - 5, "#6b5b4a") + out
-    return out + r.box(X, Z, w, d, 5, col, Y=h - 5)
-
-
-def cabinet(r, X, Z, w=60, d=40, h=150, col="#b7b0a2", drawers=4):
-    out = r.box(X, Z, w, d, h, col)
-    x0, y0 = r.p(X, Z)
-    for i in range(drawers):
-        yy = y0 - h + 6 + i * (h - 8) / drawers
-        out += rect(x0 + 5, yy, w - 10, (h - 8) / drawers - 6, shade(col, 1.08), sw=1.2)
-        out += rect(x0 + w / 2 - 7, yy + 6, 14, 4, "#6d675e", sw=0.8, rx=2)
-    return out
-
-
-def shelf(r, X, Z, w=150, h=170, col="#a77b52", seed=0):
-    rr = random.Random(seed)
-    out = r.box(X, Z, w, 30, h, col)
-    x0, y0 = r.p(X, Z)
-    levels = 4
-    for i in range(levels):
-        by = y0 - h + 8 + i * (h - 10) / levels
-        bh = (h - 10) / levels - 8
-        out += line(x0 + 4, by + bh + 4, x0 + w - 4, by + bh + 4, sw=1.4)
-        bx = x0 + 7
-        while bx < x0 + w - 16:
-            bw = rr.uniform(8, 13)
-            hh = bh * rr.uniform(0.75, 1)
-            colb = rr.choice(["#3d5a80", "#c8553d", "#e0a458", "#588b8b", "#8e5572", "#4f6d3a", "#e9c46a"])
-            if rr.random() < 0.12:
-                out += f'<g transform="rotate(12 {f(bx)} {f(by+bh+4)})">' + rect(bx, by + bh + 4 - hh, bw, hh, colb, sw=1.1) + "</g>"
-                bx += bw + 6
-            else:
-                out += rect(bx, by + bh + 4 - hh, bw, hh, colb, sw=1.1)
-                out += circle(bx + bw / 2, by + bh - hh * 0.35 + 4, 1.8, "#f4efe6", sw=0.6)
-                bx += bw + 1
-    return out
-
-
-def window(x, y, w, h, seed=0):
-    rr = random.Random(seed)
-    out = rect(x, y, w, h, "#cfe3e1", sw=2.4)
-    # lointain : collines et arbres
-    out += path(f"M{x},{y+h*0.72} Q{x+w*0.3},{y+h*0.55} {x+w*0.55},{y+h*0.66} T{x+w},{y+h*0.6} L{x+w},{y+h} L{x},{y+h} Z",
-                "#b9cfa8", stroke="none")
-    for i in range(3):
-        tx = x + rr.uniform(0.1, 0.9) * w
-        out += circle(tx, y + h * 0.66, rr.uniform(8, 13), "#8fae7f", sw=1.1)
-    out += path(f"M{x+w*0.2},{y+h*0.25} q8,-8 16,-2 q8,-6 14,2 q-15,4 -30,0 Z", "#f7f2e8", sw=1)
-    out += rect(x, y, w, h, "none", sw=2.4)
-    out += line(x + w / 2, y, x + w / 2, y + h, sw=2.2) + line(x, y + h * 0.45, x + w, y + h * 0.45, sw=2)
-    out += rect(x - 4, y + h, w + 8, 6, "#efe6d6", sw=1.6)
-    return out
-
-
-def frame_art(x, y, w, h, kind=0):
-    out = rect(x, y, w, h, "#7a5a3a", sw=1.8) + rect(x + 5, y + 5, w - 10, h - 10, "#f4ecdc", sw=1)
-    if kind == 0:
-        out += circle(x + w * 0.4, y + h * 0.45, h * 0.2, "#e0a458", sw=1) + rect(x + w * 0.5, y + h * 0.5, w * 0.3, h * 0.3, "#3d5a80", sw=1)
-    elif kind == 1:
-        out += path(f"M{x+8},{y+h-10} L{x+w*0.4},{y+h*0.35} L{x+w*0.6},{y+h*0.6} L{x+w*0.75},{y+h*0.4} L{x+w-8},{y+h-10} Z", "#588b8b", sw=1)
-    else:
-        for i in range(3):
-            out += rect(x + 10 + i * (w - 20) / 3, y + h - 12 - (i + 1) * (h - 24) / 3.5, (w - 20) / 3 - 4, (i + 1) * (h - 24) / 3.5, ["#c8553d", "#e0a458", "#4f6d3a"][i], sw=1)
-    return out
-
-
-def whiteboard(x, y, w=150, h=90, chart=True):
-    out = rect(x, y, w, h, "#fbfaf6", sw=2.2, rx=2) + rect(x + 10, y + h, w - 20, 5, "#9a9a9a", sw=1.2)
-    if chart:
-        out += path(f"M{x+12},{y+h-14} L{x+40},{y+h-34} L{x+62},{y+h-28} L{x+92},{y+h-58} L{x+w-14},{y+h-64}", stroke="#3d5a80", sw=2.2)
-        out += path(f"M{x+12},{y+12} L{x+12},{y+h-12} L{x+w-12},{y+h-12}", sw=1.3)
-        out += circle(x + w - 30, y + 22, 7, "none", stroke="#c8553d", sw=1.8)
-    return out
-
-
-def clock(x, y, r=16):
-    return circle(x, y, r, "#fbfaf6", sw=2) + line(x, y, x, y - r * 0.6, sw=1.8) + line(x, y, x + r * 0.45, y + 2, sw=1.8)
-
-
-def pinboard(x, y, w=110, h=70, seed=0):
-    rr = random.Random(seed)
-    out = rect(x, y, w, h, "#c79a62", sw=2)
-    for i in range(7):
-        cx, cy = x + rr.uniform(6, w - 28), y + rr.uniform(6, h - 26)
-        out += f'<g transform="rotate({rr.uniform(-8,8):.1f} {cx+10:.1f} {cy+10:.1f})">' + rect(cx, cy, 20, 18, rr.choice(["#f7e9a8", "#f4efe6", "#bfe0d8", "#f2c6b8"]), sw=1) + "</g>"
-        out += circle(cx + 10, cy + 2, 1.8, "#c8553d", sw=0.6)
-    return out
-
-
-def lamp(x, y_top, y, col="#e9c46a"):
-    return (line(x, y_top, x, y - 14, sw=1.3) + path(f"M{x-18},{y} Q{x},{y-26} {x+18},{y} Z", col, sw=1.6)
-            + ellipse(x, y + 1, 6, 2.5, "#fff6d6", sw=1))
-
-
-def cooler(x, y):
-    return (rect(x - 14, y - 70, 28, 70, "#e8e4dc", sw=1.6, rx=3) + path(f"M{x-11},{y-70} L{x-11},{y-100} Q{x},{y-112} {x+11},{y-100} L{x+11},{y-70} Z", "#a8d2e6", sw=1.6)
-            + rect(x - 5, y - 52, 10, 6, "#3d5a80", sw=1))
-
-
-def printer(x, y, jam=False):
-    out = rect(x - 34, y - 70, 68, 70, "#ddd8ce", sw=1.8, rx=3) + rect(x - 30, y - 92, 60, 24, "#c8c2b6", sw=1.6, rx=2)
-    out += rect(x + 12, y - 62, 14, 8, "#5c6b73", sw=1)
-    if jam:
-        for i, (dx, dy, rt) in enumerate([(-10, -112, -25), (12, -126, 18), (-30, -132, -50), (24, -104, 40), (-2, -140, 8)]):
-            out += f'<g transform="rotate({rt} {x+dx} {y+dy})">' + rect(x + dx - 9, y + dy - 12, 18, 24, "#fbfaf6", sw=1.2) + "</g>"
-        out += path(f"M{x-40},{y-150} l-6,-6 M{x+40},{y-150} l6,-6 M{x},{y-160} l0,-8", sw=1.6)
-    return out
-
-
-def armchair(x, y, col="#8e5572"):
-    return (rect(x - 40, y - 86, 80, 62, col, sw=1.8, rx=12) + rect(x - 46, y - 46, 92, 34, shade(col, 0.9), sw=1.8, rx=8)
-            + rect(x - 52, y - 58, 16, 44, shade(col, 1.1), sw=1.8, rx=6) + rect(x + 36, y - 58, 16, 44, shade(col, 1.1), sw=1.8, rx=6)
-            + line(x - 40, y - 12, x - 40, y, sw=3) + line(x + 40, y - 12, x + 40, y, sw=3))
-
-
-def ladder(x, y, h=150):
-    out = line(x - 22, y, x - 8, y - h, sw=3) + line(x + 22, y, x + 8, y - h, sw=3)
-    for i in range(1, 5):
-        t = i / 5
-        out += line(x - 22 + 14 * t, y - h * t, x + 22 - 14 * t, y - h * t, sw=2.4)
-    return out + rect(x - 12, y - h - 6, 24, 8, "#c8553d", sw=1.4)
-
-
-def toolbox(x, y):
-    return (rect(x, y - 22, 46, 22, "#c8553d", sw=1.6, rx=2) + path(f"M{x+12},{y-22} L{x+14},{y-30} L{x+32},{y-30} L{x+34},{y-22}", sw=2)
-            + line(x + 4, y - 26, x + 20, y - 40, stroke="#9a9a9a", sw=3) + circle(x + 21, y - 41, 3, "none", stroke="#9a9a9a", sw=2))
-
-
-def cake(x, y):
-    out = rect(x - 22, y - 20, 44, 20, "#f4e3c1", sw=1.6, rx=3) + path(f"M{x-22},{y-14} q5,6 11,0 q5,6 11,0 q5,6 11,0 q5,6 11,0", "#e3a6a0", sw=1.2)
-    for i in range(4):
-        cx = x - 13 + i * 9
-        out += rect(cx - 1.5, y - 31, 3, 11, ["#3d5a80", "#c8553d", "#4f6d3a", "#e9c46a"][i], sw=0.7)
-        out += path(f"M{cx},{y-38} q3,4 0,6 q-3,-2 0,-6 Z", "#f2a23a", sw=0.8)
-    return out
-
-
-def balloon(x, y, col, string_len=60):
-    return (path(f"M{x},{y+14} q-6,{string_len/2} 3,{string_len}", sw=1.1)
-            + ellipse(x, y, 13, 16, col, sw=1.6) + path(f"M{x-2},{y+15} l2,4 l2,-4 Z", col, sw=1))
-
-
-def bunting(x0, y0, x1, y1, n=11):
-    out = path(f"M{x0},{y0} Q{(x0+x1)/2},{max(y0,y1)+22} {x1},{y1}", sw=1.3)
-    cols = ["#c8553d", "#e9c46a", "#588b8b", "#8e5572", "#e0a458"]
-    for i in range(1, n):
-        t = i / n
-        bx = (1 - t) ** 2 * x0 + 2 * (1 - t) * t * (x0 + x1) / 2 + t * t * x1
-        by = (1 - t) ** 2 * y0 + 2 * (1 - t) * t * (max(y0, y1) + 22) + t * t * y1
-        out += poly([(bx - 8, by), (bx + 8, by), (bx, by + 16)], cols[i % 5], sw=1.1)
-    return out
-
-
-def binder(x, y, col, w=12, h=40, rot=0):
-    g = rect(x, y - h, w, h, col, sw=1.3, rx=1) + circle(x + w / 2, y - h * 0.3, 2, "#f4efe6", sw=0.6)
-    return f'<g transform="rotate({rot} {x} {y})">{g}</g>' if rot else g
-
-
-def stamp(x, y, col="#4f8a5a"):
-    return (rect(x - 9, y - 4, 18, 6, col, sw=1.3, rx=1) + rect(x - 3, y - 16, 6, 12, "#6b4e3a", sw=1.2)
-            + ellipse(x, y - 18, 6, 4, "#6b4e3a", sw=1.2))
-
-
-def magnifier(x, y):
-    return circle(x, y, 8, "#e6f2f2", sw=2) + line(x + 6, y + 6, x + 14, y + 14, sw=3.4)
-
-
-def tray_of_cups(x, y, n=9):
-    out = rect(x - 22, y, 44, 5, "#8a6a4a", sw=1.4, rx=2)
-    rows = [4, 3, 2]
-    yy = y
-    k = 0
-    for ri, cnt in enumerate(rows):
-        for c in range(cnt):
-            if k >= n:
-                break
-            cx = x - (cnt - 1) * 5.5 + c * 11 + (ri % 2) * 1.5
-            out += coffee_cup(cx, yy, rnd.choice(["#f4efe6", "#e9c46a", "#bfe0d8"]))
-            k += 1
-        yy -= 10
-    out += coffee_cup(x + 3, yy - 2, "#c8553d")  # la tasse de trop, en équilibre
-    out += path(f"M{x-12},{yy-12} q3,-6 0,-10 M{x+6},{yy-14} q3,-6 0,-10", stroke="#9a9a9a", sw=1.2)
-    return out
-
-
-def flying_sheet(x, y, rot=20):
-    g = rect(x - 14, y - 18, 28, 36, "#fbfaf6", sw=1.4)
-    for i in range(4):
-        g += line(x - 9, y - 6 + i * 6, x + 9 - (i % 2) * 5, y - 6 + i * 6, stroke="#9c8f7c", sw=1)
-    return (f'<g transform="rotate({rot} {x} {y})">{g}</g>'
-            + path(f"M{x-60},{y+10} q20,-8 40,0 M{x-70},{y+26} q24,-8 46,0 M{x+30},{y-30} q18,-6 34,2", stroke="#7a8c8c", sw=1.4))
-
-
-def pigeon(x, y, facing=1):
-    g = (ellipse(0, -8, 10, 6, "#a9a9b3", sw=1.3) + circle(8, -15, 4.5, "#8e8e9a", sw=1.3)
-         + poly([(12, -15), (16, -14), (12, -13)], "#e0a458", sw=0.8) + circle(9, -16, 0.9, INK, sw=0)
-         + line(-1, -2, -1, 1, sw=1) + line(3, -2, 3, 1, sw=1) + path("M-9,-8 L-16,-5 L-9,-5", "#8e8e9a", sw=1.1))
-    return f'<g transform="translate({x},{y}) scale({facing},1)">{g}</g>'
-
-
-def put(r, person, X, Z, facing=1, extra=None, key=None, s=S):
-    x, y = r.p(X, Z)
-    svg = person.render(x, y, facing, s)
-    if extra:
-        svg += extra(person.screen_hands, x, y)
-    r.add(key if key is not None else Z, svg)
-    return x, y, person
-
-
-# ------------------------------------------------------------------------------------------
-# --- densification Achats : postes de travail, passants, métiers variés ---
-def workstation(r, X, Z, seed, w=160, facing_viewer=True, content="chart", col="#c9a27a", **kw):
-    r.add(Z, desk(r, X, Z, w, 70, col=col))
-    xd, yd = r.p(X, Z, 68)
-    deco = monitor_back(xd + w * 0.55, yd - 66) if facing_viewer else monitor_front(xd + w * 0.55, yd - 70, content=content, seed=seed)
-    rr = random.Random(seed)
-    if rr.random() < 0.5:
-        deco += coffee_cup(xd + 22, yd - 6, rr.choice(["#f4efe6", "#e9c46a", "#bfe0d8"]))
-    if rr.random() < 0.5:
-        deco += doc(xd + w - 40, yd - 26, 22, 26, rot=rr.uniform(-12, 12))
-    if rr.random() < 0.35:
-        deco += plant(xd + w - 14, yd - 2, 0.4, seed=seed)
-    r.add(Z - 0.5, deco)
-    if facing_viewer:
-        px, py = r.p(X + w * 0.5, Z + 60)
-        r.add(Z + 61, chair_back(px, py, rr.choice(["#3c4a5a", "#5a4a3a", "#4f6d3a"])))
-        put(r, rand_person(seed, sit=True, arms=kw.pop("arms", "type"), **kw), X + w * 0.5, Z + 60, rr.choice([1, -1]))
-    else:
-        put(r, rand_person(seed, sit=True, back=True, arms=kw.pop("arms", "type"), **kw), X + w * 0.5, Z - 40, 1)
-        r.add(Z - 41, office_chair(*r.p(X + w * 0.5, Z - 50)))
-
+B = Block(1, 0, 0, "Bâtiment administratif ouest : toit, Achats, Finance")
+zone, art = B.zone, B.art
+W, H = BW, BH
+ACH_Y, FIN_Y = N2_Y, N1_Y
 
 # Composition
 # ------------------------------------------------------------------------------------------
-out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">', defs(seed=5)]
-art = []   # contenu soumis au filtre « encre »
 
 # Ciel, nuages, arbre ---------------------------------------------------------------------
 art.append(rect(0, 0, W, H, "#d6e6e0", sw=0))
 for cx, cy, s_ in ((380, 70, 1.2), (1250, 40, 0.9), (2150, 85, 1.3), (60, 330, 0.8)):
-    art.append(f'<g transform="translate({cx},{cy}) scale({s_})">'
-               + path("M-60,10 q-10,-28 22,-26 q6,-26 38,-16 q20,-18 40,4 q30,-4 26,22 q14,14 -12,18 l-100,0 q-26,-2 -14,-2 Z", "#fbf6ea", sw=1.8)
-               + "</g>")
-# oiseaux
-for bx, by in ((620, 120), (650, 108), (1700, 60)):
-    art.append(path(f"M{bx-8},{by} q4,-6 8,0 q4,-6 8,0", sw=1.5))
+    art.append(cloud(cx, cy, s_))
+art.append(birds(((620, 120), (650, 108), (1700, 60))))
 
 # Arbre côté ouest (masque le bord gauche du bloc, sera repris par le bloc voisin)
-def tree(x, y, h, seed):
-    rr = random.Random(seed)
-    o = path(f"M{x-14},{y} C{x-10},{y-h*0.4} {x-6},{y-h*0.6} {x-4},{y-h*0.7} L{x+6},{y-h*0.7} C{x+8},{y-h*0.5} {x+12},{y-h*0.3} {x+18},{y} Z", "#7a5a3a", sw=2)
-    for i in range(16):
-        a = rr.uniform(0, 6.28)
-        rr_ = rr.uniform(0, h * 0.28)
-        cx, cy = x + math.cos(a) * rr_ * 0.8, y - h * 0.78 + math.sin(a) * rr_
-        o += circle(cx, cy, rr.uniform(h * 0.09, h * 0.15), rr.choice(["#6f9a5a", "#5f8a4a", "#7fa868", "#4f7a3e"]), sw=1.8)
-    return o
-
 art.append(tree(70, 1540, 900, 3))
 
 # Toit-terrasse ---------------------------------------------------------------------------
-roof = Room(OX, ROOF_Y, W - OX + 120)
-art.append(poly([roof.p(0, 0), roof.p(roof.w, 0), roof.p(roof.w, 400), roof.p(0, 400)], "#c9bfae", sw=2))
-for i in range(1, 10):   # dalles sur plots
-    art.append(line(*roof.p(0, i * 40), *roof.p(roof.w, i * 40), stroke="#aa9f8e", sw=1.1))
-for i in range(1, 30):
-    art.append(line(*roof.p(i * 90, 0), *roof.p(i * 90, 400), stroke="#aa9f8e", sw=1.1))
-# acrotère du fond + garde-corps
-art.append(roof.box(0, 400, roof.w, 14, 26, "#d8cbb4"))
-for i in range(0, 30):
-    x, y = roof.p(i * 90 + 20, 400, 26)
-    art.append(line(x, y, x, y - 34, sw=1.6))
-art.append(line(*roof.p(0, 400, 60), *roof.p(roof.w, 400, 60), sw=2.2))
-
+roof = Room(OX, ROOF_Y, BW)
+art += roof_structure(roof, 0, ADMIN_SPLIT_X + 400)
 roof.add(330, roof.box(1650, 300, 200, 90, 110, "#c7c3b8") + "".join(
     line(*roof.p(1660 + i * 18, 300, 14), *roof.p(1660 + i * 18, 300, 96), stroke="#8e8a80", sw=1.4) for i in range(11)))   # CTA
 x, y = roof.p(1700, 300, 110)
 roof.add(330, circle(x + 40, y - 20, 22, "#b9b5aa", sw=1.6) + line(x + 22, y - 20, x + 58, y - 20, sw=1.2) + line(x + 40, y - 38, x + 40, y - 2, sw=1.2))
-# édicule d'escalier
-roof.add(320, roof.box(2150, 260, 230, 140, 170, "#e2d2b6") + rect(roof.p(2190, 260)[0], roof.p(2190, 260)[1] - 120, 56, 120, "#8a6a4a", sw=1.8)
-         + circle(roof.p(2190, 260)[0] + 46, roof.p(2190, 260)[1] - 60, 3, "#e9c46a", sw=1))
+roof_shared(roof)   # édicule d'escalier + antenne, partagés avec le bloc 02
 # panneaux solaires
 for i in range(4):
     X = 420 + i * 150
@@ -385,36 +91,6 @@ put(roof, rand_person(304, top="#e07a2a", badge="#e07a2a", arms="chin", expr="ne
 put(roof, rand_person(305, arms="point", expr="talk"), 600, 60, 1)
 put(roof, rand_person(306, arms="crossed", expr="smile"), 680, 70, -1)
 art.append(roof.render_items())
-
-
-# Étage générique ---------------------------------------------------------------------------
-def storey(oy, wall, floor, floor_kind):
-    r = Room(OX, oy, W - OX + 160)
-    g = []
-    g.append(poly([r.p(0, 400, 0), r.p(r.w, 400, 0), r.p(r.w, 400, 300), r.p(0, 400, 300)], wall, sw=2))   # mur du fond
-    g.append(poly([r.p(0, 0), r.p(0, 400), r.p(0, 400, 300), (OX, oy - 540)], shade(wall, 0.88), sw=2))    # mur pignon (face intérieure)
-    g.append(poly([r.p(0, 0), r.p(r.w, 0), r.p(r.w, 400), r.p(0, 400)], floor, sw=2))                     # sol
-    if floor_kind == "wood":
-        for i in range(1, 12):
-            g.append(line(*r.p(0, i * 34), *r.p(r.w, i * 34), stroke=shade(floor, 0.85), sw=1.1))
-        for i in range(60):
-            Z = rnd.randrange(0, 12) * 34
-            X = rnd.uniform(0, r.w)
-            g.append(line(*r.p(X, Z), *r.p(X, Z + 34), stroke=shade(floor, 0.85), sw=1.1))
-    else:
-        for i in range(400):
-            X, Z = rnd.uniform(0, r.w), rnd.uniform(0, 400)
-            x, y = r.p(X, Z)
-            g.append(circle(x, y, 1.1, shade(floor, 0.88), sw=0))
-    # plinthe
-    g.append(line(*r.p(0, 400, 8), *r.p(r.w, 400, 8), stroke=shade(wall, 0.7), sw=1.6))
-    return r, g
-
-
-def light_patch(r, X, w):
-    a, b = r.p(X, 400), r.p(X + w, 400)
-    c, d = r.p(X + w + 90, 120), r.p(X + 90, 120)
-    return poly([a, b, c, d], "#fff8e0", stroke="none", extra='opacity="0.35"')
 
 
 # ==========================================================================================
@@ -539,7 +215,7 @@ zone("r-recurrent-1", "recurrent", "Le personnage récurrent cherche son badge",
 put(A, Person(25, hair="bob", hair_color=HAIR["brun"], skin=SKIN[2], top="#3d5a80", legwear="skirt", bottom="#d9b48f", arms="hold_doc",
               walk=1, expr="neutral"), 2250, 70, -1,
     extra=lambda hds, x, y: doc(hds["R"][0] - 14, hds["R"][1] - 16, 20, 26))
-x, y = A.p(2390, 360)
+x, y = A.p(2300, 360)
 A.add(360, plant(x, y, 1.4, pot="#e0a458", seed=12))
 
 workstation(A, 470, 300, 101)
@@ -570,7 +246,7 @@ art.append(A.render_items())
 F, g = storey(FIN_Y, "#ecd2b4", "#a9b8ad", "carpet")
 art += g
 top = FIN_Y - 540
-for X in (560, 1460, 2150):
+for X in (560, 1460, 2070):
     x, y = F.p(X, 400, 120)
     art.append(window(x, y - 150, 200, 150, seed=X + 7))
     art.append(light_patch(F, X, 200))
@@ -675,7 +351,7 @@ p_nap = Person(48, hair="receding", hair_color=HAIR["gris"], skin=SKIN[4], top="
 F.add(150, p_nap.render(x - 6, y - 4, 1, S) + zzz(x + 26, y - 150))
 F.add(149, doc(x + 50, y - 4, 26, 20, ("sq", "#c8553d"), rot=-20))
 zone("h-sieste", "humour", "Une sieste dans un fauteuil", x - 60, y - 190, x + 90, y + 10)
-put(F, Person(49, hair="ponytail", hair_color=HAIR["blond"], skin=SKIN[1], top="#355c4b", arms="phone", expr="talk"), 2330, 320, -1,
+put(F, Person(49, hair="ponytail", hair_color=HAIR["blond"], skin=SKIN[1], top="#355c4b", arms="phone", expr="talk"), 2250, 320, -1,
     extra=lambda hds, x, y: rect(hds["R"][0] - 3, hds["R"][1] - 8, 6, 11, "#3a3a42", sw=1))
 x, y = F.p(2010, 360)
 F.add(360, plant(x, y, 1.3, pot="#8e5572", seed=21))
@@ -695,22 +371,11 @@ put(F, rand_person(206, arms="chin", expr="laugh"), 560, 40, 1, extra=lambda hds
 put(F, rand_person(207, arms="offer", expr="talk"), 640, 30, -1, extra=lambda hds, x, y: coffee_cup(hds["R"][0], hds["R"][1] + 2, "#bfe0d8"))
 put(F, rand_person(208, arms="phone", walk=1, expr="talk"), 1080, 30, 1, extra=lambda hds, x, y: rect(hds["R"][0] - 3, hds["R"][1] - 8, 6, 11, "#3a3a42", sw=1))
 put(F, rand_person(209, arms="point", expr="smile"), 1660, 120, 1)
-x, y = F.p(2360, 60)
+x, y = F.p(2290, 60)
 F.add(60, rect(x - 14, y - 34, 28, 34, "#5c6b73", sw=1.6, rx=2) + doc(x - 10, y - 44, 18, 14, rot=-20, lines=1))
 art.append(F.render_items())
 
-# Structure en coupe : dalles et pignon ---------------------------------------------------
-for y in (ROOF_Y, ACH_Y, FIN_Y):
-    art.append(rect(OX - 45, y, W - OX + 60, 36, "#cdbfa8", sw=2.2) + rect(OX - 45, y, W - OX + 60, 36, "url(#hatch)", sw=0))
-art.append(rect(OX - 45, ROOF_Y - 30, 45, H - ROOF_Y + 40, "#cdbfa8", sw=2.2) + rect(OX - 45, ROOF_Y - 30, 45, H - ROOF_Y + 40, "url(#hatch)", sw=0))
-art.append(rect(OX - 45, H - 22, W - OX + 60, 30, "#cdbfa8", sw=2.2))
-
-out.append('<g filter="url(#ink)">' + "".join(art) + "</g>")
-out.append(paper_overlay(W, H))
-out.append("</svg>")
-
-with open(os.path.join(HERE, "bloc01.svg"), "w") as fh:
-    fh.write("".join(out))
-with open(os.path.join(HERE, "bloc01.zones.json"), "w") as fh:
-    json.dump({"bloc": "01", "origine_master": [0, 0], "taille": [W, H], "zones": zones}, fh, ensure_ascii=False, indent=2)
-print("ok", len("".join(out)) // 1024, "Ko")
+# Structure en coupe : dalles et pignon ouest ---------------------------------------------
+art += slabs(OX - 45, BW + 20)
+art.append(wall_section(OX - 45, ROOF_Y - 30, BH + 20, 45))
+B.write()
