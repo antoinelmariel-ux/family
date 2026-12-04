@@ -394,6 +394,7 @@ for oy in (N2_Y, N1_Y):
                                                       (pts_[2][0] + pts_[3][0]) / 2, (pts_[2][1] + pts_[3][1]) / 2, sw=1.6))
     art.append(line(GB, oy + 18, GB + 100, oy + 18 - 240, stroke="#b8a586", sw=3))
 art.append(wall_section(GA, ROOF_Y - 40, BH + 20, 45))
+art.append("".join(footbridge()))                  # objet de raccord avec le bloc 03
 art.append(crown_tree(5260, 3000, 1180, 230, 8))   # objet de raccord avec le bloc 03
 
 B.write()

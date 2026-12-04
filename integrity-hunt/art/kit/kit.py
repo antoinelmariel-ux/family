@@ -302,7 +302,7 @@ class Person:
                  badge=None, arms="down", expr="neutral", look=1, back=False, sit=False, walk=0,
                  build=1.0, height=1.0, age=0, hat=None, scarf=None, wheelchair=False, sleep=False,
                  head_tilt=0, lean=0, nose=None, mustache=None, streak=False, pin=False, vest=False,
-                 bowtie=None, shades_up=False, body=None, head=None, outfit=None, hands=None):
+                 bowtie=None, shades_up=False, body=None, head=None, outfit=None, hands=None, stetho=False, glasses_up=False):
         rnd = random.Random(seed)
         self.seed = seed
         self.skin = skin or rnd.choice(SKIN)
@@ -321,6 +321,7 @@ class Person:
         self.wheelchair, self.sleep, self.head_tilt, self.lean = wheelchair, sleep, head_tilt, lean
         self.nose, self.mustache, self.streak, self.pin, self.vest = nose, mustache, streak, pin, vest
         self.bowtie, self.shades_up = bowtie, shades_up
+        self.stetho, self.glasses_up = stetho, glasses_up   # (nouveau générateur seulement)
         self.body = body or body_from_build(build, rnd)
         self.B = BODY[self.body]
         self.headshape = head or rnd.choice(list(HEADS))

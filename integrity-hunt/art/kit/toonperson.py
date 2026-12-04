@@ -240,6 +240,11 @@ class ToonPerson(Person):
         if gl:
             frame = gl if isinstance(gl, str) else "#3a3a42"
             extra_top += glasses(cv, frame, eye_x, eye_r, tuck=edge)
+        if self.glasses_up and not gl:   # lunettes remontées sur la tête (et cherchées partout…)
+            for cx_ in (37, 55):
+                ring = egg(cx_, 22, 7, 5.2)
+                extra_top += shape(ring, "#ffffff", 'fill-opacity="0.25"') + loop(ring, 1.4, "#3a3a42")
+            extra_top += brush([(44, 21.5), (48, 21.5)], 1.3, "#3a3a42", taper=(False, False))
         if self.hat:
             extra_top += hat(self.hat)
         nose = nose_shape(cv, sk, skd, "pointu" if self.nose == "pointy" else "rond", (eye_x[1], 50, eye_r[1]))
@@ -354,6 +359,14 @@ class ToonPerson(Person):
             px_, py_ = sh * 0.6, y0 + 13
             fox = [tw(p) for p in ((px_ - 3.5, py_), (px_ + 3.5, py_), (px_, py_ + 5.5))]
             o += shape(fox, "#d4a537") + loop(fox, 0.6)
+        if self.stetho:   # stéthoscope autour du cou : signe des professionnels de santé
+            for a, m, b in (((-7, y0 - 6), (-7.5, y0 + 6), (-5, y0 + 15)), ((7.5, y0 - 6), (8, y0 + 8), (5, y0 + 19))):
+                tube = bez(tw(a), tw(m), tw(m), tw(b), n=10)
+                if hits(tube, P):
+                    o += brush(meet(tube, P, "start"), 1.3, "#3a3a42", taper=(False, False))
+            ear = [tw(p) for p in ((-6.4, y0 + 14), (-3.6, y0 + 14), (-3.6, y0 + 16.4), (-6.4, y0 + 16.4))]
+            disc = egg(*tw((5, y0 + 21.5)), 2.8, 2.8)
+            o += shape(ear, "#3a3a42") + shape(disc, "#c9ccd1") + loop(disc, 0.8)
         if self.badge:
             for a, b in (((-6, y0 - 6), (1.5, y0 + 26)), ((7, y0 - 6), (2.5, y0 + 26))):
                 lan = [tw(a), tw(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 2)), tw(b)]

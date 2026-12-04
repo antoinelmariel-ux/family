@@ -35,7 +35,8 @@ POSES = ([dict(arms=a) for a in kit.ARMS]
          + [dict(hat=h) for h in ("party", "beret", "fedora", "cap", "beanie")]
          + [dict(glasses=True, beard=True, jacket="#2f4858", tie="#a44a3f", badge="#3d5a80", scarf="#e2552b"),
             dict(outfit="tshirt", arms="point"), dict(outfit="labcoat"), dict(outfit="sweater"), dict(outfit="cardigan"),
-            dict(legwear="skirt", outfit="dress"), dict(vest=True, hat="cap"), dict(bowtie="#7a1f2b", pin=True)])
+            dict(legwear="skirt", outfit="dress"), dict(vest=True, hat="cap"), dict(bowtie="#7a1f2b", pin=True),
+            dict(stetho=True, badge="#4f8a5a"), dict(stetho=True, outfit="labcoat", arms="explain"), dict(glasses_up=True, arms="chin")])
 IDS = [",".join(f"{k}={v}" for k, v in p.items()) for p in POSES]
 
 
@@ -153,7 +154,7 @@ def test_le_nez_passe_devant_le_verre_du_fond(i, kw):
         assert hidden > 30, "cas de base : le nez devrait recouvrir une partie du verre du fond"
 
 
-BLOCKS = {"01": "bloc01_admin.py", "02": "bloc02_admin_est.py"}
+BLOCKS = {"01": "bloc01_admin.py", "02": "bloc02_admin_est.py", "03": "bloc03_congres.py"}
 
 
 @pytest.fixture(scope="module", params=sorted(BLOCKS))

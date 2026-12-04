@@ -85,7 +85,7 @@ Deuxième méthode, construite sur le modèle du pen « CSS Cartoon » d'Alvaro 
 
 ### Dans les scènes : `ToonPerson` (`kit/toonperson.py`)
 
-Les blocs 01 et 02 dessinent tous leurs personnages avec le nouveau générateur. Il suffit de deux lignes en tête de bloc : `from toonperson import use_toon` puis `Person = use_toon()`.
+Les blocs 01, 02 et 03 dessinent tous leurs personnages avec le nouveau générateur. Il suffit de deux lignes en tête de bloc : `from toonperson import use_toon` puis `Person = use_toon()`.
 
 - **Même interface que `kit.Person`** : mêmes paramètres, mêmes poses (`ARMS`), même squelette ; seul le dessin change.
 - **Tête du nouveau générateur**, ramenée à l'échelle du corps. La tête et le cou tournent ensemble autour de la base du cou, ce qui garde l'oreille et le cou raccordés quand le personnage penche la tête.
@@ -96,6 +96,7 @@ Les blocs 01 et 02 dessinent tous leurs personnages avec le nouveau générateur
   - l'ombre au sol est un disque du sol projeté.
 - **Lumière unique en haut à gauche** de la scène : l'ombre propre est toujours à droite de l'écran.
 - **Tout est net (décision du 4 décembre 2026) :** ni le décor ni les personnages n'ont plus de trait tremblé. Comparaison qui a servi au choix : `previews/comparaison_decor_rdc.jpg` et `previews/comparaison_decor_etage.jpg`. L'ancien tremblé du décor reste disponible : `INK_DECOR=1 python3 assemble.py`.
+- **Accessoires du nouveau générateur :** `stetho=True` (stéthoscope, signe des professionnels de santé), `glasses_up=True` (lunettes remontées sur la tête).
 - **Accessoires sur la tête :** `p.head_at(x, y)` donne, après `render`, la position à l'écran d'un point de la boîte 100 de la tête (yeux vers y = 50, front vers y = 30). Les accessoires suivent ainsi la tête, même penchée ou en miroir (exemple : le masque de nuit du voyageur, bloc 02).
 - **Lunettes :** le verre du fond est masqué par le nez (`Canvas.hide`), qui avance devant lui en vue de trois quarts.
 - **Limite :** à l'échelle de la scène, les mains restent simplifiées (poing, main ouverte, doigt tendu). Elles n'ont pas le détail des deux personnages de `kit/toon.py`.
@@ -115,7 +116,7 @@ Les blocs 01 et 02 dessinent tous leurs personnages avec le nouveau générateur
 
 | | Colonne 1 | Colonne 2 | Colonne 3 | Colonne 4 |
 |---|---|---|---|---|
-| **Ligne 1** | **B01** Admin ouest : toit, Achats [01], Finance [06] ✅ | **B02** Admin est : Dir. commerciale int. [08], RH [02] ✅ | B03 Centre de congrès [04] | B04 Laboratoire R&D |
+| **Ligne 1** | **B01** Admin ouest : toit, Achats [01], Finance [06] ✅ | **B02** Admin est : Dir. commerciale int. [08], RH [02] ✅ | **B03** Centre de congrès : amphithéâtre, hall d'exposition [04] ✅ | B04 Laboratoire R&D |
 | **Ligne 2** | B05 Admin ouest bas : salles de réunion [05], bureaux admin [09] | B06 Hall d'accueil des partenaires [07] et parvis | B07 Restaurant et terrasse | B08 Site de production |
 | **Ligne 3** | B09 Allées et parking vélos [10] | B10 Jardins et circulation | B11 Quai logistique [03] | B12 Entrepôt |
 
@@ -139,6 +140,18 @@ Les blocs 01 et 02 dessinent tous leurs personnages avec le nouveau générateur
   - **02, le recrutement de complaisance :** un partenaire tend un CV dont la photo lui ressemble, en brandissant un contrat de partenariat (anneaux entrelacés). Indice supplémentaire : parmi les candidats qui attendent, un jeune homme porte les mêmes cheveux blonds et les mêmes lunettes rouges.
 - **Leurres :** visioconférence avec un partenaire étranger, candidats en attente d'entretien, accueil d'un nouvel arrivant avec son kit.
 - **Humour :** apiculteur et ruches sur le toit, voyageur en décalage horaire avec une valise couverte d'autocollants, avion en papier, plante trop arrosée. Le personnage récurrent fouille une corbeille.
+
+## Bloc 03 — contenu
+
+- **40 personnages.**
+- **Situation à risque 04, l'invitation inappropriée :** en marge d'un stand, derrière sa cloison latérale, le corrupteur déguisé en délégué (nœud papillon, lunettes, cordon orange) glisse à un professionnel de santé deux billets sans lien avec le congrès : l'un porte un pictogramme de stade, l'autre un pictogramme d'opéra.
+- **Convention du congrès :** les professionnels de santé portent un stéthoscope et un cordon de badge vert.
+- **Leurres :**
+  - dans l'amphithéâtre, un professionnel de santé présente ses travaux au pupitre ;
+  - sur un autre stand, un délégué remet une documentation scientifique à un professionnel de santé. C'est le même geste que la situation 04, dans un contexte normal.
+- **Humour :** un chercheur cherche ses lunettes, posées sur sa tête (session de posters) ; un retardataire entre dans l'amphithéâtre sur la pointe des pieds, café à la main ; un laveur de vitres salue depuis sa nacelle.
+- **Personnage récurrent :** il fouille les badges de l'accueil, à la recherche du sien.
+- **Raccords avec le bloc 02 :** l'arbre entre les deux bâtiments et une passerelle vitrée au niveau de l'étage haut. Elle est définie une seule fois (`footbridge()` dans `campus.py`) et un congressiste la traverse.
 
 ## Le corrupteur, personnage récurrent des situations à risque
 

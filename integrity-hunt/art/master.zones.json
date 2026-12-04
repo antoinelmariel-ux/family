@@ -1,6 +1,6 @@
 {
   "taille": [
-    5200,
+    7800,
     1540
   ],
   "repere": "global (master)",
@@ -267,6 +267,72 @@
         1276,
         125,
         182
+      ]
+    },
+    "l-conference": {
+      "type": "leurre",
+      "label": "Un professionnel de santé présente ses travaux",
+      "bloc": "03",
+      "bbox": [
+        7282,
+        424,
+        145,
+        416
+      ]
+    },
+    "h-retardataire": {
+      "type": "humour",
+      "label": "Un retardataire entre sur la pointe des pieds",
+      "bloc": "03",
+      "bbox": [
+        5620,
+        446,
+        138,
+        226
+      ]
+    },
+    "r-recurrent-3": {
+      "type": "recurrent",
+      "label": "Le personnage récurrent cherche son badge parmi ceux de l'accueil",
+      "bloc": "03",
+      "bbox": [
+        5850,
+        1162,
+        128,
+        206
+      ]
+    },
+    "l-documentation": {
+      "type": "leurre",
+      "label": "Un délégué remet une documentation scientifique",
+      "bloc": "03",
+      "bbox": [
+        6110,
+        1190,
+        198,
+        226
+      ]
+    },
+    "s04": {
+      "type": "risque",
+      "label": "L'invitation inappropriée",
+      "bloc": "03",
+      "bbox": [
+        6835,
+        1072,
+        225,
+        242
+      ]
+    },
+    "h-lunettes": {
+      "type": "humour",
+      "label": "Un chercheur cherche ses lunettes… posées sur sa tête",
+      "bloc": "03",
+      "bbox": [
+        7462,
+        1122,
+        118,
+        216
       ]
     }
   }

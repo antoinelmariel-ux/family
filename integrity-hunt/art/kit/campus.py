@@ -395,7 +395,7 @@ def roof_structure(roof, X0, X1):
     for X in range(90 * (int(X0) // 90 + 1), int(X1), 90):
         g.append(line(*roof.p(X, 0), *roof.p(X, 400), stroke="#aa9f8e", sw=1.1))
     g.append(roof.box(X0, 400, X1 - X0, 14, 26, "#d8cbb4"))
-    for X in range(90 * (int(X0) // 90) + 20, int(X1), 90):
+    for X in range(90 * math.ceil((X0 - 20) / 90) + 20, int(X1), 90):   # poteaux du garde-corps, sur le toit seulement
         x, y = roof.p(X, 400, 26)
         g.append(line(x, y, x, y - 34, sw=1.6))
     g.append(line(*roof.p(X0, 400, 60), *roof.p(X1, 400, 60), sw=2.2))
@@ -426,6 +426,31 @@ def wall_section(x, y_top, y_bot, thick=40):
 
 def doorway(r, X, Z0, Z1, h=210, col="#5a4632"):
     return poly([r.p(X, Z0), r.p(X, Z1), r.p(X, Z1, h), r.p(X, Z0, h)], col, sw=2)
+
+
+# ------------------------------------------------------------------------------------------
+# Objet de raccord blocs 02 | 03 : passerelle vitrée entre le bâtiment administratif et le centre de congrès
+# ------------------------------------------------------------------------------------------
+BRIDGE_X0, BRIDGE_X1 = OX + ADMIN_EAST_X + 45, 5515     # façade est de l'administratif → pignon ouest du congrès
+BRIDGE_D, BRIDGE_H = 160, 260
+
+
+def footbridge():
+    """Renvoie (fond, devant) : on peut glisser des passants entre les deux. Sol au niveau de l'étage haut (N2_Y)."""
+    x0, x1, y = BRIDGE_X0, BRIDGE_X1, N2_Y
+    dx, dy = DX * BRIDGE_D, DY * BRIDGE_D
+    yt = y - BRIDGE_H
+    back = (poly([(x0 + dx, y - dy), (x1 + dx, y - dy), (x1 + dx, yt - dy), (x0 + dx, yt - dy)], "#e9e4d8", sw=1.6)   # paroi du fond
+            + poly([(x0, y), (x1, y), (x1 + dx, y - dy), (x0 + dx, y - dy)], "#b9a98e", sw=1.6)                      # sol
+            + poly([(x0, yt), (x1, yt), (x1 + dx, yt - dy), (x0 + dx, yt - dy)], "#cdbfa8", sw=2))                    # toit
+    front = poly([(x0, yt), (x1, yt), (x1, y), (x0, y)], "#cfe3e1", sw=2, extra='fill-opacity="0.45"')
+    for k in range(1, 6):
+        xm = x0 + (x1 - x0) * k / 6
+        front += line(xm, yt, xm, y, sw=1.8)
+    front += line(x0, y - 70, x1, y - 70, sw=1.4)                                                                       # main courante
+    front += rect(x0, y, x1 - x0, 36, "#cdbfa8", sw=2.2) + rect(x0, y, x1 - x0, 36, "url(#hatch)", sw=0)
+    front += rect(x0, yt - 14, x1 - x0, 14, "#cdbfa8", sw=2)
+    return back, front
 
 
 # ------------------------------------------------------------------------------------------
