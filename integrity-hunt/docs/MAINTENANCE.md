@@ -22,6 +22,8 @@ Tous les textes sont dans `content/<langue>.json` :
 | `fun` | Détails amusants : une phrase |
 | `badge` | Les six apparitions du collègue qui cherche son badge |
 
+La règle 4 existe en deux versions : `ui.rules` (dernier point, pour l'accueil, où le suspect est sur l'écran suivant) et `ui.rules_last_sheet` (pour la fenêtre « Règles », où il est présenté plus bas). Modifier les deux ensemble.
+
 Les marqueurs entre accolades (`{n}`, `{area}`) doivent rester tels quels : ils sont remplacés à la génération (`{n}` devient par exemple le compteur).
 
 **Espagnol du Mexique** : `content/es-MX.json` ne contient que ce qui diffère de `es.json` (vocabulaire). Une clé absente est reprise de `es.json`. Pour une liste (`ui.rules`), il faut recopier la liste entière.

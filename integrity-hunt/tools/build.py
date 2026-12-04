@@ -220,6 +220,8 @@ def build_page(cur, hl, c, mono, langs_meta, zones, css, img):
                + "".join(f'<label class="btn on-{n}" for="step-{n - 1}" aria-hidden="true">← {esc(u["previous"])}</label>' for n in range(2, 5))
                + "".join(f'<label class="btn primary on-{n}" for="step-{n + 1}" aria-hidden="true">{esc(u["next"])} →</label>' for n in range(1, 4)))
     rules = "".join(f"<li>{esc(r)}</li>" for r in u["rules"])
+    # dans la fenêtre « Règles », le suspect est présenté plus bas, pas « sur l'écran suivant »
+    rules_sheet = "".join(f"<li>{esc(r)}</li>" for r in u["rules"][:-1]) + f"<li>{esc(u['rules_last_sheet'])}</li>"
     traits = "".join(f"<li>{esc(t)}</li>" for t in u["suspect_traits"])
     pips = "".join(f'<i class="pip-{s}"></i>' for s in RISKS)
 
@@ -306,7 +308,7 @@ def build_page(cur, hl, c, mono, langs_meta, zones, css, img):
 <section class="sheet" popover id="aide" aria-labelledby="h-aide">
 {back("aide")}
 <h2 id="h-aide">{esc(u["rules_title"])}</h2>
-<ol class="rules">{rules}</ol>
+<ol class="rules">{rules_sheet}</ol>
 <h2>{esc(u["suspect_title"])}</h2>
 {suspect}
 <h2>{esc(u["bonus_title"])}</h2>
