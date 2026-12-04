@@ -11,7 +11,8 @@
 @font-face { font-family: Roboto; font-style: italic; font-weight: 400; font-display: swap; src: url("../assets/fonts/roboto-latin-400-italic.woff2") format("woff2"); }
 /* The Integrity Hunt — feuille de style du jeu (aucun JavaScript).
    L'état du jeu est porté par des cases à cocher et des boutons radio du formulaire .game,
-   lus avec :has(). La navigation entre écrans (accueil, liste, bilan) passe par :target.
+   lus avec :has(). Les écrans « Règles », « Liste » et « Bilan » sont des fenêtres natives du navigateur
+   (attribut popover). Aucun lien interne (#…) : certains hébergeurs, comme SharePoint, les détournent.
    Les règles propres à chaque langue et à chaque scène (bilan, liste) sont ajoutées par tools/build.py. */
 
 :root {
@@ -80,8 +81,6 @@ a { color: var(--navy); }
 .tog > input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 /* ---------- lien d'évitement ---------- */
-.skip { position: fixed; left: 8px; top: -60px; z-index: 5000; }
-.skip:focus { top: 8px; }
 
 /* ---------- barre d'outils ---------- */
 .bar {
@@ -197,7 +196,6 @@ a { color: var(--navy); }
   display: block; border-style: dashed; animation: pulse 1.6s ease-in-out infinite;
 }
 .game:has(#solutions:checked) .z.k-risk:not(:has(> .t:checked)) > .mark::after { content: "?"; }
-.z:target > .mark { animation: pulse 1s ease-in-out 3; }
 @keyframes pulse { 50% { box-shadow: 0 0 0 10px rgba(225, 9, 67, .35); } }
 
 /* ---------- loupe (souris uniquement) ---------- */
@@ -256,9 +254,10 @@ a { color: var(--navy); }
 .count-badge { font-weight: 700; color: var(--plum); }
 
 /* ---------- liste et bilan (écrans ciblés par une ancre) ---------- */
-.sheet { display: none; border-top-color: var(--ink); box-shadow: 0 0 0 100vmax var(--veil), 0 20px 60px rgba(0, 0, 0, .35); }
-.sheet:target { display: block; }
-.sheet:target ~ .banner { display: none !important; }
+/* fenêtres natives (popover) : on remplace leur présentation par défaut */
+.sheet { right: auto; bottom: auto; margin: 0; border: 0; border-top: 8px solid var(--ink); color: var(--text); }
+.sheet::backdrop { background: var(--veil); }
+.game:has(#bilan:popover-open) .banner { display: none; }
 .sheet h2 { font-size: 1.8rem; }
 .tally { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 16px; padding: 0; list-style: none; }
 .tally li { background: #fff; border: 2px solid var(--line); border-radius: 10px; padding: 6px 12px; font-size: .92rem; }
@@ -304,14 +303,21 @@ a { color: var(--navy); }
   display: none; position: fixed; inset: 0; z-index: 3000; overflow: auto; padding: 16px;
   background: var(--veil); align-items: center; justify-content: center;
 }
-html:not(:has(:target)) .onb, .onb:has(:target) { display: flex; }
+.game:has(#intro:checked) .onb { display: flex; }
 .onb-card {
   width: min(860px, 100%); margin: auto; background: var(--paper); border-radius: 18px;
   padding: 26px 30px 20px; box-shadow: 0 20px 60px rgba(0, 0, 0, .4); border-top: 8px solid var(--rust);
 }
-.step { display: none; }
-.step:target, .onb:not(:has(:target)) #etape-1 { display: block; }
-.step:focus { outline: none; }
+.step { display: none; }   /* l'étape affichée suit le bouton radio coché (règles de build.py) */
+.stepper { display: flex; gap: 8px; margin: 0 0 14px; }
+.stp { position: relative; }
+.stp input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.stp span {
+  display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
+  border: 2px solid var(--ink); color: var(--ink); font-weight: 700; background: #fff;
+}
+.stp input:checked + span { background: var(--ink); color: #fff; }
+.stp input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
 .stepno { font-size: .8rem; font-weight: 700; color: var(--ink-2); letter-spacing: .06em; text-transform: uppercase; }
 .onb h1 { font-size: clamp(1.9rem, 4.5vw, 2.8rem); margin-top: .1em; }
 .onb h2 { font-size: 1.7rem; }
@@ -323,7 +329,10 @@ html:not(:has(:target)) .onb, .onb:has(:target) { display: flex; }
 .rules { padding-left: 1.4em; }
 .rules li { margin-bottom: .55em; }
 .duo { display: grid; grid-template-columns: 240px 1fr; gap: 24px; align-items: start; }
-.duo img { width: 100%; height: auto; border-radius: 12px; border: 2px solid var(--line); }
+.portrait { width: 100%; border-radius: 12px; border: 2px solid var(--line); background: var(--sand) center / cover no-repeat; }
+.p-suspect { background-image: var(--suspect); }
+.p-chercheur { background-image: var(--chercheur); }
+.sheet .duo { margin-bottom: 18px; }
 .traits { padding-left: 0; list-style: none; counter-reset: tr; }
 .traits li { counter-increment: tr; display: flex; gap: 10px; align-items: baseline; margin-bottom: .4em; }
 .traits li::before {
@@ -332,7 +341,14 @@ html:not(:has(:target)) .onb, .onb:has(:target) { display: flex; }
 }
 .warn { background: #fff; border-left: 5px solid var(--rust); padding: 10px 14px; border-radius: 0 10px 10px 0; }
 .nav { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: flex-end; margin-top: 18px; }
-.nav .skipintro { margin-right: auto; }
+.onb .nav label[class*="on-"] { display: none; }
+.go { position: relative; margin-right: auto; }
+.go input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.go:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.go .t-start { display: none; }
+.game:has(#step-4:checked) .go { order: 3; margin-right: 0; background: var(--ink); color: #fff; }
+.game:has(#step-4:checked) .go .t-skip { display: none; }
+.game:has(#step-4:checked) .go .t-start { display: inline; }
 .fine { font-size: .8rem; color: var(--ink-2); margin: 14px 0 0; border-top: 1px solid var(--line); padding-top: 10px; }
 
 /* ---------- petits écrans ---------- */
@@ -345,7 +361,7 @@ html:not(:has(:target)) .onb, .onb:has(:target) { display: flex; }
 }
 @media (max-width: 640px) {
   .pb, .duo { grid-template-columns: 1fr; }
-  .duo img { max-width: 200px; }
+  .duo .portrait { max-width: 200px; }
   .onb-card, .panel, .sheet { padding: 16px 14px; }
   .zoom legend, .pips { display: none; }
   .onb h1 { font-size: 1.8rem; }
@@ -354,11 +370,19 @@ html:not(:has(:target)) .onb, .onb:has(:target) { display: flex; }
   * { animation: none !important; }
 }
 
-.game { --img: url("../assets/campus.webp"); }
+.game { --img: url("../assets/campus.webp"); --suspect: url("../assets/suspect.webp"); --chercheur: url("../assets/chercheur.webp"); }
 .game:has(#t-s01:checked):has(#t-s02:checked):has(#t-s03:checked):has(#t-s04:checked):has(#t-s05:checked):has(#t-s06:checked):has(#t-s07:checked):has(#t-s08:checked):has(#t-s09:checked):has(#t-s10:checked) .banner { display: flex; }
 .game:has(#t-s01:checked):has(#t-s02:checked):has(#t-s03:checked):has(#t-s04:checked):has(#t-s05:checked):has(#t-s06:checked):has(#t-s07:checked):has(#t-s08:checked):has(#t-s09:checked):has(#t-s10:checked) .end-all { display: block; }
 .game:has(#t-s01:checked):has(#t-s02:checked):has(#t-s03:checked):has(#t-s04:checked):has(#t-s05:checked):has(#t-s06:checked):has(#t-s07:checked):has(#t-s08:checked):has(#t-s09:checked):has(#t-s10:checked) .end-some { display: none; }
 .game:has(#t-r-recurrent-6:checked) .badge-done { display: block; }
+.game:has(#step-1:checked) .onb .s-1 { display: block; }
+.game:has(#step-1:checked) .onb .nav .on-1 { display: inline-flex; }
+.game:has(#step-2:checked) .onb .s-2 { display: block; }
+.game:has(#step-2:checked) .onb .nav .on-2 { display: inline-flex; }
+.game:has(#step-3:checked) .onb .s-3 { display: block; }
+.game:has(#step-3:checked) .onb .nav .on-3 { display: inline-flex; }
+.game:has(#step-4:checked) .onb .s-4 { display: block; }
+.game:has(#step-4:checked) .onb .nav .on-4 { display: inline-flex; }
 .game:has(#zoom-1-5:checked) { --zoom: 1.5; }
 .game:has(#zoom-2:checked) { --zoom: 2; }
 .game:has(#zoom-3:checked) { --zoom: 3; }
@@ -408,11 +432,11 @@ html:not(:has(:target)) .onb, .onb:has(:target) { display: flex; }
 </head>
 <body>
 <form class="game" autocomplete="off">
-<a class="btn skip" href="#outils">Zur Werkzeugleiste springen</a>
 
 <div class="onb" role="region" aria-label="Wo versteckt sich das Risiko?">
 <div class="onb-card">
-<section class="step" id="etape-1" tabindex="-1" aria-labelledby="t1">
+<div class="stepper" role="radiogroup" aria-label="Wo versteckt sich das Risiko?"><label class="stp"><input type="radio" name="step" id="step-1" checked aria-label="Schritt 1 von 4"><span>1</span></label><label class="stp"><input type="radio" name="step" id="step-2" aria-label="Schritt 2 von 4"><span>2</span></label><label class="stp"><input type="radio" name="step" id="step-3" aria-label="Schritt 3 von 4"><span>3</span></label><label class="stp"><input type="radio" name="step" id="step-4" aria-label="Schritt 4 von 4"><span>4</span></label></div>
+<section class="step s-1" id="etape-1" aria-labelledby="t1">
 <p class="stepno">Schritt 1 von 4</p>
 <p class="eyebrow">The Integrity Hunt</p>
 <h1 id="t1">Wo versteckt sich das Risiko?</h1>
@@ -420,41 +444,46 @@ html:not(:has(:target)) .onb, .onb:has(:target) { display: flex; }
 <p>Erkunden Sie einen gewöhnlichen Tag in einem pharmazeutischen Unternehmen. Zehn Risikosituationen verstecken sich darin. Finden Sie sie!</p>
 <p><strong>Wählen Sie Ihre Sprache</strong></p>
 <ul class="langs"><li><a href="../fr/index.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../en/index.html" hreflang="en" lang="en">English</a></li><li><a href="../de/index.html" hreflang="de" lang="de" aria-current="page">Deutsch</a></li><li><a href="../es/index.html" hreflang="es" lang="es">Español</a></li><li><a href="../es-mx/index.html" hreflang="es-MX" lang="es-MX">Español (México)</a></li><li><a href="../nl-be/index.html" hreflang="nl-BE" lang="nl-BE">Nederlands (België)</a></li></ul>
-<div class="nav"><a class="btn skipintro" href="#outils">Einführung überspringen</a><a class="btn primary" href="#etape-2">Weiter →</a></div>
 </section>
-<section class="step" id="etape-2" tabindex="-1" aria-labelledby="t2">
+<section class="step s-2" id="etape-2" aria-labelledby="t2">
 <p class="stepno">Schritt 2 von 4</p>
 <h2 id="t2">Die Spielregeln</h2>
 <ol class="rules"><li>Erkunden Sie die Illustration: Scrollen Sie durch das Bild und ändern Sie die Zoomstufe mit den Schaltflächen oben am Bildschirm (der Zoom Ihres Geräts funktioniert ebenfalls).</li><li>Fahren Sie mit der Maus über das Bild: Die Lupe vergrößert, was sich unter dem Mauszeiger befindet. Sie können sie ausschalten.</li><li>Klicken Sie auf eine Szene, die Ihnen verdächtig vorkommt. Handelt es sich um eine Risikosituation, öffnet sich eine Karte mit einer Erklärung, und die Szene bleibt als gefunden markiert.</li><li>Vorsicht vor falschen Fährten: Manche Szenen sehen wie Risikosituationen aus, sind aber völlig normal. Auch sie lassen sich öffnen und erklären, warum.</li><li>Der Zähler oben am Bildschirm zeigt Ihren Fortschritt. Finden Sie alle zehn Situationen, um zur Auswertung zu gelangen.</li><li>Sie kommen nicht weiter? Die Liste der Situationen bietet zu jeder einen Hinweis, und Sie können die Lösungen anzeigen lassen.</li></ol>
-<div class="nav"><a class="btn skipintro" href="#outils">Einführung überspringen</a><a class="btn" href="#etape-1">← Zurück</a><a class="btn primary" href="#etape-3">Weiter →</a></div>
 </section>
-<section class="step" id="etape-3" tabindex="-1" aria-labelledby="t3">
+<section class="step s-3" id="etape-3" aria-labelledby="t3">
 <p class="stepno">Schritt 3 von 4</p>
 <h2 id="t3">Der Verdächtige</h2>
-<div class="duo"><img src="../assets/suspect.webp" width="460" height="640" alt="Porträt des Verdächtigen: ein großer, schlanker Mann im grauen Anzug, mit vier nummerierten Markierungen an seinen Merkmalen.">
-<div><p class="hook">Er ist überall, aber nie im gleichen Kostüm.</p><p>In jeder der zehn Situationen ist die Person, die einen Vorteil anbietet oder fordert, dieselbe Figur, verkleidet. Erkennen Sie ihn an seinen Merkmalen:</p><ol class="traits"><li>eine lange, spitze Nase;</li><li>ein Lenkerschnurrbart;</li><li>pomadisiertes schwarzes Haar mit einer silbernen Strähne;</li><li>eine goldene Anstecknadel in Form eines Fuchskopfs.</li></ol></div></div>
-<p class="warn">Achtung: Ihn zu erkennen, reicht nicht aus. Entscheidend ist, die Situation zu verstehen. Und in mehreren Fällen liegt das Problem zuerst im Verhalten eines Mitarbeitenden.</p>
-<div class="nav"><a class="btn skipintro" href="#outils">Einführung überspringen</a><a class="btn" href="#etape-2">← Zurück</a><a class="btn primary" href="#etape-4">Weiter →</a></div>
+<div class="duo"><div class="portrait p-suspect" role="img" aria-label="Porträt des Verdächtigen: ein großer, schlanker Mann im grauen Anzug, mit vier nummerierten Markierungen an seinen Merkmalen." style="aspect-ratio:460/640"></div><div><p class="hook">Er ist überall, aber nie im gleichen Kostüm.</p><p>In jeder der zehn Situationen ist die Person, die einen Vorteil anbietet oder fordert, dieselbe Figur, verkleidet. Erkennen Sie ihn an seinen Merkmalen:</p><ol class="traits"><li>eine lange, spitze Nase;</li><li>ein Lenkerschnurrbart;</li><li>pomadisiertes schwarzes Haar mit einer silbernen Strähne;</li><li>eine goldene Anstecknadel in Form eines Fuchskopfs.</li></ol></div></div><p class="warn">Achtung: Ihn zu erkennen, reicht nicht aus. Entscheidend ist, die Situation zu verstehen. Und in mehreren Fällen liegt das Problem zuerst im Verhalten eines Mitarbeitenden.</p>
 </section>
-<section class="step" id="etape-4" tabindex="-1" aria-labelledby="t4">
+<section class="step s-4" id="etape-4" aria-labelledby="t4">
 <p class="stepno">Schritt 4 von 4</p>
 <h2 id="t4">Die Bonus-Herausforderung</h2>
-<div class="duo"><img src="../assets/chercheur.webp" width="440" height="640" alt="Der Kollege, der seinen Ausweis sucht: Baskenmütze, orangefarbener Schal, rote Haare, besorgter Blick.">
-<div><p>Ein zerstreuter Kollege hat seinen Ausweis verloren. Baskenmütze, orangefarbener Schal, rote Haare: Folgen Sie ihm bei seinen sechs Suchaktionen, bis er ihn endlich wiederfindet. Achten Sie auch auf die vielen lustigen Details im Bild.</p></div></div>
-<div class="nav"><a class="btn" href="#etape-3">← Zurück</a><a class="btn primary" href="#outils">Erkundung starten →</a></div>
+<div class="duo"><div class="portrait p-chercheur" role="img" aria-label="Der Kollege, der seinen Ausweis sucht: Baskenmütze, orangefarbener Schal, rote Haare, besorgter Blick." style="aspect-ratio:440/640"></div><div><p>Ein zerstreuter Kollege hat seinen Ausweis verloren. Baskenmütze, orangefarbener Schal, rote Haare: Folgen Sie ihm bei seinen sechs Suchaktionen, bis er ihn endlich wiederfindet. Achten Sie auch auf die vielen lustigen Details im Bild.</p></div></div>
 </section>
+<div class="nav"><label class="btn go"><input type="checkbox" id="intro" checked><span class="t-skip">Einführung überspringen</span><span class="t-start">Erkundung starten →</span></label><label class="btn on-2" for="step-1" aria-hidden="true">← Zurück</label><label class="btn on-3" for="step-2" aria-hidden="true">← Zurück</label><label class="btn on-4" for="step-3" aria-hidden="true">← Zurück</label><label class="btn primary on-1" for="step-2" aria-hidden="true">Weiter →</label><label class="btn primary on-2" for="step-3" aria-hidden="true">Weiter →</label><label class="btn primary on-3" for="step-4" aria-hidden="true">Weiter →</label></div>
 <p class="fine">Dieses Spiel funktioniert ohne JavaScript und ohne Verbindung zu einem externen Dienst. Es werden keine Daten erhoben. Arbeitsversion: Texte von Compliance und Rechtsabteilung zu prüfen.</p>
 </div>
 </div>
 
-<header class="bar" id="outils" tabindex="-1" aria-label="Werkzeugleiste">
+<header class="bar" id="outils" aria-label="Werkzeugleiste">
 <p class="brand"><small>The Integrity Hunt</small>Wo versteckt sich das Risiko?</p>
 <fieldset class="zoom"><legend>Zoom</legend><label><input type="radio" name="zoom" id="zoom-1" value="1" checked><span>×1</span></label><label><input type="radio" name="zoom" id="zoom-1-5" value="1.5"><span>×1,5</span></label><label><input type="radio" name="zoom" id="zoom-2" value="2"><span>×2</span></label><label><input type="radio" name="zoom" id="zoom-3" value="3"><span>×3</span></label><label><input type="radio" name="zoom" id="zoom-4" value="4"><span>×4</span></label></fieldset>
 <label class="tog loupe-tog"><input type="checkbox" id="loupe" checked><span>Lupe</span></label>
-<a class="btn" href="#liste">Liste der Situationen</a>
-<a class="btn" href="#etape-2">Regeln</a>
+<button type="button" class="btn" popovertarget="liste">Liste der Situationen</button>
+<button type="button" class="btn" popovertarget="aide">Regeln</button>
 <details class="lang"><summary class="btn" aria-label="Sprache : Deutsch">DE</summary><ul><li><a href="../fr/index.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../en/index.html" hreflang="en" lang="en">English</a></li><li><a href="../de/index.html" hreflang="de" lang="de" aria-current="page">Deutsch</a></li><li><a href="../es/index.html" hreflang="es" lang="es">Español</a></li><li><a href="../es-mx/index.html" hreflang="es-MX" lang="es-MX">Español (México)</a></li><li><a href="../nl-be/index.html" hreflang="nl-BE" lang="nl-BE">Nederlands (België)</a></li></ul></details>
 </header>
+
+<section class="sheet" popover id="aide" aria-labelledby="h-aide">
+<button type="button" class="close" popovertarget="aide" popovertargetaction="hide"><span aria-hidden="true">×</span> Zurück zur Illustration</button>
+<h2 id="h-aide">Die Spielregeln</h2>
+<ol class="rules"><li>Erkunden Sie die Illustration: Scrollen Sie durch das Bild und ändern Sie die Zoomstufe mit den Schaltflächen oben am Bildschirm (der Zoom Ihres Geräts funktioniert ebenfalls).</li><li>Fahren Sie mit der Maus über das Bild: Die Lupe vergrößert, was sich unter dem Mauszeiger befindet. Sie können sie ausschalten.</li><li>Klicken Sie auf eine Szene, die Ihnen verdächtig vorkommt. Handelt es sich um eine Risikosituation, öffnet sich eine Karte mit einer Erklärung, und die Szene bleibt als gefunden markiert.</li><li>Vorsicht vor falschen Fährten: Manche Szenen sehen wie Risikosituationen aus, sind aber völlig normal. Auch sie lassen sich öffnen und erklären, warum.</li><li>Der Zähler oben am Bildschirm zeigt Ihren Fortschritt. Finden Sie alle zehn Situationen, um zur Auswertung zu gelangen.</li><li>Sie kommen nicht weiter? Die Liste der Situationen bietet zu jeder einen Hinweis, und Sie können die Lösungen anzeigen lassen.</li></ol>
+<h2>Der Verdächtige</h2>
+<div class="duo"><div class="portrait p-suspect" role="img" aria-label="Porträt des Verdächtigen: ein großer, schlanker Mann im grauen Anzug, mit vier nummerierten Markierungen an seinen Merkmalen." style="aspect-ratio:460/640"></div><div><p class="hook">Er ist überall, aber nie im gleichen Kostüm.</p><p>In jeder der zehn Situationen ist die Person, die einen Vorteil anbietet oder fordert, dieselbe Figur, verkleidet. Erkennen Sie ihn an seinen Merkmalen:</p><ol class="traits"><li>eine lange, spitze Nase;</li><li>ein Lenkerschnurrbart;</li><li>pomadisiertes schwarzes Haar mit einer silbernen Strähne;</li><li>eine goldene Anstecknadel in Form eines Fuchskopfs.</li></ol></div></div><p class="warn">Achtung: Ihn zu erkennen, reicht nicht aus. Entscheidend ist, die Situation zu verstehen. Und in mehreren Fällen liegt das Problem zuerst im Verhalten eines Mitarbeitenden.</p>
+<h2>Die Bonus-Herausforderung</h2>
+<div class="duo"><div class="portrait p-chercheur" role="img" aria-label="Der Kollege, der seinen Ausweis sucht: Baskenmütze, orangefarbener Schal, rote Haare, besorgter Blick." style="aspect-ratio:440/640"></div><div><p>Ein zerstreuter Kollege hat seinen Ausweis verloren. Baskenmütze, orangefarbener Schal, rote Haare: Folgen Sie ihm bei seinen sechs Suchaktionen, bis er ihn endlich wiederfindet. Achten Sie auch auf die vielen lustigen Details im Bild.</p></div></div>
+<div class="row"><button type="button" class="btn primary" popovertarget="aide" popovertargetaction="hide">Weiter erkunden</button></div>
+</section>
 
 <main class="scene">
 <p class="sr">Illustration eines pharmazeutischen Campus im Querschnitt: Verwaltungsgebäude, Kongresszentrum, Labor, Betriebsrestaurant, Produktion, Gärten, Laderampe und Lager, belebt von Hunderten von Figuren.</p>
@@ -467,19 +496,19 @@ html:not(:has(:target)) .onb, .onb:has(:target) { display: flex; }
 <span class="pips" aria-hidden="true"><i class="pip-s01"></i><i class="pip-s02"></i><i class="pip-s03"></i><i class="pip-s04"></i><i class="pip-s05"></i><i class="pip-s06"></i><i class="pip-s07"></i><i class="pip-s08"></i><i class="pip-s09"></i><i class="pip-s10"></i></span>
 </div>
 
-<section class="sheet" id="liste" tabindex="-1" aria-labelledby="h-liste">
-<a class="close" href="#outils"><span aria-hidden="true">×</span> Zurück zur Illustration</a>
+<section class="sheet" popover id="liste" aria-labelledby="h-liste">
+<button type="button" class="close" popovertarget="liste" popovertargetaction="hide"><span aria-hidden="true">×</span> Zurück zur Illustration</button>
 <h2 id="h-liste">Die zehn Situationen</h2>
 <p>Hier erscheinen die Situationen, die Sie gefunden haben. Für die anderen kann Ihnen ein Hinweis auf die Sprünge helfen.</p>
 <ul class="tally"><li>Gefundene Situationen : <b><span class="n-risk"></span> / 10</b></li><li>Falsche Fährten : <b><span class="n-decoy"></span> / 21</b></li><li>Lustige Details : <b><span class="n-fun"></span> / 26</b></li><li>Auftritte des Kollegen mit dem Ausweis : <b><span class="n-badge"></span> / 6</b></li></ul>
-<ol class="items"><li id="li-s01"><span class="num">1</span><div class="nf"><span class="st">Situation 1 — Noch nicht gefunden</span><details><summary>Hinweis</summary><p>In der Einkaufsabteilung, in den oberen Etagen des Verwaltungsgebäudes.</p></details></div><div class="fd"><strong>Das Geschenk des Lieferanten</strong><details><summary>Erklärung noch einmal lesen</summary><p>Ein Geschenk während eines Auswahlverfahrens kann die Unabhängigkeit der Entscheidung beeinträchtigen oder den Anschein erwecken, sie zu beeinträchtigen.</p><p><b>Der richtige Reflex :</b> Entscheiden Sie nicht allein über die Annahme: Prüfen Sie die Regeln zu Geschenken und Einladungen und holen Sie im Zweifel Rat ein.</p></details><p><a href="#z-s01">In der Illustration zeigen</a></p></div></li><li id="li-s02"><span class="num">2</span><div class="nf"><span class="st">Situation 2 — Noch nicht gefunden</span><details><summary>Hinweis</summary><p>In der Personalabteilung.</p></details></div><div class="fd"><strong>Die Gefälligkeitseinstellung</strong><details><summary>Erklärung noch einmal lesen</summary><p>Eine Einstellungsentscheidung darf niemals eine ungerechtfertigte Gegenleistung für die Erlangung oder Sicherung eines geschäftlichen Vorteils sein.</p><p><b>Der richtige Reflex :</b> Behandeln Sie jede Bewerbung im üblichen Einstellungsverfahren, ohne Bezug zur Geschäftsbeziehung, und melden Sie jeden Druck.</p></details><p><a href="#z-s02">In der Illustration zeigen</a></p></div></li><li id="li-s03"><span class="num">3</span><div class="nf"><span class="st">Situation 3 — Noch nicht gefunden</span><details><summary>Hinweis</summary><p>An der Laderampe, bei einem festgehaltenen Paket.</p></details></div><div class="fd"><strong>Die Beschleunigungszahlung</strong><details><summary>Erklärung noch einmal lesen</summary><p>Die Gewährung eines ungerechtfertigten Vorteils, um eine Verwaltungsformalität zu beschleunigen, kann eine verbotene Beschleunigungszahlung darstellen.</p><p><b>Der richtige Reflex :</b> Zahlen Sie nichts außer offiziellen, belegten Gebühren. Werden Sie dazu aufgefordert, lehnen Sie ab und melden Sie es.</p></details><p><a href="#z-s03">In der Illustration zeigen</a></p></div></li><li id="li-s04"><span class="num">4</span><div class="nf"><span class="st">Situation 4 — Noch nicht gefunden</span><details><summary>Hinweis</summary><p>Auf dem wissenschaftlichen Kongress, bei den Ständen.</p></details></div><div class="fd"><strong>Die unangemessene Einladung</strong><details><summary>Erklärung noch einmal lesen</summary><p>Vorteile und Einladungen für Fachkreise des Gesundheitswesens sind streng geregelt und dürfen niemals darauf abzielen, deren Entscheidungen zu beeinflussen.</p><p><b>Der richtige Reflex :</b> Bieten Sie Fachkreisen nur an, was die Regeln erlauben, mit Bezug zum wissenschaftlichen Programm. Holen Sie im Zweifel Rat ein.</p></details><p><a href="#z-s04">In der Illustration zeigen</a></p></div></li><li id="li-s05"><span class="num">5</span><div class="nf"><span class="st">Situation 5 — Noch nicht gefunden</span><details><summary>Hinweis</summary><p>In einem Besprechungsraum des Verwaltungsgebäudes.</p></details></div><div class="fd"><strong>Der Interessenkonflikt</strong><details><summary>Erklärung noch einmal lesen</summary><p>Ein Interessenkonflikt ist nicht zwangsläufig ein Korruptionsdelikt, muss aber erkannt, offengelegt und gemäß den internen Regeln gehandhabt werden.</p><p><b>Der richtige Reflex :</b> Legen Sie die Beziehung vor der Auswahl offen und ziehen Sie sich aus der Entscheidung zurück, wenn die internen Regeln es vorsehen.</p></details><p><a href="#z-s05">In der Illustration zeigen</a></p></div></li><li id="li-s06"><span class="num">6</span><div class="nf"><span class="st">Situation 6 — Noch nicht gefunden</span><details><summary>Hinweis</summary><p>In der Finanzabteilung.</p></details></div><div class="fd"><strong>Die Scheinleistung</strong><details><summary>Erklärung noch einmal lesen</summary><p>Eine fiktive oder unzureichend belegte Leistung kann insbesondere die Zahlung eines ungerechtfertigten Vorteils verschleiern.</p><p><b>Der richtige Reflex :</b> Prüfen Sie vor der Freigabe einer Zahlung, ob die Leistung tatsächlich erbracht wurde und dokumentiert ist.</p></details><p><a href="#z-s06">In der Illustration zeigen</a></p></div></li><li id="li-s07"><span class="num">7</span><div class="nf"><span class="st">Situation 7 — Noch nicht gefunden</span><details><summary>Hinweis</summary><p>In der Empfangshalle für Partner.</p></details></div><div class="fd"><strong>Die eigennützige Spende</strong><details><summary>Erklärung noch einmal lesen</summary><p>Eine Spende darf niemals dazu dienen, eine günstige Entscheidung oder eine ungerechtfertigte Gegenleistung zu erhalten.</p><p><b>Der richtige Reflex :</b> Eine Spende folgt ihrem eigenen Freigabeverfahren und ist an keine geschäftliche Gegenleistung geknüpft. Holen Sie im Zweifel Rat ein.</p></details><p><a href="#z-s07">In der Illustration zeigen</a></p></div></li><li id="li-s08"><span class="num">8</span><div class="nf"><span class="st">Situation 8 — Noch nicht gefunden</span><details><summary>Hinweis</summary><p>Im internationalen Vertrieb.</p></details></div><div class="fd"><strong>Der zweifelhafte Vermittler</strong><details><summary>Erklärung noch einmal lesen</summary><p>Der Einsatz eines Vermittlers entbindet das Unternehmen nicht von seinen Pflichten zur Korruptionsbekämpfung. Warnsignale müssen vor jeder Zusammenarbeit bewertet werden.</p><p><b>Der richtige Reflex :</b> Zur Schau gestellte Beziehungen, ungewöhnliche Provision: Das sind Warnsignale. Lassen Sie den Vermittler vor jeder Zusammenarbeit prüfen.</p></details><p><a href="#z-s08">In der Illustration zeigen</a></p></div></li><li id="li-s09"><span class="num">9</span><div class="nf"><span class="st">Situation 9 — Noch nicht gefunden</span><details><summary>Hinweis</summary><p>In den Büros im Erdgeschoss.</p></details></div><div class="fd"><strong>Die umgangenen Kontrollen</strong><details><summary>Erklärung noch einmal lesen</summary><p>Interne Kontrollen tragen dazu bei, Korruptionsrisiken zu verhindern und aufzudecken. Ihre bewusste Umgehung ist ein Warnsignal.</p><p><b>Der richtige Reflex :</b> Teilen Sie niemals eine Ausgabe auf, um eine Freigabestufe zu umgehen: Reichen Sie sie vollständig und auf der richtigen Stufe ein.</p></details><p><a href="#z-s09">In der Illustration zeigen</a></p></div></li><li id="li-s10"><span class="num">10</span><div class="nf"><span class="st">Situation 10 — Noch nicht gefunden</span><details><summary>Hinweis</summary><p>Auf den Wegen des Campus, im Freien.</p></details></div><div class="fd"><strong>Das Schweigen</strong><details><summary>Erklärung noch einmal lesen</summary><p>Man muss weder selbst alle Antworten haben noch ermitteln, um Rat einzuholen oder eine besorgniserregende Situation in gutem Glauben zu melden.</p><p><b>Der richtige Reflex :</b> Behalten Sie eine besorgniserregende Situation nicht für sich: Holen Sie Rat ein oder nutzen Sie das Hinweisgebersystem.</p></details><p><a href="#z-s10">In der Illustration zeigen</a></p></div></li></ol>
+<ol class="items"><li id="li-s01"><span class="num">1</span><div class="nf"><span class="st">Situation 1 — Noch nicht gefunden</span><details><summary>Hinweis</summary><p>In der Einkaufsabteilung, in den oberen Etagen des Verwaltungsgebäudes.</p></details></div><div class="fd"><strong>Das Geschenk des Lieferanten</strong><details><summary>Erklärung noch einmal lesen</summary><p>Ein Geschenk während eines Auswahlverfahrens kann die Unabhängigkeit der Entscheidung beeinträchtigen oder den Anschein erwecken, sie zu beeinträchtigen.</p><p><b>Der richtige Reflex :</b> Entscheiden Sie nicht allein über die Annahme: Prüfen Sie die Regeln zu Geschenken und Einladungen und holen Sie im Zweifel Rat ein.</p></details></div></li><li id="li-s02"><span class="num">2</span><div class="nf"><span class="st">Situation 2 — Noch nicht gefunden</span><details><summary>Hinweis</summary><p>In der Personalabteilung.</p></details></div><div class="fd"><strong>Die Gefälligkeitseinstellung</strong><details><summary>Erklärung noch einmal lesen</summary><p>Eine Einstellungsentscheidung darf niemals eine ungerechtfertigte Gegenleistung für die Erlangung oder Sicherung eines geschäftlichen Vorteils sein.</p><p><b>Der richtige Reflex :</b> Behandeln Sie jede Bewerbung im üblichen Einstellungsverfahren, ohne Bezug zur Geschäftsbeziehung, und melden Sie jeden Druck.</p></details></div></li><li id="li-s03"><span class="num">3</span><div class="nf"><span class="st">Situation 3 — Noch nicht gefunden</span><details><summary>Hinweis</summary><p>An der Laderampe, bei einem festgehaltenen Paket.</p></details></div><div class="fd"><strong>Die Beschleunigungszahlung</strong><details><summary>Erklärung noch einmal lesen</summary><p>Die Gewährung eines ungerechtfertigten Vorteils, um eine Verwaltungsformalität zu beschleunigen, kann eine verbotene Beschleunigungszahlung darstellen.</p><p><b>Der richtige Reflex :</b> Zahlen Sie nichts außer offiziellen, belegten Gebühren. Werden Sie dazu aufgefordert, lehnen Sie ab und melden Sie es.</p></details></div></li><li id="li-s04"><span class="num">4</span><div class="nf"><span class="st">Situation 4 — Noch nicht gefunden</span><details><summary>Hinweis</summary><p>Auf dem wissenschaftlichen Kongress, bei den Ständen.</p></details></div><div class="fd"><strong>Die unangemessene Einladung</strong><details><summary>Erklärung noch einmal lesen</summary><p>Vorteile und Einladungen für Fachkreise des Gesundheitswesens sind streng geregelt und dürfen niemals darauf abzielen, deren Entscheidungen zu beeinflussen.</p><p><b>Der richtige Reflex :</b> Bieten Sie Fachkreisen nur an, was die Regeln erlauben, mit Bezug zum wissenschaftlichen Programm. Holen Sie im Zweifel Rat ein.</p></details></div></li><li id="li-s05"><span class="num">5</span><div class="nf"><span class="st">Situation 5 — Noch nicht gefunden</span><details><summary>Hinweis</summary><p>In einem Besprechungsraum des Verwaltungsgebäudes.</p></details></div><div class="fd"><strong>Der Interessenkonflikt</strong><details><summary>Erklärung noch einmal lesen</summary><p>Ein Interessenkonflikt ist nicht zwangsläufig ein Korruptionsdelikt, muss aber erkannt, offengelegt und gemäß den internen Regeln gehandhabt werden.</p><p><b>Der richtige Reflex :</b> Legen Sie die Beziehung vor der Auswahl offen und ziehen Sie sich aus der Entscheidung zurück, wenn die internen Regeln es vorsehen.</p></details></div></li><li id="li-s06"><span class="num">6</span><div class="nf"><span class="st">Situation 6 — Noch nicht gefunden</span><details><summary>Hinweis</summary><p>In der Finanzabteilung.</p></details></div><div class="fd"><strong>Die Scheinleistung</strong><details><summary>Erklärung noch einmal lesen</summary><p>Eine fiktive oder unzureichend belegte Leistung kann insbesondere die Zahlung eines ungerechtfertigten Vorteils verschleiern.</p><p><b>Der richtige Reflex :</b> Prüfen Sie vor der Freigabe einer Zahlung, ob die Leistung tatsächlich erbracht wurde und dokumentiert ist.</p></details></div></li><li id="li-s07"><span class="num">7</span><div class="nf"><span class="st">Situation 7 — Noch nicht gefunden</span><details><summary>Hinweis</summary><p>In der Empfangshalle für Partner.</p></details></div><div class="fd"><strong>Die eigennützige Spende</strong><details><summary>Erklärung noch einmal lesen</summary><p>Eine Spende darf niemals dazu dienen, eine günstige Entscheidung oder eine ungerechtfertigte Gegenleistung zu erhalten.</p><p><b>Der richtige Reflex :</b> Eine Spende folgt ihrem eigenen Freigabeverfahren und ist an keine geschäftliche Gegenleistung geknüpft. Holen Sie im Zweifel Rat ein.</p></details></div></li><li id="li-s08"><span class="num">8</span><div class="nf"><span class="st">Situation 8 — Noch nicht gefunden</span><details><summary>Hinweis</summary><p>Im internationalen Vertrieb.</p></details></div><div class="fd"><strong>Der zweifelhafte Vermittler</strong><details><summary>Erklärung noch einmal lesen</summary><p>Der Einsatz eines Vermittlers entbindet das Unternehmen nicht von seinen Pflichten zur Korruptionsbekämpfung. Warnsignale müssen vor jeder Zusammenarbeit bewertet werden.</p><p><b>Der richtige Reflex :</b> Zur Schau gestellte Beziehungen, ungewöhnliche Provision: Das sind Warnsignale. Lassen Sie den Vermittler vor jeder Zusammenarbeit prüfen.</p></details></div></li><li id="li-s09"><span class="num">9</span><div class="nf"><span class="st">Situation 9 — Noch nicht gefunden</span><details><summary>Hinweis</summary><p>In den Büros im Erdgeschoss.</p></details></div><div class="fd"><strong>Die umgangenen Kontrollen</strong><details><summary>Erklärung noch einmal lesen</summary><p>Interne Kontrollen tragen dazu bei, Korruptionsrisiken zu verhindern und aufzudecken. Ihre bewusste Umgehung ist ein Warnsignal.</p><p><b>Der richtige Reflex :</b> Teilen Sie niemals eine Ausgabe auf, um eine Freigabestufe zu umgehen: Reichen Sie sie vollständig und auf der richtigen Stufe ein.</p></details></div></li><li id="li-s10"><span class="num">10</span><div class="nf"><span class="st">Situation 10 — Noch nicht gefunden</span><details><summary>Hinweis</summary><p>Auf den Wegen des Campus, im Freien.</p></details></div><div class="fd"><strong>Das Schweigen</strong><details><summary>Erklärung noch einmal lesen</summary><p>Man muss weder selbst alle Antworten haben noch ermitteln, um Rat einzuholen oder eine besorgniserregende Situation in gutem Glauben zu melden.</p><p><b>Der richtige Reflex :</b> Behalten Sie eine besorgniserregende Situation nicht für sich: Holen Sie Rat ein oder nutzen Sie das Hinweisgebersystem.</p></details></div></li></ol>
 <label class="tog"><input type="checkbox" id="solutions"><span>Lösungen in der Illustration anzeigen</span></label>
 <p class="note">Die zehn Situationen werden im Bild eingekreist.</p>
-<div class="row"><a class="btn primary" href="#bilan">Zur Auswertung</a><button type="reset">↺ Neu beginnen</button></div>
+<div class="row"><button type="button" class="btn primary" popovertarget="bilan">Zur Auswertung</button><button type="reset">↺ Neu beginnen</button></div>
 </section>
 
-<section class="sheet" id="bilan" tabindex="-1" aria-labelledby="h-bilan">
-<a class="close" href="#outils"><span aria-hidden="true">×</span> Zurück zur Illustration</a>
+<section class="sheet" popover id="bilan" aria-labelledby="h-bilan">
+<button type="button" class="close" popovertarget="bilan" popovertargetaction="hide"><span aria-hidden="true">×</span> Zurück zur Illustration</button>
 <h2 id="h-bilan"><span class="end-all">Bravo, Sie haben alle zehn Situationen gefunden!</span><span class="end-some">Ihre Auswertung</span></h2>
 <p><strong>Gefundene Situationen: <span class="n-risk"></span> von 10.</strong></p>
 <p class="big">Wahrscheinlich werden Sie nie alle zehn Situationen an einem einzigen Tag erleben. Aber Sie könnten mit einer davon konfrontiert werden. Würden Sie sie erkennen?</p>
@@ -491,10 +520,10 @@ html:not(:has(:target)) .onb, .onb:has(:target) { display: flex; }
 <ul class="tally"><li>Gefundene Situationen : <b><span class="n-risk"></span> / 10</b></li><li>Falsche Fährten : <b><span class="n-decoy"></span> / 21</b></li><li>Lustige Details : <b><span class="n-fun"></span> / 26</b></li><li>Auftritte des Kollegen mit dem Ausweis : <b><span class="n-badge"></span> / 6</b></li></ul>
 <p class="badge-done">★ Sie haben den Kollegen begleitet, bis er seinen Ausweis wiedergefunden hat.</p>
 <p class="sig">Korruption sieht nicht immer wie Korruption aus.</p>
-<div class="row"><a class="btn primary" href="#outils">Weiter erkunden</a><button type="reset">↺ Neu beginnen</button></div>
+<div class="row"><button type="button" class="btn primary" popovertarget="bilan" popovertargetaction="hide">Weiter erkunden</button><button type="reset">↺ Neu beginnen</button></div>
 </section>
 
-<div class="banner"><p>Bravo, Sie haben alle zehn Situationen gefunden!</p><a class="btn" href="#bilan">Zur Auswertung</a></div>
+<div class="banner"><p>Bravo, Sie haben alle zehn Situationen gefunden!</p><button type="button" class="btn" popovertarget="bilan">Zur Auswertung</button></div>
 </div></div>
 </main>
 </form>

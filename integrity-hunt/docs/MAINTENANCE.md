@@ -61,9 +61,15 @@ Une nouvelle zone doit avoir un texte dans chaque langue (section `decoys`, `fun
 | Scène trouvée | Une case à cocher par scène (`#t-<id>`), invisible, cliquée à travers la zone. Une fois cochée, elle le reste jusqu'à « Recommencer ». |
 | Fiche ouverte ou fermée | Une seconde case par scène (`#c-<id>`, cochée par défaut). La fiche s'affiche quand les deux sont cochées ; « Retour à l'illustration » décoche la seconde ; un clic sur la zone la recoche. |
 | Compteur | Compteurs CSS (`counter-increment` sur les cases cochées), affichés après les zones dans le document. |
-| Accueil, liste, bilan | Ancres (`#etape-1` … `#etape-4`, `#liste`, `#bilan`) et sélecteur `:target`. Sans ancre, l'accueil s'affiche. |
+| Accueil | Visible tant que la case `#intro` est cochée (elle l'est au chargement) ; c'est le bouton « Passer l'introduction / Commencer l'exploration ». Les étapes suivent les boutons radio `#step-1` … `#step-4` (pastilles 1 à 4, flèches du clavier) ; « Précédent » et « Suivant » sont des étiquettes de ces boutons. |
+| Règles, liste, bilan | Fenêtres natives du navigateur (attribut `popover`), ouvertes et fermées par des boutons `popovertarget`. Touche Échap et clic à côté pour fermer. |
 | Fin de partie, liste, solutions | Sélecteur `:has()` sur le formulaire (règles générées par `build.py`). |
+| Aucun lien interne | La page ne contient aucun lien `href="#…"` : SharePoint (et d'autres hébergeurs) affiche les pages HTML dans un cadre isolé où ces liens partent vers un nouvel onglet vide. Un test le vérifie. Seuls les liens de changement de langue sont de vrais liens. |
 | Loupe | Une grille de petites cases couvre l'illustration ; la case survolée affiche un disque qui reprend l'image agrandie au bon endroit. La loupe saute de case en case (environ 30 px à ×1) au lieu de suivre le pointeur au pixel près. |
 | Recommencer | Bouton `reset` du formulaire. |
 
-Navigateurs : il faut un navigateur récent (sélecteur `:has()` : Chrome et Edge 105+, Safari 15.4+, Firefox 121+). La page n'a été testée automatiquement que dans Chromium.
+Navigateurs : il faut un navigateur récent (fenêtres `popover` : Chrome et Edge 114+, Safari 17+, Firefox 125+ ; sélecteur `:has()` : Chrome et Edge 105+, Safari 15.4+, Firefox 121+). La page n'a été testée automatiquement que dans Chromium.
+
+## Publication sur SharePoint
+
+Déposer les monofichiers (`dist/monofichier/`) dans un même dossier : le changement de langue pointe vers le fichier voisin (`integrity-hunt-en.html`…). Dans SharePoint, ce lien s'ouvre dans un nouvel onglet ; le reste du jeu fonctionne dans l'onglet en cours. Le test `test_parcours_navigateur[…sharepoint]` rejoue une partie dans une simulation de cet affichage (cadre isolé, scripts interdits, liens forcés vers un nouvel onglet) ; ce n'est pas un test sur un vrai SharePoint.

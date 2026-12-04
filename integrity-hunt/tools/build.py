@@ -185,6 +185,9 @@ def dynamic_css():
         f"{all_found} .end-some {{ display: none; }}",
         ".game:has(#t-r-recurrent-6:checked) .badge-done { display: block; }",
     ]
+    for n in range(1, 5):
+        rules.append(f".game:has(#step-{n}:checked) .onb .s-{n} {{ display: block; }}")
+        rules.append(f".game:has(#step-{n}:checked) .onb .nav .on-{n} {{ display: inline-flex; }}")
     for v, _ in ZOOMS[1:]:
         rules.append(f".game:has(#zoom-{v.replace('.', '-')}:checked) {{ --zoom: {v}; }}")
     for s in RISKS:
@@ -209,9 +212,15 @@ def build_page(cur, hl, c, mono, langs_meta, zones, css, img):
         f'<label><input type="radio" name="zoom" id="zoom-{v.replace(".", "-")}" value="{v}"{" checked" if v == "1" else ""}>'
         f'<span>{lbl}</span></label>' for v, lbl in ZOOMS)
     step = lambda n: f'<p class="stepno">{fill(u["step"], n=str(n))}</p>'
-    skip = f'<a class="btn skipintro" href="#outils">{esc(u["skip_intro"])}</a>'
-    nxt = lambda n: f'<a class="btn primary" href="#etape-{n}">{esc(u["next"])} →</a>'
-    prv = lambda n: f'<a class="btn" href="#etape-{n}">← {esc(u["previous"])}</a>'
+    # navigation de l'accueil : boutons radio (une étape cochée à la fois) et étiquettes « Précédent / Suivant ».
+    # Aucun lien interne (#…) : certains hébergeurs (SharePoint) les détournent vers un nouvel onglet.
+    stepper = "".join(
+        f'<label class="stp"><input type="radio" name="step" id="step-{n}"{" checked" if n == 1 else ""} '
+        f'aria-label="{esc(fill(u["step"], n=str(n)))}"><span>{n}</span></label>' for n in range(1, 5))
+    onb_nav = (f'<label class="btn go"><input type="checkbox" id="intro" checked>'
+               f'<span class="t-skip">{esc(u["skip_intro"])}</span><span class="t-start">{esc(u["start"])} →</span></label>'
+               + "".join(f'<label class="btn on-{n}" for="step-{n - 1}" aria-hidden="true">← {esc(u["previous"])}</label>' for n in range(2, 5))
+               + "".join(f'<label class="btn primary on-{n}" for="step-{n + 1}" aria-hidden="true">{esc(u["next"])} →</label>' for n in range(1, 4)))
     rules = "".join(f"<li>{esc(r)}</li>" for r in u["rules"])
     traits = "".join(f"<li>{esc(t)}</li>" for t in u["suspect_traits"])
     pips = "".join(f'<i class="pip-{s}"></i>' for s in RISKS)
@@ -225,7 +234,7 @@ def build_page(cur, hl, c, mono, langs_meta, zones, css, img):
             f'<details><summary>{esc(u["hint"])}</summary><p>{esc(r["hint"])}</p></details></div>'
             f'<div class="fd"><strong>{esc(r["title"])}</strong>'
             f'<details><summary>{esc(u["review"])}</summary><p>{esc(r["why"])}</p><p><b>{esc(u["risk_reflex"])} :</b> {esc(r["reflex"])}</p></details>'
-            f'<p><a href="#z-{s}">{esc(u["see_in_image"])}</a></p></div></li>')
+            f'</div></li>')
         lessons.append(f'<li id="le-{s}"><span class="num">{i}</span><div><strong>{esc(r["title"])}</strong>'
                        f'<p>{esc(r["why"])}</p></div></li>')
     n_decoys = sum(1 for z in zones.values() if KIND[z["type"]] == "decoy")
@@ -236,7 +245,13 @@ def build_page(cur, hl, c, mono, langs_meta, zones, css, img):
              f'<li>{esc(u["fun_label"])} : <b><span class="n-fun"></span> / {n_fun}</b></li>'
              f'<li>{esc(u["bonus_tally_badge"])} : <b><span class="n-badge"></span> / {n_badge}</b></li></ul>')
     reset = f'<button type="reset">↺ {esc(u["restart"])}</button>'
-    back = f'<a class="close" href="#outils"><span aria-hidden="true">×</span> {esc(u["close"])}</a>'
+    back = lambda pid: (f'<button type="button" class="close" popovertarget="{pid}" popovertargetaction="hide">'
+                        f'<span aria-hidden="true">×</span> {esc(u["close"])}</button>')
+    portrait = lambda k, alt, w, h: f'<div class="portrait p-{k}" role="img" aria-label="{esc(alt)}" style="aspect-ratio:{w}/{h}"></div>'
+    suspect = (f'<div class="duo">{portrait("suspect", u["suspect_alt"], 460, 640)}'
+               f'<div><p class="hook">{esc(u["suspect_lead"])}</p><p>{esc(u["suspect_text"])}</p><ol class="traits">{traits}</ol></div></div>'
+               f'<p class="warn">{esc(u["suspect_warning"])}</p>')
+    bonus = f'<div class="duo">{portrait("chercheur", u["bonus_alt"], 440, 640)}<div><p>{esc(u["bonus_text"])}</p></div></div>'
 
     return f"""<!DOCTYPE html>
 <html lang="{hl}">
@@ -247,17 +262,17 @@ def build_page(cur, hl, c, mono, langs_meta, zones, css, img):
 <title>{esc(u["page_title"])}</title>
 <style>
 {img['fonts']}{css}
-.game {{ --img: url("{img['campus']}"); }}
+.game {{ --img: url("{img['campus']}"); --suspect: url("{img['suspect']}"); --chercheur: url("{img['chercheur']}"); }}
 {dyn}
 </style>
 </head>
 <body>
 <form class="game" autocomplete="off">
-<a class="btn skip" href="#outils">{esc(u["skip_to_tools"])}</a>
 
 <div class="onb" role="region" aria-label="{esc(u["title"])}">
 <div class="onb-card">
-<section class="step" id="etape-1" tabindex="-1" aria-labelledby="t1">
+<div class="stepper" role="radiogroup" aria-label="{esc(u["title"])}">{stepper}</div>
+<section class="step s-1" id="etape-1" aria-labelledby="t1">
 {step(1)}
 <p class="eyebrow">{esc(u["brand"])}</p>
 <h1 id="t1">{esc(u["title"])}</h1>
@@ -265,41 +280,46 @@ def build_page(cur, hl, c, mono, langs_meta, zones, css, img):
 <p>{esc(u["subtitle"])}</p>
 <p><strong>{esc(u["choose_language"])}</strong></p>
 <ul class="langs">{langs}</ul>
-<div class="nav">{skip}{nxt(2)}</div>
 </section>
-<section class="step" id="etape-2" tabindex="-1" aria-labelledby="t2">
+<section class="step s-2" id="etape-2" aria-labelledby="t2">
 {step(2)}
 <h2 id="t2">{esc(u["rules_title"])}</h2>
 <ol class="rules">{rules}</ol>
-<div class="nav">{skip}{prv(1)}{nxt(3)}</div>
 </section>
-<section class="step" id="etape-3" tabindex="-1" aria-labelledby="t3">
+<section class="step s-3" id="etape-3" aria-labelledby="t3">
 {step(3)}
 <h2 id="t3">{esc(u["suspect_title"])}</h2>
-<div class="duo"><img src="{img['suspect']}" width="460" height="640" alt="{esc(u["suspect_alt"])}">
-<div><p class="hook">{esc(u["suspect_lead"])}</p><p>{esc(u["suspect_text"])}</p><ol class="traits">{traits}</ol></div></div>
-<p class="warn">{esc(u["suspect_warning"])}</p>
-<div class="nav">{skip}{prv(2)}{nxt(4)}</div>
+{suspect}
 </section>
-<section class="step" id="etape-4" tabindex="-1" aria-labelledby="t4">
+<section class="step s-4" id="etape-4" aria-labelledby="t4">
 {step(4)}
 <h2 id="t4">{esc(u["bonus_title"])}</h2>
-<div class="duo"><img src="{img['chercheur']}" width="440" height="640" alt="{esc(u["bonus_alt"])}">
-<div><p>{esc(u["bonus_text"])}</p></div></div>
-<div class="nav">{prv(3)}<a class="btn primary" href="#outils">{esc(u["start"])} →</a></div>
+{bonus}
 </section>
+<div class="nav">{onb_nav}</div>
 <p class="fine">{esc(u["no_js"])} {esc(u["draft_note"])}</p>
 </div>
 </div>
 
-<header class="bar" id="outils" tabindex="-1" aria-label="{esc(u["tools"])}">
+<header class="bar" id="outils" aria-label="{esc(u["tools"])}">
 <p class="brand"><small>{esc(u["brand"])}</small>{esc(u["title"])}</p>
 <fieldset class="zoom"><legend>{esc(u["zoom"])}</legend>{zoom}</fieldset>
 <label class="tog loupe-tog"><input type="checkbox" id="loupe" checked><span>{esc(u["loupe"])}</span></label>
-<a class="btn" href="#liste">{esc(u["list"])}</a>
-<a class="btn" href="#etape-2">{esc(u["rules_button"])}</a>
+<button type="button" class="btn" popovertarget="liste">{esc(u["list"])}</button>
+<button type="button" class="btn" popovertarget="aide">{esc(u["rules_button"])}</button>
 <details class="lang"><summary class="btn" aria-label="{esc(u["language"])} : {esc(cur_name)}">{esc(cur.upper())}</summary><ul>{langs}</ul></details>
 </header>
+
+<section class="sheet" popover id="aide" aria-labelledby="h-aide">
+{back("aide")}
+<h2 id="h-aide">{esc(u["rules_title"])}</h2>
+<ol class="rules">{rules}</ol>
+<h2>{esc(u["suspect_title"])}</h2>
+{suspect}
+<h2>{esc(u["bonus_title"])}</h2>
+{bonus}
+<div class="row"><button type="button" class="btn primary" popovertarget="aide" popovertargetaction="hide">{esc(u["continue"])}</button></div>
+</section>
 
 <main class="scene">
 <p class="sr">{esc(u["illustration_alt"])}</p>
@@ -312,19 +332,19 @@ def build_page(cur, hl, c, mono, langs_meta, zones, css, img):
 <span class="pips" aria-hidden="true">{pips}</span>
 </div>
 
-<section class="sheet" id="liste" tabindex="-1" aria-labelledby="h-liste">
-{back}
+<section class="sheet" popover id="liste" aria-labelledby="h-liste">
+{back("liste")}
 <h2 id="h-liste">{esc(u["list_title"])}</h2>
 <p>{esc(u["list_intro"])}</p>
 {tally}
 <ol class="items">{"".join(items)}</ol>
 <label class="tog"><input type="checkbox" id="solutions"><span>{esc(u["solutions"])}</span></label>
 <p class="note">{esc(u["solutions_note"])}</p>
-<div class="row"><a class="btn primary" href="#bilan">{esc(u["see_results"])}</a>{reset}</div>
+<div class="row"><button type="button" class="btn primary" popovertarget="bilan">{esc(u["see_results"])}</button>{reset}</div>
 </section>
 
-<section class="sheet" id="bilan" tabindex="-1" aria-labelledby="h-bilan">
-{back}
+<section class="sheet" popover id="bilan" aria-labelledby="h-bilan">
+{back("bilan")}
 <h2 id="h-bilan"><span class="end-all">{esc(u["end_title_all"])}</span><span class="end-some">{esc(u["end_title_some"])}</span></h2>
 <p><strong>{fill(u["end_score"], n=nrisk)}</strong></p>
 <p class="big">{esc(u["end_message"])}</p>
@@ -336,10 +356,10 @@ def build_page(cur, hl, c, mono, langs_meta, zones, css, img):
 {tally}
 <p class="badge-done">★ {esc(u["end_badge_found"])}</p>
 <p class="sig">{esc(u["signature"])}</p>
-<div class="row"><a class="btn primary" href="#outils">{esc(u["continue"])}</a>{reset}</div>
+<div class="row"><button type="button" class="btn primary" popovertarget="bilan" popovertargetaction="hide">{esc(u["continue"])}</button>{reset}</div>
 </section>
 
-<div class="banner"><p>{esc(u["all_found_banner"])}</p><a class="btn" href="#bilan">{esc(u["see_results"])}</a></div>
+<div class="banner"><p>{esc(u["all_found_banner"])}</p><button type="button" class="btn" popovertarget="bilan">{esc(u["see_results"])}</button></div>
 </div></div>
 </main>
 </form>

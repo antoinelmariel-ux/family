@@ -4,8 +4,10 @@
 - aucune ligne de JavaScript, aucun attribut d'événement, aucune ressource extérieure ;
 - chaque page porte la bonne langue, les 63 zones, des identifiants uniques ;
 - textes complets : la vérification de build.py repère une clé manquante ;
+- aucun lien interne (#…) : SharePoint, entre autres, les détourne vers un nouvel onglet ;
 - parcours dans un navigateur, JavaScript désactivé : accueil, clic sur une scène, fiche, scène qui reste
-  trouvée, fausse piste, compteur, liste, bandeau de fin, bilan, « Recommencer ».
+  trouvée, fausse piste, compteur, règles, liste, bandeau de fin, bilan, « Recommencer » ; le même parcours
+  dans une simulation de l'affichage SharePoint (cadre isolé, liens forcés vers un nouvel onglet).
 
 Lancer : python3 -m pytest tests -q   (depuis integrity-hunt/ ; le parcours demande node + Playwright)
 """
@@ -59,6 +61,7 @@ def test_page_sans_javascript_et_complete(lang, path):
     assert "<script" not in src.lower()
     assert not re.search(r"\son[a-z]+\s*=", src), "attribut d'événement (JavaScript) trouvé"
     assert "javascript:" not in src.lower()
+    assert 'href="#' not in src, "lien interne : détourné par SharePoint vers un nouvel onglet"
     # aucune ressource extérieure (le seul « http » admis est l'espace de noms SVG du curseur loupe)
     assert set(re.findall(r"https?://[^\s\"')]+", src)) <= {"http://www.w3.org/2000/svg"}
     p = Ids()
@@ -97,13 +100,16 @@ def test_es_mx_herite_de_es():
 
 
 @pytest.mark.skipif(shutil.which("node") is None, reason="node absent")
-@pytest.mark.parametrize("path", [os.path.join(DIST, "fr", "index.html"),
-                                  os.path.join(DIST, "monofichier", "integrity-hunt-nl-be.html")])
-def test_parcours_navigateur(path):
-    out = subprocess.run(["node", os.path.join(ROOT, "tests", "jeu_navigateur.js"), path],
+@pytest.mark.parametrize("path,mode", [(os.path.join(DIST, "fr", "index.html"), ""),
+                                       (os.path.join(DIST, "monofichier", "integrity-hunt-nl-be.html"), ""),
+                                       (os.path.join(DIST, "monofichier", "integrity-hunt-fr.html"), "sharepoint")])
+def test_parcours_navigateur(path, mode):
+    out = subprocess.run(["node", os.path.join(ROOT, "tests", "jeu_navigateur.js"), path, mode],
                          check=True, capture_output=True, text=True, timeout=180).stdout
     r = json.loads(out.strip().splitlines()[-1])
-    assert r["intro_default"] and r["step2"] and r["intro_closed"]
+    assert r["intro_default"] and r["step2"] and r["step4"] and r["intro_closed"]
+    assert r["rules_open"] and r["list_open"] and r["list_closed"]
+    assert r["popups"] == 0, "un bouton a ouvert un nouvel onglet"
     assert r["panel_open"] and r["panel_closed"] and r["still_found"] and r["mark"] and r["reopen"]
     assert r["decoy_panel"]
     assert r["counter1"] != r["counter0"], "le compteur n'a pas bougé après une situation trouvée"

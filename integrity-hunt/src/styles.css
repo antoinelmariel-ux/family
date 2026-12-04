@@ -1,6 +1,7 @@
 /* The Integrity Hunt — feuille de style du jeu (aucun JavaScript).
    L'état du jeu est porté par des cases à cocher et des boutons radio du formulaire .game,
-   lus avec :has(). La navigation entre écrans (accueil, liste, bilan) passe par :target.
+   lus avec :has(). Les écrans « Règles », « Liste » et « Bilan » sont des fenêtres natives du navigateur
+   (attribut popover). Aucun lien interne (#…) : certains hébergeurs, comme SharePoint, les détournent.
    Les règles propres à chaque langue et à chaque scène (bilan, liste) sont ajoutées par tools/build.py. */
 
 :root {
@@ -69,8 +70,6 @@ a { color: var(--navy); }
 .tog > input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 /* ---------- lien d'évitement ---------- */
-.skip { position: fixed; left: 8px; top: -60px; z-index: 5000; }
-.skip:focus { top: 8px; }
 
 /* ---------- barre d'outils ---------- */
 .bar {
@@ -186,7 +185,6 @@ a { color: var(--navy); }
   display: block; border-style: dashed; animation: pulse 1.6s ease-in-out infinite;
 }
 .game:has(#solutions:checked) .z.k-risk:not(:has(> .t:checked)) > .mark::after { content: "?"; }
-.z:target > .mark { animation: pulse 1s ease-in-out 3; }
 @keyframes pulse { 50% { box-shadow: 0 0 0 10px rgba(225, 9, 67, .35); } }
 
 /* ---------- loupe (souris uniquement) ---------- */
@@ -245,9 +243,10 @@ a { color: var(--navy); }
 .count-badge { font-weight: 700; color: var(--plum); }
 
 /* ---------- liste et bilan (écrans ciblés par une ancre) ---------- */
-.sheet { display: none; border-top-color: var(--ink); box-shadow: 0 0 0 100vmax var(--veil), 0 20px 60px rgba(0, 0, 0, .35); }
-.sheet:target { display: block; }
-.sheet:target ~ .banner { display: none !important; }
+/* fenêtres natives (popover) : on remplace leur présentation par défaut */
+.sheet { right: auto; bottom: auto; margin: 0; border: 0; border-top: 8px solid var(--ink); color: var(--text); }
+.sheet::backdrop { background: var(--veil); }
+.game:has(#bilan:popover-open) .banner { display: none; }
 .sheet h2 { font-size: 1.8rem; }
 .tally { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 16px; padding: 0; list-style: none; }
 .tally li { background: #fff; border: 2px solid var(--line); border-radius: 10px; padding: 6px 12px; font-size: .92rem; }
@@ -293,14 +292,21 @@ a { color: var(--navy); }
   display: none; position: fixed; inset: 0; z-index: 3000; overflow: auto; padding: 16px;
   background: var(--veil); align-items: center; justify-content: center;
 }
-html:not(:has(:target)) .onb, .onb:has(:target) { display: flex; }
+.game:has(#intro:checked) .onb { display: flex; }
 .onb-card {
   width: min(860px, 100%); margin: auto; background: var(--paper); border-radius: 18px;
   padding: 26px 30px 20px; box-shadow: 0 20px 60px rgba(0, 0, 0, .4); border-top: 8px solid var(--rust);
 }
-.step { display: none; }
-.step:target, .onb:not(:has(:target)) #etape-1 { display: block; }
-.step:focus { outline: none; }
+.step { display: none; }   /* l'étape affichée suit le bouton radio coché (règles de build.py) */
+.stepper { display: flex; gap: 8px; margin: 0 0 14px; }
+.stp { position: relative; }
+.stp input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.stp span {
+  display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
+  border: 2px solid var(--ink); color: var(--ink); font-weight: 700; background: #fff;
+}
+.stp input:checked + span { background: var(--ink); color: #fff; }
+.stp input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
 .stepno { font-size: .8rem; font-weight: 700; color: var(--ink-2); letter-spacing: .06em; text-transform: uppercase; }
 .onb h1 { font-size: clamp(1.9rem, 4.5vw, 2.8rem); margin-top: .1em; }
 .onb h2 { font-size: 1.7rem; }
@@ -312,7 +318,10 @@ html:not(:has(:target)) .onb, .onb:has(:target) { display: flex; }
 .rules { padding-left: 1.4em; }
 .rules li { margin-bottom: .55em; }
 .duo { display: grid; grid-template-columns: 240px 1fr; gap: 24px; align-items: start; }
-.duo img { width: 100%; height: auto; border-radius: 12px; border: 2px solid var(--line); }
+.portrait { width: 100%; border-radius: 12px; border: 2px solid var(--line); background: var(--sand) center / cover no-repeat; }
+.p-suspect { background-image: var(--suspect); }
+.p-chercheur { background-image: var(--chercheur); }
+.sheet .duo { margin-bottom: 18px; }
 .traits { padding-left: 0; list-style: none; counter-reset: tr; }
 .traits li { counter-increment: tr; display: flex; gap: 10px; align-items: baseline; margin-bottom: .4em; }
 .traits li::before {
@@ -321,7 +330,14 @@ html:not(:has(:target)) .onb, .onb:has(:target) { display: flex; }
 }
 .warn { background: #fff; border-left: 5px solid var(--rust); padding: 10px 14px; border-radius: 0 10px 10px 0; }
 .nav { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: flex-end; margin-top: 18px; }
-.nav .skipintro { margin-right: auto; }
+.onb .nav label[class*="on-"] { display: none; }
+.go { position: relative; margin-right: auto; }
+.go input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.go:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.go .t-start { display: none; }
+.game:has(#step-4:checked) .go { order: 3; margin-right: 0; background: var(--ink); color: #fff; }
+.game:has(#step-4:checked) .go .t-skip { display: none; }
+.game:has(#step-4:checked) .go .t-start { display: inline; }
 .fine { font-size: .8rem; color: var(--ink-2); margin: 14px 0 0; border-top: 1px solid var(--line); padding-top: 10px; }
 
 /* ---------- petits écrans ---------- */
@@ -334,7 +350,7 @@ html:not(:has(:target)) .onb, .onb:has(:target) { display: flex; }
 }
 @media (max-width: 640px) {
   .pb, .duo { grid-template-columns: 1fr; }
-  .duo img { max-width: 200px; }
+  .duo .portrait { max-width: 200px; }
   .onb-card, .panel, .sheet { padding: 16px 14px; }
   .zoom legend, .pips { display: none; }
   .onb h1 { font-size: 1.8rem; }

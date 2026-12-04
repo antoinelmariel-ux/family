@@ -11,7 +11,8 @@
 @font-face { font-family: Roboto; font-style: italic; font-weight: 400; font-display: swap; src: url("../assets/fonts/roboto-latin-400-italic.woff2") format("woff2"); }
 /* The Integrity Hunt — feuille de style du jeu (aucun JavaScript).
    L'état du jeu est porté par des cases à cocher et des boutons radio du formulaire .game,
-   lus avec :has(). La navigation entre écrans (accueil, liste, bilan) passe par :target.
+   lus avec :has(). Les écrans « Règles », « Liste » et « Bilan » sont des fenêtres natives du navigateur
+   (attribut popover). Aucun lien interne (#…) : certains hébergeurs, comme SharePoint, les détournent.
    Les règles propres à chaque langue et à chaque scène (bilan, liste) sont ajoutées par tools/build.py. */
 
 :root {
@@ -80,8 +81,6 @@ a { color: var(--navy); }
 .tog > input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 /* ---------- lien d'évitement ---------- */
-.skip { position: fixed; left: 8px; top: -60px; z-index: 5000; }
-.skip:focus { top: 8px; }
 
 /* ---------- barre d'outils ---------- */
 .bar {
@@ -197,7 +196,6 @@ a { color: var(--navy); }
   display: block; border-style: dashed; animation: pulse 1.6s ease-in-out infinite;
 }
 .game:has(#solutions:checked) .z.k-risk:not(:has(> .t:checked)) > .mark::after { content: "?"; }
-.z:target > .mark { animation: pulse 1s ease-in-out 3; }
 @keyframes pulse { 50% { box-shadow: 0 0 0 10px rgba(225, 9, 67, .35); } }
 
 /* ---------- loupe (souris uniquement) ---------- */
@@ -256,9 +254,10 @@ a { color: var(--navy); }
 .count-badge { font-weight: 700; color: var(--plum); }
 
 /* ---------- liste et bilan (écrans ciblés par une ancre) ---------- */
-.sheet { display: none; border-top-color: var(--ink); box-shadow: 0 0 0 100vmax var(--veil), 0 20px 60px rgba(0, 0, 0, .35); }
-.sheet:target { display: block; }
-.sheet:target ~ .banner { display: none !important; }
+/* fenêtres natives (popover) : on remplace leur présentation par défaut */
+.sheet { right: auto; bottom: auto; margin: 0; border: 0; border-top: 8px solid var(--ink); color: var(--text); }
+.sheet::backdrop { background: var(--veil); }
+.game:has(#bilan:popover-open) .banner { display: none; }
 .sheet h2 { font-size: 1.8rem; }
 .tally { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 16px; padding: 0; list-style: none; }
 .tally li { background: #fff; border: 2px solid var(--line); border-radius: 10px; padding: 6px 12px; font-size: .92rem; }
@@ -304,14 +303,21 @@ a { color: var(--navy); }
   display: none; position: fixed; inset: 0; z-index: 3000; overflow: auto; padding: 16px;
   background: var(--veil); align-items: center; justify-content: center;
 }
-html:not(:has(:target)) .onb, .onb:has(:target) { display: flex; }
+.game:has(#intro:checked) .onb { display: flex; }
 .onb-card {
   width: min(860px, 100%); margin: auto; background: var(--paper); border-radius: 18px;
   padding: 26px 30px 20px; box-shadow: 0 20px 60px rgba(0, 0, 0, .4); border-top: 8px solid var(--rust);
 }
-.step { display: none; }
-.step:target, .onb:not(:has(:target)) #etape-1 { display: block; }
-.step:focus { outline: none; }
+.step { display: none; }   /* l'étape affichée suit le bouton radio coché (règles de build.py) */
+.stepper { display: flex; gap: 8px; margin: 0 0 14px; }
+.stp { position: relative; }
+.stp input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.stp span {
+  display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
+  border: 2px solid var(--ink); color: var(--ink); font-weight: 700; background: #fff;
+}
+.stp input:checked + span { background: var(--ink); color: #fff; }
+.stp input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
 .stepno { font-size: .8rem; font-weight: 700; color: var(--ink-2); letter-spacing: .06em; text-transform: uppercase; }
 .onb h1 { font-size: clamp(1.9rem, 4.5vw, 2.8rem); margin-top: .1em; }
 .onb h2 { font-size: 1.7rem; }
@@ -323,7 +329,10 @@ html:not(:has(:target)) .onb, .onb:has(:target) { display: flex; }
 .rules { padding-left: 1.4em; }
 .rules li { margin-bottom: .55em; }
 .duo { display: grid; grid-template-columns: 240px 1fr; gap: 24px; align-items: start; }
-.duo img { width: 100%; height: auto; border-radius: 12px; border: 2px solid var(--line); }
+.portrait { width: 100%; border-radius: 12px; border: 2px solid var(--line); background: var(--sand) center / cover no-repeat; }
+.p-suspect { background-image: var(--suspect); }
+.p-chercheur { background-image: var(--chercheur); }
+.sheet .duo { margin-bottom: 18px; }
 .traits { padding-left: 0; list-style: none; counter-reset: tr; }
 .traits li { counter-increment: tr; display: flex; gap: 10px; align-items: baseline; margin-bottom: .4em; }
 .traits li::before {
@@ -332,7 +341,14 @@ html:not(:has(:target)) .onb, .onb:has(:target) { display: flex; }
 }
 .warn { background: #fff; border-left: 5px solid var(--rust); padding: 10px 14px; border-radius: 0 10px 10px 0; }
 .nav { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: flex-end; margin-top: 18px; }
-.nav .skipintro { margin-right: auto; }
+.onb .nav label[class*="on-"] { display: none; }
+.go { position: relative; margin-right: auto; }
+.go input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.go:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.go .t-start { display: none; }
+.game:has(#step-4:checked) .go { order: 3; margin-right: 0; background: var(--ink); color: #fff; }
+.game:has(#step-4:checked) .go .t-skip { display: none; }
+.game:has(#step-4:checked) .go .t-start { display: inline; }
 .fine { font-size: .8rem; color: var(--ink-2); margin: 14px 0 0; border-top: 1px solid var(--line); padding-top: 10px; }
 
 /* ---------- petits écrans ---------- */
@@ -345,7 +361,7 @@ html:not(:has(:target)) .onb, .onb:has(:target) { display: flex; }
 }
 @media (max-width: 640px) {
   .pb, .duo { grid-template-columns: 1fr; }
-  .duo img { max-width: 200px; }
+  .duo .portrait { max-width: 200px; }
   .onb-card, .panel, .sheet { padding: 16px 14px; }
   .zoom legend, .pips { display: none; }
   .onb h1 { font-size: 1.8rem; }
@@ -354,11 +370,19 @@ html:not(:has(:target)) .onb, .onb:has(:target) { display: flex; }
   * { animation: none !important; }
 }
 
-.game { --img: url("../assets/campus.webp"); }
+.game { --img: url("../assets/campus.webp"); --suspect: url("../assets/suspect.webp"); --chercheur: url("../assets/chercheur.webp"); }
 .game:has(#t-s01:checked):has(#t-s02:checked):has(#t-s03:checked):has(#t-s04:checked):has(#t-s05:checked):has(#t-s06:checked):has(#t-s07:checked):has(#t-s08:checked):has(#t-s09:checked):has(#t-s10:checked) .banner { display: flex; }
 .game:has(#t-s01:checked):has(#t-s02:checked):has(#t-s03:checked):has(#t-s04:checked):has(#t-s05:checked):has(#t-s06:checked):has(#t-s07:checked):has(#t-s08:checked):has(#t-s09:checked):has(#t-s10:checked) .end-all { display: block; }
 .game:has(#t-s01:checked):has(#t-s02:checked):has(#t-s03:checked):has(#t-s04:checked):has(#t-s05:checked):has(#t-s06:checked):has(#t-s07:checked):has(#t-s08:checked):has(#t-s09:checked):has(#t-s10:checked) .end-some { display: none; }
 .game:has(#t-r-recurrent-6:checked) .badge-done { display: block; }
+.game:has(#step-1:checked) .onb .s-1 { display: block; }
+.game:has(#step-1:checked) .onb .nav .on-1 { display: inline-flex; }
+.game:has(#step-2:checked) .onb .s-2 { display: block; }
+.game:has(#step-2:checked) .onb .nav .on-2 { display: inline-flex; }
+.game:has(#step-3:checked) .onb .s-3 { display: block; }
+.game:has(#step-3:checked) .onb .nav .on-3 { display: inline-flex; }
+.game:has(#step-4:checked) .onb .s-4 { display: block; }
+.game:has(#step-4:checked) .onb .nav .on-4 { display: inline-flex; }
 .game:has(#zoom-1-5:checked) { --zoom: 1.5; }
 .game:has(#zoom-2:checked) { --zoom: 2; }
 .game:has(#zoom-3:checked) { --zoom: 3; }
@@ -408,11 +432,11 @@ html:not(:has(:target)) .onb, .onb:has(:target) { display: flex; }
 </head>
 <body>
 <form class="game" autocomplete="off">
-<a class="btn skip" href="#outils">Naar de werkbalk</a>
 
 <div class="onb" role="region" aria-label="Waar zit het risico?">
 <div class="onb-card">
-<section class="step" id="etape-1" tabindex="-1" aria-labelledby="t1">
+<div class="stepper" role="radiogroup" aria-label="Waar zit het risico?"><label class="stp"><input type="radio" name="step" id="step-1" checked aria-label="Stap 1 van 4"><span>1</span></label><label class="stp"><input type="radio" name="step" id="step-2" aria-label="Stap 2 van 4"><span>2</span></label><label class="stp"><input type="radio" name="step" id="step-3" aria-label="Stap 3 van 4"><span>3</span></label><label class="stp"><input type="radio" name="step" id="step-4" aria-label="Stap 4 van 4"><span>4</span></label></div>
+<section class="step s-1" id="etape-1" aria-labelledby="t1">
 <p class="stepno">Stap 1 van 4</p>
 <p class="eyebrow">The Integrity Hunt</p>
 <h1 id="t1">Waar zit het risico?</h1>
@@ -420,41 +444,46 @@ html:not(:has(:target)) .onb, .onb:has(:target) { display: flex; }
 <p>Verken een gewone dag in een farmaceutisch laboratorium. Er zitten tien risicosituaties in verstopt. Aan u om ze terug te vinden.</p>
 <p><strong>Kies uw taal</strong></p>
 <ul class="langs"><li><a href="../fr/index.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../en/index.html" hreflang="en" lang="en">English</a></li><li><a href="../de/index.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../es/index.html" hreflang="es" lang="es">Español</a></li><li><a href="../es-mx/index.html" hreflang="es-MX" lang="es-MX">Español (México)</a></li><li><a href="../nl-be/index.html" hreflang="nl-BE" lang="nl-BE" aria-current="page">Nederlands (België)</a></li></ul>
-<div class="nav"><a class="btn skipintro" href="#outils">Inleiding overslaan</a><a class="btn primary" href="#etape-2">Volgende →</a></div>
 </section>
-<section class="step" id="etape-2" tabindex="-1" aria-labelledby="t2">
+<section class="step s-2" id="etape-2" aria-labelledby="t2">
 <p class="stepno">Stap 2 van 4</p>
 <h2 id="t2">De spelregels</h2>
 <ol class="rules"><li>Verken de illustratie: scrol erdoorheen en verander het zoomniveau met de knoppen bovenaan het scherm (de zoom van uw toestel werkt ook).</li><li>Beweeg met de muis over de afbeelding: het vergrootglas vergroot wat onder de muisaanwijzer staat. U kunt het uitschakelen.</li><li>Klik op een scène die u verdacht lijkt. Is het een risicosituatie, dan opent er een fiche met uitleg en blijft de scène gemarkeerd als gevonden.</li><li>Pas op voor valse sporen: sommige scènes lijken op risicosituaties, maar zijn volkomen normaal. Ook die gaan open, om uit te leggen waarom.</li><li>De teller bovenaan het scherm toont hoever u staat. Vind alle tien de situaties om naar de eindbalans te gaan.</li><li>Zit u vast? De lijst van situaties geeft voor elke situatie een hint, en u kunt de oplossingen tonen.</li></ol>
-<div class="nav"><a class="btn skipintro" href="#outils">Inleiding overslaan</a><a class="btn" href="#etape-1">← Vorige</a><a class="btn primary" href="#etape-3">Volgende →</a></div>
 </section>
-<section class="step" id="etape-3" tabindex="-1" aria-labelledby="t3">
+<section class="step s-3" id="etape-3" aria-labelledby="t3">
 <p class="stepno">Stap 3 van 4</p>
 <h2 id="t3">De verdachte</h2>
-<div class="duo"><img src="../assets/suspect.webp" width="460" height="640" alt="Portret van de verdachte: een lange, magere man in een grijs pak, met vier genummerde markeringen bij zijn kenmerken.">
-<div><p class="hook">Hij is overal, maar nooit in hetzelfde kostuum.</p><p>In elk van de tien situaties is de persoon die een voordeel aanbiedt of vraagt hetzelfde personage, vermomd. Herken hem aan zijn kenmerken:</p><ol class="traits"><li>een lange, spitse neus;</li><li>een stuursnor;</li><li>zwart, ingevet haar met een zilveren lok;</li><li>een gouden speldje in de vorm van een vossenkop.</li></ol></div></div>
-<p class="warn">Opgelet: hem herkennen volstaat niet. Wat telt, is de situatie begrijpen. En in verschillende gevallen ligt het probleem eerst bij het gedrag van een medewerker.</p>
-<div class="nav"><a class="btn skipintro" href="#outils">Inleiding overslaan</a><a class="btn" href="#etape-2">← Vorige</a><a class="btn primary" href="#etape-4">Volgende →</a></div>
+<div class="duo"><div class="portrait p-suspect" role="img" aria-label="Portret van de verdachte: een lange, magere man in een grijs pak, met vier genummerde markeringen bij zijn kenmerken." style="aspect-ratio:460/640"></div><div><p class="hook">Hij is overal, maar nooit in hetzelfde kostuum.</p><p>In elk van de tien situaties is de persoon die een voordeel aanbiedt of vraagt hetzelfde personage, vermomd. Herken hem aan zijn kenmerken:</p><ol class="traits"><li>een lange, spitse neus;</li><li>een stuursnor;</li><li>zwart, ingevet haar met een zilveren lok;</li><li>een gouden speldje in de vorm van een vossenkop.</li></ol></div></div><p class="warn">Opgelet: hem herkennen volstaat niet. Wat telt, is de situatie begrijpen. En in verschillende gevallen ligt het probleem eerst bij het gedrag van een medewerker.</p>
 </section>
-<section class="step" id="etape-4" tabindex="-1" aria-labelledby="t4">
+<section class="step s-4" id="etape-4" aria-labelledby="t4">
 <p class="stepno">Stap 4 van 4</p>
 <h2 id="t4">De bonusuitdaging</h2>
-<div class="duo"><img src="../assets/chercheur.webp" width="440" height="640" alt="De collega die zijn badge zoekt: baret, oranje sjaal, rood haar, bezorgde blik.">
-<div><p>Een verstrooide collega is zijn badge kwijt. Baret, oranje sjaal, rood haar: volg hem bij zijn zes zoektochten tot hij hem eindelijk terugvindt. Let ook op de vele grappige details die in de afbeelding verstopt zitten.</p></div></div>
-<div class="nav"><a class="btn" href="#etape-3">← Vorige</a><a class="btn primary" href="#outils">Begin met verkennen →</a></div>
+<div class="duo"><div class="portrait p-chercheur" role="img" aria-label="De collega die zijn badge zoekt: baret, oranje sjaal, rood haar, bezorgde blik." style="aspect-ratio:440/640"></div><div><p>Een verstrooide collega is zijn badge kwijt. Baret, oranje sjaal, rood haar: volg hem bij zijn zes zoektochten tot hij hem eindelijk terugvindt. Let ook op de vele grappige details die in de afbeelding verstopt zitten.</p></div></div>
 </section>
+<div class="nav"><label class="btn go"><input type="checkbox" id="intro" checked><span class="t-skip">Inleiding overslaan</span><span class="t-start">Begin met verkennen →</span></label><label class="btn on-2" for="step-1" aria-hidden="true">← Vorige</label><label class="btn on-3" for="step-2" aria-hidden="true">← Vorige</label><label class="btn on-4" for="step-3" aria-hidden="true">← Vorige</label><label class="btn primary on-1" for="step-2" aria-hidden="true">Volgende →</label><label class="btn primary on-2" for="step-3" aria-hidden="true">Volgende →</label><label class="btn primary on-3" for="step-4" aria-hidden="true">Volgende →</label></div>
 <p class="fine">Dit spel werkt zonder JavaScript en zonder verbinding met een externe dienst. Er worden geen gegevens verzameld. Werkversie: teksten te valideren door Compliance en de juridische dienst.</p>
 </div>
 </div>
 
-<header class="bar" id="outils" tabindex="-1" aria-label="Werkbalk">
+<header class="bar" id="outils" aria-label="Werkbalk">
 <p class="brand"><small>The Integrity Hunt</small>Waar zit het risico?</p>
 <fieldset class="zoom"><legend>Zoom</legend><label><input type="radio" name="zoom" id="zoom-1" value="1" checked><span>×1</span></label><label><input type="radio" name="zoom" id="zoom-1-5" value="1.5"><span>×1,5</span></label><label><input type="radio" name="zoom" id="zoom-2" value="2"><span>×2</span></label><label><input type="radio" name="zoom" id="zoom-3" value="3"><span>×3</span></label><label><input type="radio" name="zoom" id="zoom-4" value="4"><span>×4</span></label></fieldset>
 <label class="tog loupe-tog"><input type="checkbox" id="loupe" checked><span>Vergrootglas</span></label>
-<a class="btn" href="#liste">Lijst van situaties</a>
-<a class="btn" href="#etape-2">Regels</a>
+<button type="button" class="btn" popovertarget="liste">Lijst van situaties</button>
+<button type="button" class="btn" popovertarget="aide">Regels</button>
 <details class="lang"><summary class="btn" aria-label="Taal : Nederlands (België)">NL-BE</summary><ul><li><a href="../fr/index.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../en/index.html" hreflang="en" lang="en">English</a></li><li><a href="../de/index.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="../es/index.html" hreflang="es" lang="es">Español</a></li><li><a href="../es-mx/index.html" hreflang="es-MX" lang="es-MX">Español (México)</a></li><li><a href="../nl-be/index.html" hreflang="nl-BE" lang="nl-BE" aria-current="page">Nederlands (België)</a></li></ul></details>
 </header>
+
+<section class="sheet" popover id="aide" aria-labelledby="h-aide">
+<button type="button" class="close" popovertarget="aide" popovertargetaction="hide"><span aria-hidden="true">×</span> Terug naar de illustratie</button>
+<h2 id="h-aide">De spelregels</h2>
+<ol class="rules"><li>Verken de illustratie: scrol erdoorheen en verander het zoomniveau met de knoppen bovenaan het scherm (de zoom van uw toestel werkt ook).</li><li>Beweeg met de muis over de afbeelding: het vergrootglas vergroot wat onder de muisaanwijzer staat. U kunt het uitschakelen.</li><li>Klik op een scène die u verdacht lijkt. Is het een risicosituatie, dan opent er een fiche met uitleg en blijft de scène gemarkeerd als gevonden.</li><li>Pas op voor valse sporen: sommige scènes lijken op risicosituaties, maar zijn volkomen normaal. Ook die gaan open, om uit te leggen waarom.</li><li>De teller bovenaan het scherm toont hoever u staat. Vind alle tien de situaties om naar de eindbalans te gaan.</li><li>Zit u vast? De lijst van situaties geeft voor elke situatie een hint, en u kunt de oplossingen tonen.</li></ol>
+<h2>De verdachte</h2>
+<div class="duo"><div class="portrait p-suspect" role="img" aria-label="Portret van de verdachte: een lange, magere man in een grijs pak, met vier genummerde markeringen bij zijn kenmerken." style="aspect-ratio:460/640"></div><div><p class="hook">Hij is overal, maar nooit in hetzelfde kostuum.</p><p>In elk van de tien situaties is de persoon die een voordeel aanbiedt of vraagt hetzelfde personage, vermomd. Herken hem aan zijn kenmerken:</p><ol class="traits"><li>een lange, spitse neus;</li><li>een stuursnor;</li><li>zwart, ingevet haar met een zilveren lok;</li><li>een gouden speldje in de vorm van een vossenkop.</li></ol></div></div><p class="warn">Opgelet: hem herkennen volstaat niet. Wat telt, is de situatie begrijpen. En in verschillende gevallen ligt het probleem eerst bij het gedrag van een medewerker.</p>
+<h2>De bonusuitdaging</h2>
+<div class="duo"><div class="portrait p-chercheur" role="img" aria-label="De collega die zijn badge zoekt: baret, oranje sjaal, rood haar, bezorgde blik." style="aspect-ratio:440/640"></div><div><p>Een verstrooide collega is zijn badge kwijt. Baret, oranje sjaal, rood haar: volg hem bij zijn zes zoektochten tot hij hem eindelijk terugvindt. Let ook op de vele grappige details die in de afbeelding verstopt zitten.</p></div></div>
+<div class="row"><button type="button" class="btn primary" popovertarget="aide" popovertargetaction="hide">Verder verkennen</button></div>
+</section>
 
 <main class="scene">
 <p class="sr">Doorsnede van een farmaceutische campus: kantoorgebouw, congrescentrum, laboratorium, bedrijfsrestaurant, productie, tuinen, laadkade en magazijn, tot leven gebracht door honderden personages.</p>
@@ -467,19 +496,19 @@ html:not(:has(:target)) .onb, .onb:has(:target) { display: flex; }
 <span class="pips" aria-hidden="true"><i class="pip-s01"></i><i class="pip-s02"></i><i class="pip-s03"></i><i class="pip-s04"></i><i class="pip-s05"></i><i class="pip-s06"></i><i class="pip-s07"></i><i class="pip-s08"></i><i class="pip-s09"></i><i class="pip-s10"></i></span>
 </div>
 
-<section class="sheet" id="liste" tabindex="-1" aria-labelledby="h-liste">
-<a class="close" href="#outils"><span aria-hidden="true">×</span> Terug naar de illustratie</a>
+<section class="sheet" popover id="liste" aria-labelledby="h-liste">
+<button type="button" class="close" popovertarget="liste" popovertargetaction="hide"><span aria-hidden="true">×</span> Terug naar de illustratie</button>
 <h2 id="h-liste">De tien situaties</h2>
 <p>De situaties die u gevonden hebt, verschijnen hier. Voor de andere kan een hint u op weg helpen.</p>
 <ul class="tally"><li>Gevonden situaties : <b><span class="n-risk"></span> / 10</b></li><li>Valse sporen : <b><span class="n-decoy"></span> / 21</b></li><li>Grappige details : <b><span class="n-fun"></span> / 26</b></li><li>Verschijningen van de collega met de badge : <b><span class="n-badge"></span> / 6</b></li></ul>
-<ol class="items"><li id="li-s01"><span class="num">1</span><div class="nf"><span class="st">Situatie 1 — Nog niet gevonden</span><details><summary>Hint</summary><p>Bij de aankoopdienst, op de bovenverdiepingen van het kantoorgebouw.</p></details></div><div class="fd"><strong>Het geschenk van de leverancier</strong><details><summary>De uitleg opnieuw lezen</summary><p>Een geschenk tijdens een selectieprocedure kan de onafhankelijkheid van de beslissing in het gedrang brengen, of die indruk wekken.</p><p><b>De juiste reflex :</b> Beslis niet alleen of u het aanvaardt: raadpleeg de regels over geschenken en uitnodigingen en vraag bij twijfel advies.</p></details><p><a href="#z-s01">Tonen in de illustratie</a></p></div></li><li id="li-s02"><span class="num">2</span><div class="nf"><span class="st">Situatie 2 — Nog niet gevonden</span><details><summary>Hint</summary><p>Bij de personeelsdienst.</p></details></div><div class="fd"><strong>De vriendendienstaanwerving</strong><details><summary>De uitleg opnieuw lezen</summary><p>Een aanwervingsbeslissing mag nooit een onrechtmatige tegenprestatie zijn voor het verkrijgen of behouden van een zakelijk voordeel.</p><p><b>De juiste reflex :</b> Behandel elke kandidatuur volgens de gewone aanwervingsprocedure, los van de zakenrelatie, en meld elke vorm van druk.</p></details><p><a href="#z-s02">Tonen in de illustratie</a></p></div></li><li id="li-s03"><span class="num">3</span><div class="nf"><span class="st">Situatie 3 — Nog niet gevonden</span><details><summary>Hint</summary><p>Op de laadkade, bij een pakket dat vastzit.</p></details></div><div class="fd"><strong>De smeergeldbetaling</strong><details><summary>De uitleg opnieuw lezen</summary><p>Een onrechtmatig voordeel toekennen om een administratieve formaliteit te versnellen, kan een verboden smeergeldbetaling (facilitation payment) zijn.</p><p><b>De juiste reflex :</b> Betaal niets buiten de officiële, verantwoorde kosten. Wordt het u gevraagd, weiger dan en meld het.</p></details><p><a href="#z-s03">Tonen in de illustratie</a></p></div></li><li id="li-s04"><span class="num">4</span><div class="nf"><span class="st">Situatie 4 — Nog niet gevonden</span><details><summary>Hint</summary><p>Op het wetenschappelijke congres, bij de stands.</p></details></div><div class="fd"><strong>De ongepaste uitnodiging</strong><details><summary>De uitleg opnieuw lezen</summary><p>Voordelen en uitnodigingen voor zorgverleners zijn strikt gereglementeerd en mogen nooit bedoeld zijn om hun beslissingen te beïnvloeden.</p><p><b>De juiste reflex :</b> Bied een zorgverlener alleen aan wat de regels toelaten, in verband met het wetenschappelijke programma. Vraag bij twijfel advies.</p></details><p><a href="#z-s04">Tonen in de illustratie</a></p></div></li><li id="li-s05"><span class="num">5</span><div class="nf"><span class="st">Situatie 5 — Nog niet gevonden</span><details><summary>Hint</summary><p>In een vergaderzaal van het kantoorgebouw.</p></details></div><div class="fd"><strong>Het belangenconflict</strong><details><summary>De uitleg opnieuw lezen</summary><p>Een belangenconflict is niet noodzakelijk een daad van corruptie, maar het moet worden herkend, gemeld en beheerd volgens de interne regels.</p><p><b>De juiste reflex :</b> Meld de band vóór de selectie en trek u terug uit de beslissing als de interne regels dat voorschrijven.</p></details><p><a href="#z-s05">Tonen in de illustratie</a></p></div></li><li id="li-s06"><span class="num">6</span><div class="nf"><span class="st">Situatie 6 — Nog niet gevonden</span><details><summary>Hint</summary><p>Bij de financiële dienst.</p></details></div><div class="fd"><strong>De fictieve dienst</strong><details><summary>De uitleg opnieuw lezen</summary><p>Een fictieve of onvoldoende verantwoorde dienst kan onder meer de betaling van een onrechtmatig voordeel verbergen.</p><p><b>De juiste reflex :</b> Controleer vóór u een betaling goedkeurt of de dienst echt geleverd werd en gedocumenteerd is.</p></details><p><a href="#z-s06">Tonen in de illustratie</a></p></div></li><li id="li-s07"><span class="num">7</span><div class="nf"><span class="st">Situatie 7 — Nog niet gevonden</span><details><summary>Hint</summary><p>In de onthaalhal voor partners.</p></details></div><div class="fd"><strong>De berekende gift</strong><details><summary>De uitleg opnieuw lezen</summary><p>Een gift mag nooit worden gebruikt om een gunstige beslissing of een onrechtmatige tegenprestatie te verkrijgen.</p><p><b>De juiste reflex :</b> Een gift volgt zijn eigen goedkeuringsprocedure en gaat nooit gepaard met een commerciële tegenprestatie. Vraag bij twijfel advies.</p></details><p><a href="#z-s07">Tonen in de illustratie</a></p></div></li><li id="li-s08"><span class="num">8</span><div class="nf"><span class="st">Situatie 8 — Nog niet gevonden</span><details><summary>Hint</summary><p>Bij de internationale verkoopafdeling.</p></details></div><div class="fd"><strong>De twijfelachtige tussenpersoon</strong><details><summary>De uitleg opnieuw lezen</summary><p>Een beroep doen op een tussenpersoon ontslaat het bedrijf niet van zijn anticorruptieverplichtingen. Waarschuwingssignalen moeten vóór elke samenwerking worden beoordeeld.</p><p><b>De juiste reflex :</b> Uitgespeelde relaties, ongewone commissie: dat zijn waarschuwingssignalen. Laat de tussenpersoon beoordelen vóór elke samenwerking.</p></details><p><a href="#z-s08">Tonen in de illustratie</a></p></div></li><li id="li-s09"><span class="num">9</span><div class="nf"><span class="st">Situatie 9 — Nog niet gevonden</span><details><summary>Hint</summary><p>In de bureaus op het gelijkvloers.</p></details></div><div class="fd"><strong>De omzeilde controles</strong><details><summary>De uitleg opnieuw lezen</summary><p>Interne controles helpen corruptierisico&#x27;s te voorkomen en op te sporen. Ze bewust omzeilen is een waarschuwingssignaal.</p><p><b>De juiste reflex :</b> Splits nooit een uitgave op om een goedkeuringsniveau te ontwijken: dien ze volledig in, op het juiste niveau.</p></details><p><a href="#z-s09">Tonen in de illustratie</a></p></div></li><li id="li-s10"><span class="num">10</span><div class="nf"><span class="st">Situatie 10 — Nog niet gevonden</span><details><summary>Hint</summary><p>Op de wandelpaden van de campus, buiten.</p></details></div><div class="fd"><strong>Het stilzwijgen</strong><details><summary>De uitleg opnieuw lezen</summary><p>U hoeft niet zelf alle antwoorden te hebben of een onderzoek te voeren om advies te vragen of een verontrustende situatie te goeder trouw te melden.</p><p><b>De juiste reflex :</b> Houd een verontrustende situatie niet voor uzelf: vraag advies of gebruik het meldkanaal.</p></details><p><a href="#z-s10">Tonen in de illustratie</a></p></div></li></ol>
+<ol class="items"><li id="li-s01"><span class="num">1</span><div class="nf"><span class="st">Situatie 1 — Nog niet gevonden</span><details><summary>Hint</summary><p>Bij de aankoopdienst, op de bovenverdiepingen van het kantoorgebouw.</p></details></div><div class="fd"><strong>Het geschenk van de leverancier</strong><details><summary>De uitleg opnieuw lezen</summary><p>Een geschenk tijdens een selectieprocedure kan de onafhankelijkheid van de beslissing in het gedrang brengen, of die indruk wekken.</p><p><b>De juiste reflex :</b> Beslis niet alleen of u het aanvaardt: raadpleeg de regels over geschenken en uitnodigingen en vraag bij twijfel advies.</p></details></div></li><li id="li-s02"><span class="num">2</span><div class="nf"><span class="st">Situatie 2 — Nog niet gevonden</span><details><summary>Hint</summary><p>Bij de personeelsdienst.</p></details></div><div class="fd"><strong>De vriendendienstaanwerving</strong><details><summary>De uitleg opnieuw lezen</summary><p>Een aanwervingsbeslissing mag nooit een onrechtmatige tegenprestatie zijn voor het verkrijgen of behouden van een zakelijk voordeel.</p><p><b>De juiste reflex :</b> Behandel elke kandidatuur volgens de gewone aanwervingsprocedure, los van de zakenrelatie, en meld elke vorm van druk.</p></details></div></li><li id="li-s03"><span class="num">3</span><div class="nf"><span class="st">Situatie 3 — Nog niet gevonden</span><details><summary>Hint</summary><p>Op de laadkade, bij een pakket dat vastzit.</p></details></div><div class="fd"><strong>De smeergeldbetaling</strong><details><summary>De uitleg opnieuw lezen</summary><p>Een onrechtmatig voordeel toekennen om een administratieve formaliteit te versnellen, kan een verboden smeergeldbetaling (facilitation payment) zijn.</p><p><b>De juiste reflex :</b> Betaal niets buiten de officiële, verantwoorde kosten. Wordt het u gevraagd, weiger dan en meld het.</p></details></div></li><li id="li-s04"><span class="num">4</span><div class="nf"><span class="st">Situatie 4 — Nog niet gevonden</span><details><summary>Hint</summary><p>Op het wetenschappelijke congres, bij de stands.</p></details></div><div class="fd"><strong>De ongepaste uitnodiging</strong><details><summary>De uitleg opnieuw lezen</summary><p>Voordelen en uitnodigingen voor zorgverleners zijn strikt gereglementeerd en mogen nooit bedoeld zijn om hun beslissingen te beïnvloeden.</p><p><b>De juiste reflex :</b> Bied een zorgverlener alleen aan wat de regels toelaten, in verband met het wetenschappelijke programma. Vraag bij twijfel advies.</p></details></div></li><li id="li-s05"><span class="num">5</span><div class="nf"><span class="st">Situatie 5 — Nog niet gevonden</span><details><summary>Hint</summary><p>In een vergaderzaal van het kantoorgebouw.</p></details></div><div class="fd"><strong>Het belangenconflict</strong><details><summary>De uitleg opnieuw lezen</summary><p>Een belangenconflict is niet noodzakelijk een daad van corruptie, maar het moet worden herkend, gemeld en beheerd volgens de interne regels.</p><p><b>De juiste reflex :</b> Meld de band vóór de selectie en trek u terug uit de beslissing als de interne regels dat voorschrijven.</p></details></div></li><li id="li-s06"><span class="num">6</span><div class="nf"><span class="st">Situatie 6 — Nog niet gevonden</span><details><summary>Hint</summary><p>Bij de financiële dienst.</p></details></div><div class="fd"><strong>De fictieve dienst</strong><details><summary>De uitleg opnieuw lezen</summary><p>Een fictieve of onvoldoende verantwoorde dienst kan onder meer de betaling van een onrechtmatig voordeel verbergen.</p><p><b>De juiste reflex :</b> Controleer vóór u een betaling goedkeurt of de dienst echt geleverd werd en gedocumenteerd is.</p></details></div></li><li id="li-s07"><span class="num">7</span><div class="nf"><span class="st">Situatie 7 — Nog niet gevonden</span><details><summary>Hint</summary><p>In de onthaalhal voor partners.</p></details></div><div class="fd"><strong>De berekende gift</strong><details><summary>De uitleg opnieuw lezen</summary><p>Een gift mag nooit worden gebruikt om een gunstige beslissing of een onrechtmatige tegenprestatie te verkrijgen.</p><p><b>De juiste reflex :</b> Een gift volgt zijn eigen goedkeuringsprocedure en gaat nooit gepaard met een commerciële tegenprestatie. Vraag bij twijfel advies.</p></details></div></li><li id="li-s08"><span class="num">8</span><div class="nf"><span class="st">Situatie 8 — Nog niet gevonden</span><details><summary>Hint</summary><p>Bij de internationale verkoopafdeling.</p></details></div><div class="fd"><strong>De twijfelachtige tussenpersoon</strong><details><summary>De uitleg opnieuw lezen</summary><p>Een beroep doen op een tussenpersoon ontslaat het bedrijf niet van zijn anticorruptieverplichtingen. Waarschuwingssignalen moeten vóór elke samenwerking worden beoordeeld.</p><p><b>De juiste reflex :</b> Uitgespeelde relaties, ongewone commissie: dat zijn waarschuwingssignalen. Laat de tussenpersoon beoordelen vóór elke samenwerking.</p></details></div></li><li id="li-s09"><span class="num">9</span><div class="nf"><span class="st">Situatie 9 — Nog niet gevonden</span><details><summary>Hint</summary><p>In de bureaus op het gelijkvloers.</p></details></div><div class="fd"><strong>De omzeilde controles</strong><details><summary>De uitleg opnieuw lezen</summary><p>Interne controles helpen corruptierisico&#x27;s te voorkomen en op te sporen. Ze bewust omzeilen is een waarschuwingssignaal.</p><p><b>De juiste reflex :</b> Splits nooit een uitgave op om een goedkeuringsniveau te ontwijken: dien ze volledig in, op het juiste niveau.</p></details></div></li><li id="li-s10"><span class="num">10</span><div class="nf"><span class="st">Situatie 10 — Nog niet gevonden</span><details><summary>Hint</summary><p>Op de wandelpaden van de campus, buiten.</p></details></div><div class="fd"><strong>Het stilzwijgen</strong><details><summary>De uitleg opnieuw lezen</summary><p>U hoeft niet zelf alle antwoorden te hebben of een onderzoek te voeren om advies te vragen of een verontrustende situatie te goeder trouw te melden.</p><p><b>De juiste reflex :</b> Houd een verontrustende situatie niet voor uzelf: vraag advies of gebruik het meldkanaal.</p></details></div></li></ol>
 <label class="tog"><input type="checkbox" id="solutions"><span>De oplossingen tonen in de illustratie</span></label>
 <p class="note">De tien situaties worden in de afbeelding omcirkeld.</p>
-<div class="row"><a class="btn primary" href="#bilan">Naar de eindbalans</a><button type="reset">↺ Opnieuw beginnen</button></div>
+<div class="row"><button type="button" class="btn primary" popovertarget="bilan">Naar de eindbalans</button><button type="reset">↺ Opnieuw beginnen</button></div>
 </section>
 
-<section class="sheet" id="bilan" tabindex="-1" aria-labelledby="h-bilan">
-<a class="close" href="#outils"><span aria-hidden="true">×</span> Terug naar de illustratie</a>
+<section class="sheet" popover id="bilan" aria-labelledby="h-bilan">
+<button type="button" class="close" popovertarget="bilan" popovertargetaction="hide"><span aria-hidden="true">×</span> Terug naar de illustratie</button>
 <h2 id="h-bilan"><span class="end-all">Proficiat, u hebt alle tien de situaties gevonden!</span><span class="end-some">Uw eindbalans</span></h2>
 <p><strong>Gevonden situaties: <span class="n-risk"></span> van de 10.</strong></p>
 <p class="big">Waarschijnlijk zult u nooit alle tien deze situaties op één dag tegenkomen. Maar u zou met een ervan geconfronteerd kunnen worden. Zou u ze herkennen?</p>
@@ -491,10 +520,10 @@ html:not(:has(:target)) .onb, .onb:has(:target) { display: flex; }
 <ul class="tally"><li>Gevonden situaties : <b><span class="n-risk"></span> / 10</b></li><li>Valse sporen : <b><span class="n-decoy"></span> / 21</b></li><li>Grappige details : <b><span class="n-fun"></span> / 26</b></li><li>Verschijningen van de collega met de badge : <b><span class="n-badge"></span> / 6</b></li></ul>
 <p class="badge-done">★ U hebt de collega gevolgd tot hij zijn badge terugvond.</p>
 <p class="sig">Corruptie ziet er niet altijd uit als corruptie.</p>
-<div class="row"><a class="btn primary" href="#outils">Verder verkennen</a><button type="reset">↺ Opnieuw beginnen</button></div>
+<div class="row"><button type="button" class="btn primary" popovertarget="bilan" popovertargetaction="hide">Verder verkennen</button><button type="reset">↺ Opnieuw beginnen</button></div>
 </section>
 
-<div class="banner"><p>Proficiat, u hebt alle tien de situaties gevonden!</p><a class="btn" href="#bilan">Naar de eindbalans</a></div>
+<div class="banner"><p>Proficiat, u hebt alle tien de situaties gevonden!</p><button type="button" class="btn" popovertarget="bilan">Naar de eindbalans</button></div>
 </div></div>
 </main>
 </form>

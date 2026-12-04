@@ -376,6 +376,7 @@ Ce journal sera tenu dans `docs/decisions.md`.
 | 2026-12-04 | Jeu sans JavaScript : état porté par des cases à cocher lues en CSS (`:has()`), écrans par ancres (`:target`), compteur en compteurs CSS, loupe en CSS (grille de cases au survol, souris uniquement) | Contrainte du brief |
 | 2026-12-04 | Les extraits des fiches sont des recadrages CSS de l'illustration (pas d'images supplémentaires) | Poids du monofichier |
 | 2026-12-04 | Interface aux couleurs corporate LFB 2026 (nuancier « Couleurs corpo 2026 ») et police Roboto, embarquée dans le jeu (licence SIL OFL 1.1), Arial à défaut | Demande du porteur |
+| 2026-12-04 | Navigation sans liens internes (`#…`), remplacés par des cases à cocher, des boutons radio et des fenêtres `popover` : dans SharePoint, ces liens ouvraient un nouvel onglet | Test du porteur sur SharePoint |
 
 ---
 
