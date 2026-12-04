@@ -42,6 +42,9 @@
     "s10": {
       "scene": "En los andadores, detrás de un seto, un hombre con impermeable le entrega un sobre a un empleado. Una testigo lo vio todo; su compañero le hace una seña para que se calle.",
       "hint": "En los andadores del campus, en el exterior."
+    },
+    "s09": {
+      "scene": "En las oficinas, tres solicitudes de compra idénticas de 19,000 €, justo por debajo del umbral de 20,000 € colgado en la pared. Un vendedor corta un pedido con unas tijeras."
     }
   },
   "decoys": {

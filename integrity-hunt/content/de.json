@@ -105,14 +105,14 @@
     "s02": {
       "title": "Die Gefälligkeitseinstellung",
       "scene": "In der Personalabteilung reicht ein Geschäftspartner einer Führungskraft den Lebenslauf eines jungen Mannes, der ihm sehr ähnlich sieht, und schwenkt dabei den Vertrag einer laufenden Zusammenarbeit.",
-      "why": "Eine Einstellungsentscheidung darf niemals eine ungerechtfertigte Gegenleistung für die Erlangung oder Sicherung eines geschäftlichen Vorteils sein.",
+      "why": "Eine Einstellungsentscheidung darf niemals die Erlangung oder Sicherung eines geschäftlichen Vorteils ermöglichen oder belohnen.",
       "reflex": "Behandeln Sie jede Bewerbung im üblichen Einstellungsverfahren, ohne Bezug zur Geschäftsbeziehung, und melden Sie jeden Druck.",
       "hint": "In der Personalabteilung."
     },
     "s03": {
       "title": "Die Beschleunigungszahlung",
       "scene": "An der Laderampe hängt ein Paket fest, versehen mit einem Zollstempel. Ein Spediteur hält die Hand auf, den Stempel bereit; ein Mitarbeiter zieht ein Bündel Geldscheine halb aus einem Umschlag.",
-      "why": "Die Gewährung eines ungerechtfertigten Vorteils, um eine Verwaltungsformalität zu beschleunigen, kann eine verbotene Beschleunigungszahlung darstellen.",
+      "why": "Die Gewährung eines ungerechtfertigten Vorteils, um eine Verwaltungsformalität zu beschleunigen, stellt eine verbotene Beschleunigungszahlung dar.",
       "reflex": "Zahlen Sie nichts außer offiziellen, belegten Gebühren. Werden Sie dazu aufgefordert, lehnen Sie ab und melden Sie es.",
       "hint": "An der Laderampe, bei einem festgehaltenen Paket."
     },
@@ -125,9 +125,9 @@
     },
     "s05": {
       "title": "Der Interessenkonflikt",
-      "scene": "In einem Besprechungsraum stellt ein Dienstleister sein Angebot der Auswahlkommission vor. Ein Kommissionsmitglied zwinkert ihm zu; vor ihr liegt ein Urlaubsfoto, auf dem die beiden zusammen posieren.",
+      "scene": "In einem Besprechungsraum stellt ein Dienstleister sein Angebot den für die Ausschreibung zuständigen Personen vor. Eine von ihnen zwinkert ihm zu; vor ihr liegt ein Urlaubsfoto, auf dem die beiden zusammen posieren.",
       "why": "Ein Interessenkonflikt ist nicht zwangsläufig ein Korruptionsdelikt, muss aber erkannt, offengelegt und gemäß den internen Regeln gehandhabt werden.",
-      "reflex": "Legen Sie die Beziehung vor der Auswahl offen und ziehen Sie sich aus der Entscheidung zurück, wenn die internen Regeln es vorsehen.",
+      "reflex": "Legen Sie die Beziehung vor der Auswahl offen und ziehen Sie sich aus der Entscheidung zurück.",
       "hint": "In einem Besprechungsraum des Verwaltungsgebäudes."
     },
     "s06": {
@@ -141,19 +141,19 @@
       "title": "Die eigennützige Spende",
       "scene": "In der Empfangshalle für Partner hält der Vertreter eines Vereins einen riesigen Spendenscheck; die Führungskraft, die ihn überreicht, zeigt ihm gleichzeitig eine Bestellung.",
       "why": "Eine Spende darf niemals dazu dienen, eine günstige Entscheidung oder eine ungerechtfertigte Gegenleistung zu erhalten.",
-      "reflex": "Eine Spende folgt ihrem eigenen Freigabeverfahren und ist an keine geschäftliche Gegenleistung geknüpft. Holen Sie im Zweifel Rat ein.",
+      "reflex": "Eine Spende folgt ihrem eigenen Freigabeverfahren und ist an keine geschäftliche Gegenleistung geknüpft. Sie darf nicht vom Vertrieb initiiert werden. Holen Sie im Zweifel Rat ein.",
       "hint": "In der Empfangshalle für Partner."
     },
     "s08": {
       "title": "Der zweifelhafte Vermittler",
-      "scene": "Im internationalen Vertrieb zeigt ein Vermittler auf seinem Tablet ein Foto, auf dem er einem Amtsträger die Hand schüttelt. Auf dem Tisch liegt ein Dokument mit einem riesigen „%“.",
-      "why": "Der Einsatz eines Vermittlers entbindet das Unternehmen nicht von seinen Pflichten zur Korruptionsbekämpfung. Warnsignale müssen vor jeder Zusammenarbeit bewertet werden.",
-      "reflex": "Zur Schau gestellte Beziehungen, ungewöhnliche Provision: Das sind Warnsignale. Lassen Sie den Vermittler vor jeder Zusammenarbeit prüfen.",
-      "hint": "Im internationalen Vertrieb."
+      "scene": "In der internationalen Abteilung zeigt ein Vermittler auf seinem Tablet ein Foto, auf dem er einem Amtsträger die Hand schüttelt. Auf dem Tisch liegt ein Dokument mit einem riesigen „%“.",
+      "why": "Der Einsatz eines Vermittlers ist im Hinblick auf Korruption eine besonders risikoreiche Situation. Warnsignale müssen vor jeder Zusammenarbeit bewertet werden.",
+      "reflex": "Zur Schau gestellte Beziehungen zu Amtsträgern, ungewöhnliche Provision: Das sind Warnsignale. Lassen Sie Vermittler in jedem Fall vor jeder Zusammenarbeit prüfen.",
+      "hint": "In der internationalen Abteilung."
     },
     "s09": {
       "title": "Die umgangenen Kontrollen",
-      "scene": "In den Büros liegen drei identische Bestellanforderungen über 4.900 €, knapp unter der an der Wand angeschlagenen Schwelle von 5.000 €. Ein Verkäufer zerschneidet eine Bestellung mit der Schere.",
+      "scene": "In den Büros liegen drei identische Bestellanforderungen über 19.000 €, knapp unter der an der Wand angeschlagenen Schwelle von 20.000 €. Ein Verkäufer zerschneidet eine Bestellung mit der Schere.",
       "why": "Interne Kontrollen tragen dazu bei, Korruptionsrisiken zu verhindern und aufzudecken. Ihre bewusste Umgehung ist ein Warnsignal.",
       "reflex": "Teilen Sie niemals eine Ausgabe auf, um eine Freigabestufe zu umgehen: Reichen Sie sie vollständig und auf der richtigen Stufe ein.",
       "hint": "In den Büros im Erdgeschoss."

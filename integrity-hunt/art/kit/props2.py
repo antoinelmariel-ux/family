@@ -68,16 +68,16 @@ def scissors(x, y, s=1.0, ang=0, col="#c8553d"):
     return f'<g transform="translate({f(x)},{f(y)}) rotate({ang}) scale({s})">{g}</g>'
 
 
-def request_form(x, y, w=32, h=40, txt="4900 €", logo=("sq", "#e0a458"), rot=0):
+def request_form(x, y, w=32, h=40, txt="19000 €", logo=("sq", "#e0a458"), rot=0):
     """Demande d'achat : logo du vendeur, lignes, montant en gras."""
-    g = doc(x, y, w, h, logo, lines=3) + amount(x + w / 2, y + h - 5, txt, size=8.5)
+    g = doc(x, y, w, h, logo, lines=3) + amount(x + w / 2, y + h - 5, txt, size=7)
     return f'<g transform="rotate({rot} {f(x + w / 2)} {f(y + h / 2)})">{g}</g>' if rot else g
 
 
 def threshold_memo(x, y, w=54, h=44):
-    """Note de procédure : au-delà de 5000 €, deux signatures (deux paraphes)."""
+    """Note de procédure : au-delà de 20000 €, deux signatures (deux paraphes)."""
     return (rect(x, y, w, h, "#fff7d6", sw=1.4) + circle(x + w / 2, y + 3, 3, "#c8553d", sw=0.8)
-            + amount(x + w / 2, y + 17, "≥ 5000 €", size=9)
+            + amount(x + w / 2, y + 17, "≥ 20000 €", size=8)
             + path(f"M{x+6},{y+32} q4,-8 8,0 q3,6 6,-2 l4,3", stroke="#3d5a80", sw=1.2)
             + path(f"M{x+w/2+4},{y+32} q4,-8 8,0 q3,6 6,-2 l4,3", stroke="#3d5a80", sw=1.2)
             + line(x + 5, y + 36, x + w / 2 - 4, y + 36, stroke="#9c8f7c", sw=0.8)

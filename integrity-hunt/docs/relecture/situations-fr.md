@@ -28,7 +28,7 @@ Aux Ressources humaines, un partenaire tend à un manager le CV d'un jeune homme
 
 **2. Pourquoi c'est un risque**
 
-Une décision de recrutement ne doit jamais constituer une contrepartie indue à l'obtention ou au maintien d'un avantage commercial.
+Une décision de recrutement ne doit jamais permettre ou récompenser l'obtention ou le maintien d'un avantage commercial.
 
 **3. Le bon réflexe**
 
@@ -46,7 +46,7 @@ Sur le quai logistique, un colis est bloqué, marqué d'un tampon de douane. Un 
 
 **2. Pourquoi c'est un risque**
 
-Le versement d'un avantage indu pour accélérer une formalité administrative est susceptible de constituer un paiement de facilitation prohibé.
+Le versement d'un avantage indu pour accélérer une formalité administrative constitue un paiement de facilitation prohibé.
 
 **3. Le bon réflexe**
 
@@ -78,7 +78,7 @@ Au congrès scientifique, du côté des stands.
 
 **1. La scène**
 
-Dans une salle de réunion, un prestataire candidat présente son offre au jury. Une membre du jury lui fait un clin d'œil ; devant elle, une photo de vacances où ils posent ensemble.
+Dans une salle de réunion, un prestataire présente son offre aux personnes en charge de l'appel d'offres. Une des personnes lui fait un clin d'œil ; devant elle, une photo de vacances où ils posent ensemble.
 
 **2. Pourquoi c'est un risque**
 
@@ -86,7 +86,7 @@ Un conflit d'intérêts n'est pas nécessairement un acte de corruption, mais il
 
 **3. Le bon réflexe**
 
-Déclarez le lien avant la sélection et retirez-vous de la décision si les règles internes le prévoient.
+Déclarez le lien avant la sélection et retirez-vous de la décision.
 
 **Indice (Les dix situations)**
 
@@ -122,7 +122,7 @@ Un don ne doit jamais être utilisé pour obtenir une décision favorable ou une
 
 **3. Le bon réflexe**
 
-Un don suit sa propre procédure de validation et ne s'accompagne d'aucune contrepartie commerciale. En cas de doute, demandez conseil.
+Un don suit sa propre procédure de validation et ne s'accompagne d'aucune contrepartie commerciale. Il ne peut être initié par le Commercial. En cas de doute, demandez conseil.
 
 **Indice (Les dix situations)**
 
@@ -132,25 +132,25 @@ Dans le hall d'accueil des partenaires.
 
 **1. La scène**
 
-À la direction commerciale internationale, un intermédiaire montre sur sa tablette une photo où il serre la main d'un officiel. Sur la table, un document marqué d'un énorme « % ».
+À la direction internationale, un intermédiaire montre sur sa tablette une photo où il serre la main d'un officiel. Sur la table, un document marqué d'un énorme « % ».
 
 **2. Pourquoi c'est un risque**
 
-Le recours à un intermédiaire ne dispense pas l'entreprise de ses obligations anticorruption. Les signaux d'alerte doivent être évalués avant toute collaboration.
+Le recours à un intermédiaire est une situation particulièrement à risque en matière de corruption. Les signaux d'alerte doivent être évalués avant toute collaboration.
 
 **3. Le bon réflexe**
 
-Relations mises en avant, commission inhabituelle : ce sont des signaux d'alerte. Faites évaluer l'intermédiaire avant toute collaboration.
+Relations avec des agents publics mises en avant, commission inhabituelle : ce sont des signaux d'alerte. Dans tous les cas, faites évaluer les intermédiaires avant toute collaboration.
 
 **Indice (Les dix situations)**
 
-À la direction commerciale internationale.
+À la direction internationale.
 
 ## 9/10 — Le contournement des contrôles
 
 **1. La scène**
 
-Dans les bureaux administratifs, trois demandes d'achat identiques à 4900 €, juste sous le seuil de 5000 € affiché au mur. Un vendeur découpe une commande aux ciseaux.
+Dans les bureaux administratifs, trois demandes d'achat identiques à 19000 €, juste sous le seuil de 20000 € affiché au mur. Un vendeur découpe une commande aux ciseaux.
 
 **2. Pourquoi c'est un risque**
 

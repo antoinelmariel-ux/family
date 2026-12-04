@@ -136,7 +136,7 @@ R1.add(300, mail_cart(x, y))
 # SITUATION 09 — le fractionnement ------------------------------------------------------------
 DX9, DZ9 = 700, 190
 x, y = R1.p(DX9 + 80, 400, 150)
-art.append(threshold_memo(x, y - 46))                       # au-delà de 5000 €, deux signatures
+art.append(threshold_memo(x, y - 46))                       # au-delà de 20000 €, deux signatures
 R1.add(DZ9, desk(R1, DX9, DZ9, 230, 80, col="#b48a62"))
 xd, yd = R1.p(DX9, DZ9, 68)
 R1.add(DZ9 - 0.5, request_form(xd + 18, yd - 40, rot=-4) + request_form(xd + 56, yd - 42) + request_form(xd + 94, yd - 40, rot=5)
@@ -158,7 +158,7 @@ def cut_order(hds, x, y):
     o = rect(x0, yy, x1 - x0, 34, "#fbf7ee", sw=1.4, rx=1)
     w3 = (x1 - x0) / 3
     for k in range(3):
-        o += rect(x0 + k * w3 + 3, yy + 3, 6, 6, "#e0a458", sw=0.8) + amount(x0 + k * w3 + w3 / 2, yy + 27, "4900", size=8)
+        o += rect(x0 + k * w3 + 3, yy + 3, 6, 6, "#e0a458", sw=0.8) + amount(x0 + k * w3 + w3 / 2, yy + 27, "19000", size=8)
         if k:
             o += line(x0 + k * w3, yy - 3, x0 + k * w3, yy + 37, stroke="#c8553d", sw=1.2, extra='stroke-dasharray="3 2"')
     return o + scissors(x1 + 18, yy + 17, 1.2, ang=180)

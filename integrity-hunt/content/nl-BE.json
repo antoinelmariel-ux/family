@@ -105,14 +105,14 @@
     "s02": {
       "title": "De vriendendienstaanwerving",
       "scene": "Bij de personeelsdienst geeft een zakenpartner een manager het cv van een jongeman die sterk op hem lijkt, terwijl hij zwaait met het contract van een lopende samenwerking.",
-      "why": "Een aanwervingsbeslissing mag nooit een onrechtmatige tegenprestatie zijn voor het verkrijgen of behouden van een zakelijk voordeel.",
+      "why": "Een aanwervingsbeslissing mag nooit het verkrijgen of behouden van een zakelijk voordeel mogelijk maken of belonen.",
       "reflex": "Behandel elke kandidatuur volgens de gewone aanwervingsprocedure, los van de zakenrelatie, en meld elke vorm van druk.",
       "hint": "Bij de personeelsdienst."
     },
     "s03": {
       "title": "De smeergeldbetaling",
       "scene": "Op de laadkade zit een pakket vast, met een douanestempel erop. Een expediteur steekt zijn hand uit, de stempel in de aanslag; een medewerker trekt een bundel bankbiljetten half uit een omslag.",
-      "why": "Een onrechtmatig voordeel toekennen om een administratieve formaliteit te versnellen, kan een verboden smeergeldbetaling (facilitation payment) zijn.",
+      "why": "Een onrechtmatig voordeel toekennen om een administratieve formaliteit te versnellen, is een verboden smeergeldbetaling (facilitation payment).",
       "reflex": "Betaal niets buiten de officiële, verantwoorde kosten. Wordt het u gevraagd, weiger dan en meld het.",
       "hint": "Op de laadkade, bij een pakket dat vastzit."
     },
@@ -125,9 +125,9 @@
     },
     "s05": {
       "title": "Het belangenconflict",
-      "scene": "In een vergaderzaal stelt een kandidaat-dienstverlener zijn offerte voor aan de jury. Een jurylid knipoogt naar hem; voor haar ligt een vakantiefoto waarop ze samen poseren.",
+      "scene": "In een vergaderzaal stelt een dienstverlener zijn offerte voor aan de personen die de aanbesteding beheren. Een van hen knipoogt naar hem; voor haar ligt een vakantiefoto waarop ze samen poseren.",
       "why": "Een belangenconflict is niet noodzakelijk een daad van corruptie, maar het moet worden herkend, gemeld en beheerd volgens de interne regels.",
-      "reflex": "Meld de band vóór de selectie en trek u terug uit de beslissing als de interne regels dat voorschrijven.",
+      "reflex": "Meld de band vóór de selectie en trek u terug uit de beslissing.",
       "hint": "In een vergaderzaal van het kantoorgebouw."
     },
     "s06": {
@@ -141,19 +141,19 @@
       "title": "De berekende gift",
       "scene": "In de onthaalhal voor partners houdt de vertegenwoordiger van een vereniging een reuzencheque vast; de manager die hem overhandigt, toont hem tegelijk een bestelbon.",
       "why": "Een gift mag nooit worden gebruikt om een gunstige beslissing of een onrechtmatige tegenprestatie te verkrijgen.",
-      "reflex": "Een gift volgt zijn eigen goedkeuringsprocedure en gaat nooit gepaard met een commerciële tegenprestatie. Vraag bij twijfel advies.",
+      "reflex": "Een gift volgt zijn eigen goedkeuringsprocedure en gaat nooit gepaard met een commerciële tegenprestatie. Hij mag niet door de verkoopafdeling worden geïnitieerd. Vraag bij twijfel advies.",
       "hint": "In de onthaalhal voor partners."
     },
     "s08": {
       "title": "De twijfelachtige tussenpersoon",
-      "scene": "Bij de internationale verkoopafdeling toont een tussenpersoon op zijn tablet een foto waarop hij een ambtenaar de hand schudt. Op tafel ligt een document met een reusachtig „%”.",
-      "why": "Een beroep doen op een tussenpersoon ontslaat het bedrijf niet van zijn anticorruptieverplichtingen. Waarschuwingssignalen moeten vóór elke samenwerking worden beoordeeld.",
-      "reflex": "Uitgespeelde relaties, ongewone commissie: dat zijn waarschuwingssignalen. Laat de tussenpersoon beoordelen vóór elke samenwerking.",
-      "hint": "Bij de internationale verkoopafdeling."
+      "scene": "Bij de internationale afdeling toont een tussenpersoon op zijn tablet een foto waarop hij een ambtenaar de hand schudt. Op tafel ligt een document met een reusachtig „%”.",
+      "why": "Een beroep doen op een tussenpersoon is een bijzonder risicovolle situatie op het vlak van corruptie. Waarschuwingssignalen moeten vóór elke samenwerking worden beoordeeld.",
+      "reflex": "Uitgespeelde relaties met overheidsfunctionarissen, ongewone commissie: dat zijn waarschuwingssignalen. Laat tussenpersonen in alle gevallen beoordelen vóór elke samenwerking.",
+      "hint": "Bij de internationale afdeling."
     },
     "s09": {
       "title": "De omzeilde controles",
-      "scene": "In de bureaus liggen drie identieke aankoopaanvragen van 4900 €, net onder de drempel van 5000 € die aan de muur hangt. Een verkoper knipt een bestelling in stukken.",
+      "scene": "In de bureaus liggen drie identieke aankoopaanvragen van 19.000 €, net onder de drempel van 20.000 € die aan de muur hangt. Een verkoper knipt een bestelling in stukken.",
       "why": "Interne controles helpen corruptierisico's te voorkomen en op te sporen. Ze bewust omzeilen is een waarschuwingssignaal.",
       "reflex": "Splits nooit een uitgave op om een goedkeuringsniveau te ontwijken: dien ze volledig in, op het juiste niveau.",
       "hint": "In de bureaus op het gelijkvloers."

@@ -187,7 +187,7 @@ Les blocs 01 à 04 dessinent tous leurs personnages avec le nouveau générateur
 ## Bloc 05 — contenu
 
 - **Situation 05, le conflit d'intérêts (salle de réunion, N0) :** le corrupteur, prestataire candidat, présente son offre au jury. Une membre du jury lui fait un clin d'œil et un signe de la main ; devant elle, sur son dossier, une photo de vacances (plage, palmier) où elle pose à côté de lui.
-- **Situation 09, le contournement des contrôles (bureaux, RDC) :** sur le bureau, trois demandes d'achat identiques à « 4900 € » ; au mur, la note de procédure « ≥ 5000 € » avec deux paraphes. Le corrupteur, vendeur, découpe aux ciseaux une commande en trois parts de « 4900 », dont les chutes jonchent le sol. L'acheteur, nerveux, signe.
+- **Situation 09, le contournement des contrôles (bureaux, RDC) :** sur le bureau, trois demandes d'achat identiques à « 19000 € » ; au mur, la note de procédure « ≥ 20000 € » avec deux paraphes. Le corrupteur, vendeur, découpe aux ciseaux une commande en trois parts de « 19000 », dont les chutes jonchent le sol. L'acheteur, nerveux, signe.
 - **Leurres :** des collègues se montrent leurs photos de vacances sur une tablette (jumelle de 05) ; trois copies d'un même document pour une réunion (jumelle de 09).
 - **Humour :** un chat s'installe devant la caméra pendant une visio ; un collègue arrose une plante… peinte sur une affiche.
 - **Raccord :** fin du tronc de l'arbre du bloc 01 jusqu'au sol.
