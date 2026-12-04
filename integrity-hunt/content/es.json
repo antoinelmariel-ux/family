@@ -2,9 +2,9 @@
   "lang": "es",
   "name": "Español",
   "ui": {
-    "page_title": "¿Dónde se esconde el riesgo? — The Integrity Hunt",
+    "page_title": "¿Dónde se esconde el riesgo de corrupción? — The Integrity Hunt",
     "brand": "The Integrity Hunt",
-    "title": "¿Dónde se esconde el riesgo?",
+    "title": "¿Dónde se esconde el riesgo de corrupción?",
     "hook": "Todo parece normal. Pero ¿de verdad te has fijado bien?",
     "subtitle": "Explora un día cualquiera en un laboratorio farmacéutico. En él se esconden diez situaciones de riesgo. Te toca encontrarlas.",
     "signature": "La corrupción no siempre parece corrupción.",
@@ -17,12 +17,10 @@
     "step": "Paso {n} de 4",
     "rules_title": "Las reglas del juego",
     "rules": [
-      "Explora la ilustración: desplázate por ella y cambia el nivel de zoom con los botones de la parte superior de la pantalla (el zoom de tu dispositivo también funciona).",
-      "Con el ratón, pasa por encima de la imagen: la lupa amplía lo que está bajo el puntero. Puedes desactivarla.",
-      "Haz clic en una escena que te parezca sospechosa. Si es una situación de riesgo, se abre una ficha que la explica y la escena queda marcada como descubierta.",
-      "Cuidado con las pistas falsas: algunas escenas parecen situaciones de riesgo, pero son totalmente normales. También se abren, para explicarte por qué.",
-      "El contador, en la parte superior de la pantalla, indica cómo vas. Encuentra las diez situaciones para acceder al balance.",
-      "¿Te has atascado? La lista de situaciones ofrece una pista para cada una, y puedes mostrar las soluciones."
+      "Con el ratón, pasa por encima de la imagen para identificar las escenas que te parezcan sospechosas.",
+      "En cuanto identifiques una, ¡haz clic! Hay 10 por encontrar.",
+      "Cuidado con las pistas falsas: algunas escenas parecen situaciones de riesgo, pero son totalmente normales.",
+      "Para ayudarte, en la siguiente pantalla conocerás al sospechoso que está detrás de todas las fechorías."
     ],
     "suspect_title": "El sospechoso",
     "suspect_lead": "Está en todas partes, pero nunca con el mismo disfraz.",
@@ -33,7 +31,6 @@
       "el pelo negro engominado, con un mechón plateado;",
       "un pin dorado con forma de cabeza de zorro."
     ],
-    "suspect_warning": "Atención: reconocerlo no basta. Lo que cuenta es entender la situación. Y en varios casos, lo que plantea un problema es, ante todo, el comportamiento de un empleado.",
     "suspect_alt": "Retrato del sospechoso: un hombre alto y delgado con traje gris, con cuatro marcas numeradas en sus rasgos distintivos.",
     "bonus_title": "El reto extra",
     "bonus_text": "Un compañero despistado ha perdido su credencial. Boina, bufanda naranja, pelo pelirrojo: síguelo en sus seis búsquedas hasta que por fin la recupere. Fíjate también en los muchos detalles divertidos escondidos en la imagen.",
@@ -56,9 +53,6 @@
     "risk_scene": "La escena",
     "risk_why": "Por qué es un riesgo",
     "risk_reflex": "El reflejo correcto",
-    "risk_code": "Código de conducta",
-    "code_placeholder": "Referencia del apartado del Código de conducta y enlace: a completar por Compliance.",
-    "help_placeholder": "Contacto de Compliance y canal de denuncias: a completar.",
     "extract_alt": "Detalle ampliado de la escena",
     "decoy_kicker": "Pista falsa",
     "decoy_lead": "Aquí no pasa nada raro.",
@@ -85,9 +79,7 @@
     "end_lessons": "Lo que hay que recordar",
     "end_bonus": "Tu exploración",
     "end_badge_found": "Has seguido al compañero hasta que ha encontrado su credencial.",
-    "continue": "Seguir explorando",
-    "no_js": "Este juego funciona sin JavaScript y sin conexión a ningún servicio externo. No se recoge ningún dato.",
-    "draft_note": "Versión de trabajo: textos pendientes de validación por Compliance y el departamento Jurídico."
+    "continue": "Seguir explorando"
   },
   "areas": {
     "01": "edificio de oficinas, ala oeste, plantas superiores",
@@ -176,27 +168,90 @@
     }
   },
   "decoys": {
-    "l-anniversaire": ["Cumpleaños entre compañeros", "Un regalo de cumpleaños entre compañeros, entregado abiertamente, sin relación con ninguna decisión profesional."],
-    "l-echantillon": ["Entrega de una muestra técnica", "Un proveedor entrega una muestra técnica, con su albarán, para una evaluación. Es una práctica normal."],
-    "l-felicitations": ["Una felicitación", "Un responsable felicita a un empleado por su trabajo. No hay ninguna ventaja en juego."],
-    "l-controle": ["Documentos revisados", "Documentos revisados con lupa, marcados y aprobados: es el control interno funcionando."],
-    "l-maintenance": ["Un servicio real", "Un proveedor presta realmente el servicio previsto, aquí el mantenimiento de la iluminación. El servicio se presta, la factura está justificada."],
-    "l-visio": ["Una videoconferencia", "Una videoconferencia de trabajo con un socio extranjero, en un marco normal."],
-    "l-candidats": ["Candidatos esperando", "Varios candidatos esperan su entrevista. La selección sigue su curso habitual."],
-    "l-accueil": ["Un recién llegado", "Un empleado recién llegado recibe su kit de bienvenida. Nada fuera de lo normal."],
-    "l-conference": ["Una conferencia", "Un profesional sanitario presenta sus trabajos ante el público: es la razón de ser de un congreso científico."],
-    "l-documentation": ["Documentación científica", "Un delegado entrega documentación científica a un profesional sanitario: información relacionada con el programa del congreso."],
-    "l-audit": ["Una auditoría de calidad", "Un auditor de calidad revisa y aprueba los cuadernos de laboratorio."],
-    "l-photos": ["Fotos de vacaciones", "Unos compañeros se enseñan sus fotos de vacaciones durante la pausa. No hay ninguna decisión en juego."],
-    "l-copies": ["Tres copias", "Tres copias del mismo documento, preparadas para una reunión. Nada que ver con fraccionar un gasto."],
-    "l-selection": ["Una selección de proveedores", "Una reunión de selección de proveedores que transcurre con normalidad, sin vínculo personal aparente con el candidato."],
-    "l-trophee": ["Un trofeo", "Un responsable entrega un trofeo a una empleada para felicitarla, delante de sus compañeros."],
-    "l-dejeuner": ["Una comida de trabajo", "Una comida de trabajo modesta: bocadillos, agua y documentos de trabajo."],
-    "l-technicien": ["Un técnico externo", "Un técnico externo trabaja de verdad en la línea de acondicionamiento, junto con el operario."],
-    "l-kiosque": ["Una pausa para el café", "Unos compañeros charlan tomando un café. Una conversación de lo más normal."],
-    "l-depart": ["Una despedida", "Un regalo colectivo para una compañera que se jubila: un gesto amistoso entre compañeros."],
-    "l-garde": ["Un control en la garita", "Un conductor hace revisar y sellar sus documentos de transporte: el procedimiento normal."],
-    "l-livraison": ["Una entrega", "Un repartidor entrega un paquete contra firma: el procedimiento normal de recepción."]
+    "l-anniversaire": [
+      "Cumpleaños entre compañeros",
+      "Un regalo de cumpleaños entre compañeros, entregado abiertamente, sin relación con ninguna decisión profesional."
+    ],
+    "l-echantillon": [
+      "Entrega de una muestra técnica",
+      "Un proveedor entrega una muestra técnica, con su albarán, para una evaluación. Es una práctica normal."
+    ],
+    "l-felicitations": [
+      "Una felicitación",
+      "Un responsable felicita a un empleado por su trabajo. No hay ninguna ventaja en juego."
+    ],
+    "l-controle": [
+      "Documentos revisados",
+      "Documentos revisados con lupa, marcados y aprobados: es el control interno funcionando."
+    ],
+    "l-maintenance": [
+      "Un servicio real",
+      "Un proveedor presta realmente el servicio previsto, aquí el mantenimiento de la iluminación. El servicio se presta, la factura está justificada."
+    ],
+    "l-visio": [
+      "Una videoconferencia",
+      "Una videoconferencia de trabajo con un socio extranjero, en un marco normal."
+    ],
+    "l-candidats": [
+      "Candidatos esperando",
+      "Varios candidatos esperan su entrevista. La selección sigue su curso habitual."
+    ],
+    "l-accueil": [
+      "Un recién llegado",
+      "Un empleado recién llegado recibe su kit de bienvenida. Nada fuera de lo normal."
+    ],
+    "l-conference": [
+      "Una conferencia",
+      "Un profesional sanitario presenta sus trabajos ante el público: es la razón de ser de un congreso científico."
+    ],
+    "l-documentation": [
+      "Documentación científica",
+      "Un delegado entrega documentación científica a un profesional sanitario: información relacionada con el programa del congreso."
+    ],
+    "l-audit": [
+      "Una auditoría de calidad",
+      "Un auditor de calidad revisa y aprueba los cuadernos de laboratorio."
+    ],
+    "l-photos": [
+      "Fotos de vacaciones",
+      "Unos compañeros se enseñan sus fotos de vacaciones durante la pausa. No hay ninguna decisión en juego."
+    ],
+    "l-copies": [
+      "Tres copias",
+      "Tres copias del mismo documento, preparadas para una reunión. Nada que ver con fraccionar un gasto."
+    ],
+    "l-selection": [
+      "Una selección de proveedores",
+      "Una reunión de selección de proveedores que transcurre con normalidad, sin vínculo personal aparente con el candidato."
+    ],
+    "l-trophee": [
+      "Un trofeo",
+      "Un responsable entrega un trofeo a una empleada para felicitarla, delante de sus compañeros."
+    ],
+    "l-dejeuner": [
+      "Una comida de trabajo",
+      "Una comida de trabajo modesta: bocadillos, agua y documentos de trabajo."
+    ],
+    "l-technicien": [
+      "Un técnico externo",
+      "Un técnico externo trabaja de verdad en la línea de acondicionamiento, junto con el operario."
+    ],
+    "l-kiosque": [
+      "Una pausa para el café",
+      "Unos compañeros charlan tomando un café. Una conversación de lo más normal."
+    ],
+    "l-depart": [
+      "Una despedida",
+      "Un regalo colectivo para una compañera que se jubila: un gesto amistoso entre compañeros."
+    ],
+    "l-garde": [
+      "Un control en la garita",
+      "Un conductor hace revisar y sellar sus documentos de transporte: el procedimiento normal."
+    ],
+    "l-livraison": [
+      "Una entrega",
+      "Un repartidor entrega un paquete contra firma: el procedimiento normal de recepción."
+    ]
   },
   "fun": {
     "h-vent": "Una hoja que se lleva el viento.",

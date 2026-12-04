@@ -18,7 +18,7 @@ Aucune connexion extérieure, aucun cookie, aucune donnée collectée. La progre
 | Accueil en 4 étapes | Titre et choix de la langue ; règles ; présentation du suspect (portrait et ses 4 signes distinctifs) ; défi bonus (le collègue qui a perdu son badge). Bouton « Passer l'introduction » à chaque étape ; « Règles » dans la barre pour relire les règles. |
 | Exploration | Zoom ×1 à ×4 ; loupe au survol de la souris (désactivable, absente sur écran tactile). |
 | Scènes cliquables (63) | 10 situations à risque, 21 fausses pistes, 26 détails amusants, 6 apparitions du collègue au badge. Chaque scène trouvée ouvre sa fiche et **reste marquée** (cadre et pastille de couleur selon le type). La zone d'une scène trouvée rouvre sa fiche. Rien ne trahit les zones au survol. |
-| Fiches des situations | La scène (extrait agrandi), pourquoi c'est un risque, le bon réflexe, référence du Code de conduite et contact (**emplacements à compléter par la Compliance**). |
+| Fiches des situations | Lues dans l'ordre, numérotées : 1. la scène (encadrée, à côté de l'extrait agrandi), 2. pourquoi c'est un risque, 3. le bon réflexe. Fenêtres limitées à la hauteur de l'écran (elles défilent à l'intérieur si besoin). |
 | Compteur | Situations trouvées sur 10, en haut à gauche. |
 | Liste des situations | Situations trouvées (explication à relire) ; pour les autres, un indice sur le lieu ; option « Afficher les solutions » ; compteurs bonus ; « Recommencer ». |
 | Fin | Bandeau dès que les dix situations sont trouvées ; bilan (accessible à tout moment depuis la liste) : message final, ce qu'il faut retenir, bilan de l'exploration. |

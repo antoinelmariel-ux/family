@@ -26,12 +26,12 @@ Les marqueurs entre accolades (`{n}`, `{area}`) doivent rester tels quels : ils 
 
 **Espagnol du Mexique** : `content/es-MX.json` ne contient que ce qui diffère de `es.json` (vocabulaire). Une clé absente est reprise de `es.json`. Pour une liste (`ui.rules`), il faut recopier la liste entière.
 
-## Compléter les références du Code de conduite et le contact Compliance
+## Ajouter une référence du Code de conduite ou un contact
 
-Aujourd'hui, chaque fiche affiche deux emplacements en pointillés : `ui.code_placeholder` et `ui.help_placeholder`. Ils sont communs aux dix fiches. Quand la Compliance aura fourni les références :
+Les fiches n'affichent plus d'emplacement « à compléter » (retiré à la demande du porteur). Pour ajouter plus tard une référence propre à chaque situation :
 
-1. ajouter dans chaque `risks.sXX` une clé (par exemple `code`) avec la référence propre à la situation ;
-2. dans `tools/build.py`, fonction `panel()`, afficher `r["code"]` à la place de `u["code_placeholder"]`, et, si besoin, un lien (`<a href="…">`) vers la ressource interne ;
+1. ajouter dans chaque `risks.sXX` une clé (par exemple `code`) avec la référence, dans chaque langue ;
+2. dans `tools/build.py`, fonction `panel()`, ajouter un quatrième bloc dans `<div class="rkeys">` (et, si besoin, un lien `<a href="…">` vers la ressource interne ; jamais un lien `#…`) ;
 3. ajouter la clé à la vérification `check()` pour qu'aucune langue ne l'oublie.
 
 ## Modifier ou ajouter une zone cliquable

@@ -2,9 +2,9 @@
   "lang": "nl-BE",
   "name": "Nederlands (België)",
   "ui": {
-    "page_title": "Waar zit het risico? — The Integrity Hunt",
+    "page_title": "Waar zit het corruptierisico? — The Integrity Hunt",
     "brand": "The Integrity Hunt",
-    "title": "Waar zit het risico?",
+    "title": "Waar zit het corruptierisico?",
     "hook": "Alles lijkt normaal. Maar hebt u echt goed gekeken?",
     "subtitle": "Verken een gewone dag in een farmaceutisch laboratorium. Er zitten tien risicosituaties in verstopt. Aan u om ze terug te vinden.",
     "signature": "Corruptie ziet er niet altijd uit als corruptie.",
@@ -17,12 +17,10 @@
     "step": "Stap {n} van 4",
     "rules_title": "De spelregels",
     "rules": [
-      "Verken de illustratie: scrol erdoorheen en verander het zoomniveau met de knoppen bovenaan het scherm (de zoom van uw toestel werkt ook).",
-      "Beweeg met de muis over de afbeelding: het vergrootglas vergroot wat onder de muisaanwijzer staat. U kunt het uitschakelen.",
-      "Klik op een scène die u verdacht lijkt. Is het een risicosituatie, dan opent er een fiche met uitleg en blijft de scène gemarkeerd als gevonden.",
-      "Pas op voor valse sporen: sommige scènes lijken op risicosituaties, maar zijn volkomen normaal. Ook die gaan open, om uit te leggen waarom.",
-      "De teller bovenaan het scherm toont hoever u staat. Vind alle tien de situaties om naar de eindbalans te gaan.",
-      "Zit u vast? De lijst van situaties geeft voor elke situatie een hint, en u kunt de oplossingen tonen."
+      "Beweeg met de muis over de afbeelding om de scènes te herkennen die u verdacht lijken.",
+      "Hebt u er een gevonden? Klik erop! Er zijn er 10 te vinden.",
+      "Pas op voor valse sporen: sommige scènes lijken op risicosituaties, maar zijn volkomen normaal.",
+      "Om u te helpen, maakt u op het volgende scherm kennis met de verdachte die achter alle wandaden zit."
     ],
     "suspect_title": "De verdachte",
     "suspect_lead": "Hij is overal, maar nooit in hetzelfde kostuum.",
@@ -33,7 +31,6 @@
       "zwart, ingevet haar met een zilveren lok;",
       "een gouden speldje in de vorm van een vossenkop."
     ],
-    "suspect_warning": "Opgelet: hem herkennen volstaat niet. Wat telt, is de situatie begrijpen. En in verschillende gevallen ligt het probleem eerst bij het gedrag van een medewerker.",
     "suspect_alt": "Portret van de verdachte: een lange, magere man in een grijs pak, met vier genummerde markeringen bij zijn kenmerken.",
     "bonus_title": "De bonusuitdaging",
     "bonus_text": "Een verstrooide collega is zijn badge kwijt. Baret, oranje sjaal, rood haar: volg hem bij zijn zes zoektochten tot hij hem eindelijk terugvindt. Let ook op de vele grappige details die in de afbeelding verstopt zitten.",
@@ -56,9 +53,6 @@
     "risk_scene": "De scène",
     "risk_why": "Waarom het een risico is",
     "risk_reflex": "De juiste reflex",
-    "risk_code": "Gedragscode",
-    "code_placeholder": "Verwijzing naar het hoofdstuk van de Gedragscode en link: aan te vullen door Compliance.",
-    "help_placeholder": "Contact Compliance en meldkanaal: aan te vullen.",
     "extract_alt": "Vergroot detail van de scène",
     "decoy_kicker": "Vals spoor",
     "decoy_lead": "Hier is niets aan de hand.",
@@ -85,9 +79,7 @@
     "end_lessons": "Wat u moet onthouden",
     "end_bonus": "Uw verkenning",
     "end_badge_found": "U hebt de collega gevolgd tot hij zijn badge terugvond.",
-    "continue": "Verder verkennen",
-    "no_js": "Dit spel werkt zonder JavaScript en zonder verbinding met een externe dienst. Er worden geen gegevens verzameld.",
-    "draft_note": "Werkversie: teksten te valideren door Compliance en de juridische dienst."
+    "continue": "Verder verkennen"
   },
   "areas": {
     "01": "kantoorgebouw, westvleugel, bovenverdiepingen",
@@ -176,27 +168,90 @@
     }
   },
   "decoys": {
-    "l-anniversaire": ["Verjaardag onder collega's", "Een verjaardagscadeau onder collega's, openlijk gegeven, zonder verband met een professionele beslissing."],
-    "l-echantillon": ["Overhandiging van een technisch staal", "Een leverancier overhandigt een technisch staal, met leveringsbon, voor een evaluatie. Dat is een normale praktijk."],
-    "l-felicitations": ["Proficiat", "Een manager feliciteert een medewerker met zijn werk. Er is geen enkel voordeel in het spel."],
-    "l-controle": ["Gecontroleerde documenten", "Documenten nauwkeurig nagekeken, aangevinkt en goedgekeurd: zo werkt de interne controle."],
-    "l-maintenance": ["Een echte dienst", "Een dienstverlener voert de geplande dienst echt uit, hier het onderhoud van de verlichting. Het werk is gedaan, de factuur is verantwoord."],
-    "l-visio": ["Een videovergadering", "Een werkvergadering via video met een buitenlandse partner, in een normaal kader."],
-    "l-candidats": ["Wachtende kandidaten", "Kandidaten wachten op hun sollicitatiegesprek. De aanwerving verloopt zoals gewoonlijk."],
-    "l-accueil": ["Een nieuwe collega", "Een nieuwe medewerker krijgt zijn onthaalpakket. Niets bijzonders."],
-    "l-conference": ["Een lezing", "Een zorgverlener stelt zijn werk voor aan een publiek: dat is precies waar een wetenschappelijk congres voor dient."],
-    "l-documentation": ["Wetenschappelijke documentatie", "Een afgevaardigde geeft wetenschappelijke documentatie aan een zorgverlener: informatie die verband houdt met het programma van het congres."],
-    "l-audit": ["Een kwaliteitsaudit", "Een kwaliteitsauditor controleert de labonotitieboeken en keurt ze goed."],
-    "l-photos": ["Vakantiefoto's", "Collega's tonen elkaar tijdens de pauze hun vakantiefoto's. Er staat geen beslissing op het spel."],
-    "l-copies": ["Drie kopieën", "Drie kopieën van hetzelfde document, klaargelegd voor een vergadering. Dat heeft niets te maken met het opsplitsen van een uitgave."],
-    "l-selection": ["Een leveranciersselectie", "Een vergadering voor de selectie van leveranciers die normaal verloopt, zonder zichtbare persoonlijke band met de kandidaat."],
-    "l-trophee": ["Een trofee", "Een manager reikt een trofee uit aan een medewerkster om haar te feliciteren, in het bijzijn van haar collega's."],
-    "l-dejeuner": ["Een werklunch", "Een sobere werklunch: broodjes, water en werkdocumenten."],
-    "l-technicien": ["Een externe technicus", "Een externe technicus werkt echt aan de verpakkingslijn, samen met de operator."],
-    "l-kiosque": ["Een koffiepauze", "Collega's praten bij een koffie. Een doodgewoon gesprek."],
-    "l-depart": ["Een afscheidsdrink", "Een gezamenlijk cadeau voor een collega die met pensioen gaat: een vriendelijk gebaar onder collega's."],
-    "l-garde": ["Een controle aan de wachtpost", "Een chauffeur laat zijn vervoersdocumenten controleren en afstempelen: de normale procedure."],
-    "l-livraison": ["Een levering", "Een koerier overhandigt een pakket tegen handtekening: de normale ontvangstprocedure."]
+    "l-anniversaire": [
+      "Verjaardag onder collega's",
+      "Een verjaardagscadeau onder collega's, openlijk gegeven, zonder verband met een professionele beslissing."
+    ],
+    "l-echantillon": [
+      "Overhandiging van een technisch staal",
+      "Een leverancier overhandigt een technisch staal, met leveringsbon, voor een evaluatie. Dat is een normale praktijk."
+    ],
+    "l-felicitations": [
+      "Proficiat",
+      "Een manager feliciteert een medewerker met zijn werk. Er is geen enkel voordeel in het spel."
+    ],
+    "l-controle": [
+      "Gecontroleerde documenten",
+      "Documenten nauwkeurig nagekeken, aangevinkt en goedgekeurd: zo werkt de interne controle."
+    ],
+    "l-maintenance": [
+      "Een echte dienst",
+      "Een dienstverlener voert de geplande dienst echt uit, hier het onderhoud van de verlichting. Het werk is gedaan, de factuur is verantwoord."
+    ],
+    "l-visio": [
+      "Een videovergadering",
+      "Een werkvergadering via video met een buitenlandse partner, in een normaal kader."
+    ],
+    "l-candidats": [
+      "Wachtende kandidaten",
+      "Kandidaten wachten op hun sollicitatiegesprek. De aanwerving verloopt zoals gewoonlijk."
+    ],
+    "l-accueil": [
+      "Een nieuwe collega",
+      "Een nieuwe medewerker krijgt zijn onthaalpakket. Niets bijzonders."
+    ],
+    "l-conference": [
+      "Een lezing",
+      "Een zorgverlener stelt zijn werk voor aan een publiek: dat is precies waar een wetenschappelijk congres voor dient."
+    ],
+    "l-documentation": [
+      "Wetenschappelijke documentatie",
+      "Een afgevaardigde geeft wetenschappelijke documentatie aan een zorgverlener: informatie die verband houdt met het programma van het congres."
+    ],
+    "l-audit": [
+      "Een kwaliteitsaudit",
+      "Een kwaliteitsauditor controleert de labonotitieboeken en keurt ze goed."
+    ],
+    "l-photos": [
+      "Vakantiefoto's",
+      "Collega's tonen elkaar tijdens de pauze hun vakantiefoto's. Er staat geen beslissing op het spel."
+    ],
+    "l-copies": [
+      "Drie kopieën",
+      "Drie kopieën van hetzelfde document, klaargelegd voor een vergadering. Dat heeft niets te maken met het opsplitsen van een uitgave."
+    ],
+    "l-selection": [
+      "Een leveranciersselectie",
+      "Een vergadering voor de selectie van leveranciers die normaal verloopt, zonder zichtbare persoonlijke band met de kandidaat."
+    ],
+    "l-trophee": [
+      "Een trofee",
+      "Een manager reikt een trofee uit aan een medewerkster om haar te feliciteren, in het bijzijn van haar collega's."
+    ],
+    "l-dejeuner": [
+      "Een werklunch",
+      "Een sobere werklunch: broodjes, water en werkdocumenten."
+    ],
+    "l-technicien": [
+      "Een externe technicus",
+      "Een externe technicus werkt echt aan de verpakkingslijn, samen met de operator."
+    ],
+    "l-kiosque": [
+      "Een koffiepauze",
+      "Collega's praten bij een koffie. Een doodgewoon gesprek."
+    ],
+    "l-depart": [
+      "Een afscheidsdrink",
+      "Een gezamenlijk cadeau voor een collega die met pensioen gaat: een vriendelijk gebaar onder collega's."
+    ],
+    "l-garde": [
+      "Een controle aan de wachtpost",
+      "Een chauffeur laat zijn vervoersdocumenten controleren en afstempelen: de normale procedure."
+    ],
+    "l-livraison": [
+      "Een levering",
+      "Een koerier overhandigt een pakket tegen handtekening: de normale ontvangstprocedure."
+    ]
   },
   "fun": {
     "h-vent": "Een blad papier dat wegwaait.",

@@ -2,9 +2,9 @@
   "lang": "en",
   "name": "English",
   "ui": {
-    "page_title": "Where is the risk hiding? — The Integrity Hunt",
+    "page_title": "Where is the corruption risk hiding? — The Integrity Hunt",
     "brand": "The Integrity Hunt",
-    "title": "Where is the risk hiding?",
+    "title": "Where is the corruption risk hiding?",
     "hook": "Everything looks normal. But have you really looked closely?",
     "subtitle": "Explore an ordinary day at a pharmaceutical laboratory. Ten risk situations are hidden in it. It's up to you to find them.",
     "signature": "Corruption doesn't always look like corruption.",
@@ -17,12 +17,10 @@
     "step": "Step {n} of 4",
     "rules_title": "How to play",
     "rules": [
-      "Explore the illustration: scroll around it and change the zoom level with the buttons at the top of the screen (your device's zoom works too).",
-      "With a mouse, move over the picture: the magnifying glass enlarges whatever is under the pointer. You can switch it off.",
-      "Click on any scene that looks suspicious. If it is a risk situation, a card opens to explain it, and the scene stays marked as found.",
-      "Watch out for false leads: some scenes look like risk situations but are perfectly normal. They open too, to explain why.",
-      "The counter at the top of the screen shows your progress. Find all ten situations to reach the summary.",
-      "Stuck? The list of situations gives a hint for each one, and you can display the solutions."
+      "Using your mouse, hover over the picture to spot the scenes that look suspicious to you.",
+      "As soon as you spot one, click! There are 10 to find.",
+      "Watch out for false leads: some scenes look like risk situations, but they are perfectly normal.",
+      "To help you, meet the suspect behind all the wrongdoing on the next screen."
     ],
     "suspect_title": "The suspect",
     "suspect_lead": "He is everywhere, but never in the same outfit.",
@@ -33,7 +31,6 @@
       "slicked-back black hair with a silver streak;",
       "a gold fox-head pin."
     ],
-    "suspect_warning": "Careful: recognising him is not enough. What matters is understanding the situation. And in several cases, the problem lies first in an employee's behaviour.",
     "suspect_alt": "Portrait of the suspect: a tall, thin man in a grey suit, with four numbered markers on his distinctive features.",
     "bonus_title": "The bonus challenge",
     "bonus_text": "An absent-minded colleague has lost his badge. Beret, orange scarf, red hair: follow him through his six searches until he finally gets it back. Also keep an eye out for the many funny details hidden in the picture.",
@@ -56,9 +53,6 @@
     "risk_scene": "The scene",
     "risk_why": "Why it is a risk",
     "risk_reflex": "The right reflex",
-    "risk_code": "Code of Conduct",
-    "code_placeholder": "Code of Conduct section reference and link: to be completed by Compliance.",
-    "help_placeholder": "Compliance contact and whistleblowing channel: to be completed.",
     "extract_alt": "Enlarged detail of the scene",
     "decoy_kicker": "False lead",
     "decoy_lead": "Nothing wrong here.",
@@ -85,9 +79,7 @@
     "end_lessons": "Key takeaways",
     "end_bonus": "Your exploration",
     "end_badge_found": "You followed the colleague until he found his badge.",
-    "continue": "Keep exploring",
-    "no_js": "This game works without JavaScript or any connection to an external service. No data is collected.",
-    "draft_note": "Working version: texts to be validated by Compliance and Legal."
+    "continue": "Keep exploring"
   },
   "areas": {
     "01": "office building, west wing, upper floors",
@@ -176,27 +168,90 @@
     }
   },
   "decoys": {
-    "l-anniversaire": ["A colleague's birthday", "A birthday present between colleagues, given openly, with no link to any business decision."],
-    "l-echantillon": ["A technical sample", "A supplier hands over a technical sample, with its delivery note, for evaluation. This is normal practice."],
-    "l-felicitations": ["Congratulations", "A manager congratulates an employee on their work. No advantage is involved."],
-    "l-controle": ["Documents being checked", "Documents examined closely, ticked and approved: this is internal control at work."],
-    "l-maintenance": ["A real service", "A contractor actually performs the planned service, here the maintenance of the lighting. The work is done, the invoice is justified."],
-    "l-visio": ["A video call", "A work video call with a foreign partner, in a normal setting."],
-    "l-candidats": ["Candidates waiting", "Candidates are waiting for their interview. Recruitment is following its usual course."],
-    "l-accueil": ["A newcomer", "A newcomer receives their welcome pack. Nothing unusual."],
-    "l-conference": ["A lecture", "A healthcare professional presents their work to an audience: that is the very purpose of a scientific congress."],
-    "l-documentation": ["Scientific documentation", "A representative gives scientific documentation to a healthcare professional: information linked to the congress programme."],
-    "l-audit": ["A quality audit", "A quality auditor checks and approves the laboratory notebooks."],
-    "l-photos": ["Holiday photos", "Colleagues show each other their holiday photos during a break. No decision is at stake."],
-    "l-copies": ["Three copies", "Three copies of the same document, prepared for a meeting. Nothing to do with splitting an expense."],
-    "l-selection": ["A supplier selection", "A supplier selection meeting proceeding normally, with no apparent personal link to the candidate."],
-    "l-trophee": ["A trophy", "A manager presents a trophy to an employee to congratulate her, in front of her colleagues."],
-    "l-dejeuner": ["A working lunch", "A modest working lunch: sandwiches, water and working papers."],
-    "l-technicien": ["An external technician", "An external technician is genuinely working on the packaging line, with the operator."],
-    "l-kiosque": ["A coffee break", "Colleagues chat over a coffee. An ordinary conversation."],
-    "l-depart": ["A farewell party", "A collective present for a colleague who is retiring: a friendly gesture between colleagues."],
-    "l-garde": ["A check at the gatehouse", "A driver has his transport documents checked and stamped: the normal procedure."],
-    "l-livraison": ["A delivery", "A courier hands over a parcel against a signature: the normal receiving procedure."]
+    "l-anniversaire": [
+      "A colleague's birthday",
+      "A birthday present between colleagues, given openly, with no link to any business decision."
+    ],
+    "l-echantillon": [
+      "A technical sample",
+      "A supplier hands over a technical sample, with its delivery note, for evaluation. This is normal practice."
+    ],
+    "l-felicitations": [
+      "Congratulations",
+      "A manager congratulates an employee on their work. No advantage is involved."
+    ],
+    "l-controle": [
+      "Documents being checked",
+      "Documents examined closely, ticked and approved: this is internal control at work."
+    ],
+    "l-maintenance": [
+      "A real service",
+      "A contractor actually performs the planned service, here the maintenance of the lighting. The work is done, the invoice is justified."
+    ],
+    "l-visio": [
+      "A video call",
+      "A work video call with a foreign partner, in a normal setting."
+    ],
+    "l-candidats": [
+      "Candidates waiting",
+      "Candidates are waiting for their interview. Recruitment is following its usual course."
+    ],
+    "l-accueil": [
+      "A newcomer",
+      "A newcomer receives their welcome pack. Nothing unusual."
+    ],
+    "l-conference": [
+      "A lecture",
+      "A healthcare professional presents their work to an audience: that is the very purpose of a scientific congress."
+    ],
+    "l-documentation": [
+      "Scientific documentation",
+      "A representative gives scientific documentation to a healthcare professional: information linked to the congress programme."
+    ],
+    "l-audit": [
+      "A quality audit",
+      "A quality auditor checks and approves the laboratory notebooks."
+    ],
+    "l-photos": [
+      "Holiday photos",
+      "Colleagues show each other their holiday photos during a break. No decision is at stake."
+    ],
+    "l-copies": [
+      "Three copies",
+      "Three copies of the same document, prepared for a meeting. Nothing to do with splitting an expense."
+    ],
+    "l-selection": [
+      "A supplier selection",
+      "A supplier selection meeting proceeding normally, with no apparent personal link to the candidate."
+    ],
+    "l-trophee": [
+      "A trophy",
+      "A manager presents a trophy to an employee to congratulate her, in front of her colleagues."
+    ],
+    "l-dejeuner": [
+      "A working lunch",
+      "A modest working lunch: sandwiches, water and working papers."
+    ],
+    "l-technicien": [
+      "An external technician",
+      "An external technician is genuinely working on the packaging line, with the operator."
+    ],
+    "l-kiosque": [
+      "A coffee break",
+      "Colleagues chat over a coffee. An ordinary conversation."
+    ],
+    "l-depart": [
+      "A farewell party",
+      "A collective present for a colleague who is retiring: a friendly gesture between colleagues."
+    ],
+    "l-garde": [
+      "A check at the gatehouse",
+      "A driver has his transport documents checked and stamped: the normal procedure."
+    ],
+    "l-livraison": [
+      "A delivery",
+      "A courier hands over a parcel against a signature: the normal receiving procedure."
+    ]
   },
   "fun": {
     "h-vent": "A sheet of paper blown away by the wind.",

@@ -84,7 +84,7 @@ def crop_box(x, y, w, h, ratio=4 / 3):
 def shot(bbox, label):
     """Extrait agrandi de la scène : l'illustration elle-même, recadrée en CSS (aucune image en plus)."""
     x, y, w, h = crop_box(*bbox)
-    st = (f"aspect-ratio:{w:.0f}/{h:.0f};background-size:{100 * W / w:.3f}% auto;"
+    st = (f"aspect-ratio:{w:.0f}/{h:.0f};--ar:{w / h:.4f};background-size:{100 * W / w:.3f}% auto;"
           f"background-position:{100 * x / (W - w):.3f}% {100 * y / (H - h):.3f}%")
     return f'<div class="shot" role="img" aria-label="{esc(label)}" style="{st}"></div>'
 
@@ -137,11 +137,10 @@ def panel(zid, kind, z, c, n):
     if kind == "risk":
         r = c["risks"][zid]
         body = (f'<p class="kicker">{esc(u["risk_kicker"])} · {int(zid[1:])}/10</p><h2 id="h-{zid}">{esc(r["title"])}</h2>'
-                f'<div class="pb"><div>{sh}<h3>{esc(u["risk_scene"])}</h3><p>{esc(r["scene"])}</p></div>'
-                f'<div><h3>{esc(u["risk_why"])}</h3><p>{esc(r["why"])}</p>'
-                f'<h3>{esc(u["risk_reflex"])}</h3><p>{esc(r["reflex"])}</p>'
-                f'<h3>{esc(u["risk_code"])}</h3><p class="todo">{esc(u["code_placeholder"])}</p>'
-                f'<p class="todo">{esc(u["help_placeholder"])}</p></div></div>')
+                # ordre de lecture : d'abord la scène (à côté de l'image), puis l'analyse
+                f'<div class="rtop">{sh}<div class="rscene"><h3><span>1</span>{esc(u["risk_scene"])}</h3><p>{esc(r["scene"])}</p></div></div>'
+                f'<div class="rkeys"><div><h3><span>2</span>{esc(u["risk_why"])}</h3><p>{esc(r["why"])}</p></div>'
+                f'<div><h3><span>3</span>{esc(u["risk_reflex"])}</h3><p>{esc(r["reflex"])}</p></div></div>')
     elif kind == "decoy":
         title, text = c["decoys"][zid]
         body = (f'<p class="kicker">{esc(u["decoy_kicker"])}</p><h2 id="h-{zid}">{esc(title)}</h2>'
@@ -211,7 +210,6 @@ def build_page(cur, hl, c, mono, langs_meta, zones, css, img):
     zoom = "".join(
         f'<label><input type="radio" name="zoom" id="zoom-{v.replace(".", "-")}" value="{v}"{" checked" if v == "1" else ""}>'
         f'<span>{lbl}</span></label>' for v, lbl in ZOOMS)
-    step = lambda n: f'<p class="stepno">{fill(u["step"], n=str(n))}</p>'
     # navigation de l'accueil : boutons radio (une étape cochée à la fois) et étiquettes « Précédent / Suivant ».
     # Aucun lien interne (#…) : certains hébergeurs (SharePoint) les détournent vers un nouvel onglet.
     stepper = "".join(
@@ -250,7 +248,7 @@ def build_page(cur, hl, c, mono, langs_meta, zones, css, img):
     portrait = lambda k, alt, w, h: f'<div class="portrait p-{k}" role="img" aria-label="{esc(alt)}" style="aspect-ratio:{w}/{h}"></div>'
     suspect = (f'<div class="duo">{portrait("suspect", u["suspect_alt"], 460, 640)}'
                f'<div><p class="hook">{esc(u["suspect_lead"])}</p><p>{esc(u["suspect_text"])}</p><ol class="traits">{traits}</ol></div></div>'
-               f'<p class="warn">{esc(u["suspect_warning"])}</p>')
+)
     bonus = f'<div class="duo">{portrait("chercheur", u["bonus_alt"], 440, 640)}<div><p>{esc(u["bonus_text"])}</p></div></div>'
 
     return f"""<!DOCTYPE html>
@@ -273,7 +271,6 @@ def build_page(cur, hl, c, mono, langs_meta, zones, css, img):
 <div class="onb-card">
 <div class="stepper" role="radiogroup" aria-label="{esc(u["title"])}">{stepper}</div>
 <section class="step s-1" id="etape-1" aria-labelledby="t1">
-{step(1)}
 <p class="eyebrow">{esc(u["brand"])}</p>
 <h1 id="t1">{esc(u["title"])}</h1>
 <p class="hook">{esc(u["hook"])}</p>
@@ -282,22 +279,18 @@ def build_page(cur, hl, c, mono, langs_meta, zones, css, img):
 <ul class="langs">{langs}</ul>
 </section>
 <section class="step s-2" id="etape-2" aria-labelledby="t2">
-{step(2)}
 <h2 id="t2">{esc(u["rules_title"])}</h2>
 <ol class="rules">{rules}</ol>
 </section>
 <section class="step s-3" id="etape-3" aria-labelledby="t3">
-{step(3)}
 <h2 id="t3">{esc(u["suspect_title"])}</h2>
 {suspect}
 </section>
 <section class="step s-4" id="etape-4" aria-labelledby="t4">
-{step(4)}
 <h2 id="t4">{esc(u["bonus_title"])}</h2>
 {bonus}
 </section>
 <div class="nav">{onb_nav}</div>
-<p class="fine">{esc(u["no_js"])} {esc(u["draft_note"])}</p>
 </div>
 </div>
 
@@ -349,7 +342,6 @@ def build_page(cur, hl, c, mono, langs_meta, zones, css, img):
 <p><strong>{fill(u["end_score"], n=nrisk)}</strong></p>
 <p class="big">{esc(u["end_message"])}</p>
 <p>{esc(u["end_next"])}</p>
-<p class="todo">{esc(u["help_placeholder"])}</p>
 <h3>{esc(u["end_lessons"])}</h3>
 <ol class="items lessons">{"".join(lessons)}</ol>
 <h3>{esc(u["end_bonus"])}</h3>

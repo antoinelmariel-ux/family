@@ -2,9 +2,9 @@
   "lang": "de",
   "name": "Deutsch",
   "ui": {
-    "page_title": "Wo versteckt sich das Risiko? — The Integrity Hunt",
+    "page_title": "Wo versteckt sich das Korruptionsrisiko? — The Integrity Hunt",
     "brand": "The Integrity Hunt",
-    "title": "Wo versteckt sich das Risiko?",
+    "title": "Wo versteckt sich das Korruptionsrisiko?",
     "hook": "Alles wirkt ganz normal. Aber haben Sie wirklich genau hingesehen?",
     "subtitle": "Erkunden Sie einen gewöhnlichen Tag in einem pharmazeutischen Unternehmen. Zehn Risikosituationen verstecken sich darin. Finden Sie sie!",
     "signature": "Korruption sieht nicht immer wie Korruption aus.",
@@ -17,12 +17,10 @@
     "step": "Schritt {n} von 4",
     "rules_title": "Die Spielregeln",
     "rules": [
-      "Erkunden Sie die Illustration: Scrollen Sie durch das Bild und ändern Sie die Zoomstufe mit den Schaltflächen oben am Bildschirm (der Zoom Ihres Geräts funktioniert ebenfalls).",
-      "Fahren Sie mit der Maus über das Bild: Die Lupe vergrößert, was sich unter dem Mauszeiger befindet. Sie können sie ausschalten.",
-      "Klicken Sie auf eine Szene, die Ihnen verdächtig vorkommt. Handelt es sich um eine Risikosituation, öffnet sich eine Karte mit einer Erklärung, und die Szene bleibt als gefunden markiert.",
-      "Vorsicht vor falschen Fährten: Manche Szenen sehen wie Risikosituationen aus, sind aber völlig normal. Auch sie lassen sich öffnen und erklären, warum.",
-      "Der Zähler oben am Bildschirm zeigt Ihren Fortschritt. Finden Sie alle zehn Situationen, um zur Auswertung zu gelangen.",
-      "Sie kommen nicht weiter? Die Liste der Situationen bietet zu jeder einen Hinweis, und Sie können die Lösungen anzeigen lassen."
+      "Fahren Sie mit der Maus über das Bild, um die Szenen zu erkennen, die Ihnen verdächtig vorkommen.",
+      "Sobald Sie eine erkannt haben: Klicken Sie! Es gibt 10 zu finden.",
+      "Vorsicht vor falschen Fährten: Manche Szenen sehen wie Risikosituationen aus, sind aber völlig normal.",
+      "Als Hilfe lernen Sie auf dem nächsten Bildschirm den Verdächtigen kennen, der hinter allen Machenschaften steckt."
     ],
     "suspect_title": "Der Verdächtige",
     "suspect_lead": "Er ist überall, aber nie im gleichen Kostüm.",
@@ -33,7 +31,6 @@
       "pomadisiertes schwarzes Haar mit einer silbernen Strähne;",
       "eine goldene Anstecknadel in Form eines Fuchskopfs."
     ],
-    "suspect_warning": "Achtung: Ihn zu erkennen, reicht nicht aus. Entscheidend ist, die Situation zu verstehen. Und in mehreren Fällen liegt das Problem zuerst im Verhalten eines Mitarbeitenden.",
     "suspect_alt": "Porträt des Verdächtigen: ein großer, schlanker Mann im grauen Anzug, mit vier nummerierten Markierungen an seinen Merkmalen.",
     "bonus_title": "Die Bonus-Herausforderung",
     "bonus_text": "Ein zerstreuter Kollege hat seinen Ausweis verloren. Baskenmütze, orangefarbener Schal, rote Haare: Folgen Sie ihm bei seinen sechs Suchaktionen, bis er ihn endlich wiederfindet. Achten Sie auch auf die vielen lustigen Details im Bild.",
@@ -56,9 +53,6 @@
     "risk_scene": "Die Szene",
     "risk_why": "Warum das ein Risiko ist",
     "risk_reflex": "Der richtige Reflex",
-    "risk_code": "Verhaltenskodex",
-    "code_placeholder": "Verweis auf den Abschnitt des Verhaltenskodex und Link: von Compliance zu ergänzen.",
-    "help_placeholder": "Compliance-Kontakt und Hinweisgebersystem: zu ergänzen.",
     "extract_alt": "Vergrößerter Ausschnitt der Szene",
     "decoy_kicker": "Falsche Fährte",
     "decoy_lead": "Hier ist alles in Ordnung.",
@@ -85,9 +79,7 @@
     "end_lessons": "Das Wichtigste in Kürze",
     "end_bonus": "Ihre Erkundung",
     "end_badge_found": "Sie haben den Kollegen begleitet, bis er seinen Ausweis wiedergefunden hat.",
-    "continue": "Weiter erkunden",
-    "no_js": "Dieses Spiel funktioniert ohne JavaScript und ohne Verbindung zu einem externen Dienst. Es werden keine Daten erhoben.",
-    "draft_note": "Arbeitsversion: Texte von Compliance und Rechtsabteilung zu prüfen."
+    "continue": "Weiter erkunden"
   },
   "areas": {
     "01": "Verwaltungsgebäude, Westflügel, obere Etagen",
@@ -176,27 +168,90 @@
     }
   },
   "decoys": {
-    "l-anniversaire": ["Geburtstag unter Kollegen", "Ein Geburtstagsgeschenk unter Kollegen, offen überreicht, ohne Bezug zu einer beruflichen Entscheidung."],
-    "l-echantillon": ["Übergabe einer technischen Probe", "Ein Lieferant übergibt zur Bewertung eine technische Probe mit Lieferschein. Das ist ein normaler Vorgang."],
-    "l-felicitations": ["Glückwünsche", "Eine Führungskraft gratuliert einem Mitarbeiter zu seiner Arbeit. Es geht um keinen Vorteil."],
-    "l-controle": ["Geprüfte Unterlagen", "Unterlagen, genau geprüft, abgehakt und freigegeben: So funktioniert die interne Kontrolle."],
-    "l-maintenance": ["Eine echte Leistung", "Ein Dienstleister erbringt tatsächlich die vereinbarte Leistung, hier die Wartung der Beleuchtung. Die Arbeit ist getan, die Rechnung ist gerechtfertigt."],
-    "l-visio": ["Eine Videokonferenz", "Eine berufliche Videokonferenz mit einem ausländischen Partner, in einem normalen Rahmen."],
-    "l-candidats": ["Wartende Bewerber", "Bewerberinnen und Bewerber warten auf ihr Vorstellungsgespräch. Die Einstellung folgt dem üblichen Ablauf."],
-    "l-accueil": ["Ein neuer Kollege", "Ein neuer Mitarbeiter erhält sein Willkommenspaket. Nichts Ungewöhnliches."],
-    "l-conference": ["Ein Vortrag", "Eine Fachkraft aus dem Gesundheitswesen stellt ihre Arbeit einem Publikum vor: Genau dafür ist ein wissenschaftlicher Kongress da."],
-    "l-documentation": ["Wissenschaftliche Unterlagen", "Ein Außendienstmitarbeiter übergibt einer Fachkraft wissenschaftliche Unterlagen: Informationen mit Bezug zum Kongressprogramm."],
-    "l-audit": ["Ein Qualitätsaudit", "Ein Qualitätsauditor prüft die Laborbücher und gibt sie frei."],
-    "l-photos": ["Urlaubsfotos", "Kollegen zeigen sich in der Pause ihre Urlaubsfotos. Es geht um keine Entscheidung."],
-    "l-copies": ["Drei Kopien", "Drei Kopien desselben Dokuments, für eine Besprechung vorbereitet. Mit dem Aufteilen von Ausgaben hat das nichts zu tun."],
-    "l-selection": ["Eine Lieferantenauswahl", "Eine Besprechung zur Lieferantenauswahl, die normal verläuft, ohne erkennbare persönliche Verbindung zum Bewerber."],
-    "l-trophee": ["Ein Pokal", "Eine Führungskraft überreicht einer Mitarbeiterin vor ihren Kollegen einen Pokal, um sie zu würdigen."],
-    "l-dejeuner": ["Ein Arbeitsessen", "Ein bescheidenes Arbeitsessen: belegte Brötchen, Wasser und Arbeitsunterlagen."],
-    "l-technicien": ["Ein externer Techniker", "Ein externer Techniker arbeitet tatsächlich an der Verpackungslinie, zusammen mit dem Bediener."],
-    "l-kiosque": ["Eine Kaffeepause", "Kollegen unterhalten sich bei einem Kaffee. Ein ganz gewöhnliches Gespräch."],
-    "l-depart": ["Ein Abschied", "Ein gemeinsames Geschenk für eine Kollegin, die in den Ruhestand geht: eine freundliche Geste unter Kollegen."],
-    "l-garde": ["Kontrolle an der Pforte", "Ein Fahrer lässt seine Frachtpapiere prüfen und abstempeln: das normale Verfahren."],
-    "l-livraison": ["Eine Lieferung", "Ein Zusteller übergibt ein Paket gegen Unterschrift: das normale Annahmeverfahren."]
+    "l-anniversaire": [
+      "Geburtstag unter Kollegen",
+      "Ein Geburtstagsgeschenk unter Kollegen, offen überreicht, ohne Bezug zu einer beruflichen Entscheidung."
+    ],
+    "l-echantillon": [
+      "Übergabe einer technischen Probe",
+      "Ein Lieferant übergibt zur Bewertung eine technische Probe mit Lieferschein. Das ist ein normaler Vorgang."
+    ],
+    "l-felicitations": [
+      "Glückwünsche",
+      "Eine Führungskraft gratuliert einem Mitarbeiter zu seiner Arbeit. Es geht um keinen Vorteil."
+    ],
+    "l-controle": [
+      "Geprüfte Unterlagen",
+      "Unterlagen, genau geprüft, abgehakt und freigegeben: So funktioniert die interne Kontrolle."
+    ],
+    "l-maintenance": [
+      "Eine echte Leistung",
+      "Ein Dienstleister erbringt tatsächlich die vereinbarte Leistung, hier die Wartung der Beleuchtung. Die Arbeit ist getan, die Rechnung ist gerechtfertigt."
+    ],
+    "l-visio": [
+      "Eine Videokonferenz",
+      "Eine berufliche Videokonferenz mit einem ausländischen Partner, in einem normalen Rahmen."
+    ],
+    "l-candidats": [
+      "Wartende Bewerber",
+      "Bewerberinnen und Bewerber warten auf ihr Vorstellungsgespräch. Die Einstellung folgt dem üblichen Ablauf."
+    ],
+    "l-accueil": [
+      "Ein neuer Kollege",
+      "Ein neuer Mitarbeiter erhält sein Willkommenspaket. Nichts Ungewöhnliches."
+    ],
+    "l-conference": [
+      "Ein Vortrag",
+      "Eine Fachkraft aus dem Gesundheitswesen stellt ihre Arbeit einem Publikum vor: Genau dafür ist ein wissenschaftlicher Kongress da."
+    ],
+    "l-documentation": [
+      "Wissenschaftliche Unterlagen",
+      "Ein Außendienstmitarbeiter übergibt einer Fachkraft wissenschaftliche Unterlagen: Informationen mit Bezug zum Kongressprogramm."
+    ],
+    "l-audit": [
+      "Ein Qualitätsaudit",
+      "Ein Qualitätsauditor prüft die Laborbücher und gibt sie frei."
+    ],
+    "l-photos": [
+      "Urlaubsfotos",
+      "Kollegen zeigen sich in der Pause ihre Urlaubsfotos. Es geht um keine Entscheidung."
+    ],
+    "l-copies": [
+      "Drei Kopien",
+      "Drei Kopien desselben Dokuments, für eine Besprechung vorbereitet. Mit dem Aufteilen von Ausgaben hat das nichts zu tun."
+    ],
+    "l-selection": [
+      "Eine Lieferantenauswahl",
+      "Eine Besprechung zur Lieferantenauswahl, die normal verläuft, ohne erkennbare persönliche Verbindung zum Bewerber."
+    ],
+    "l-trophee": [
+      "Ein Pokal",
+      "Eine Führungskraft überreicht einer Mitarbeiterin vor ihren Kollegen einen Pokal, um sie zu würdigen."
+    ],
+    "l-dejeuner": [
+      "Ein Arbeitsessen",
+      "Ein bescheidenes Arbeitsessen: belegte Brötchen, Wasser und Arbeitsunterlagen."
+    ],
+    "l-technicien": [
+      "Ein externer Techniker",
+      "Ein externer Techniker arbeitet tatsächlich an der Verpackungslinie, zusammen mit dem Bediener."
+    ],
+    "l-kiosque": [
+      "Eine Kaffeepause",
+      "Kollegen unterhalten sich bei einem Kaffee. Ein ganz gewöhnliches Gespräch."
+    ],
+    "l-depart": [
+      "Ein Abschied",
+      "Ein gemeinsames Geschenk für eine Kollegin, die in den Ruhestand geht: eine freundliche Geste unter Kollegen."
+    ],
+    "l-garde": [
+      "Kontrolle an der Pforte",
+      "Ein Fahrer lässt seine Frachtpapiere prüfen und abstempeln: das normale Verfahren."
+    ],
+    "l-livraison": [
+      "Eine Lieferung",
+      "Ein Zusteller übergibt ein Paket gegen Unterschrift: das normale Annahmeverfahren."
+    ]
   },
   "fun": {
     "h-vent": "Ein Blatt Papier, vom Wind davongetragen.",
