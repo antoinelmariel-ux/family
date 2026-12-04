@@ -484,3 +484,202 @@ def corrupter(disguise, arms="down", expr="sly", badge="#e07a2a", **kw):
     p.update(DISGUISES[disguise])
     p.update(kw)
     return Person(9000 + list(DISGUISES).index(disguise), **p)
+
+
+# ==========================================================================================
+# LIGNES 2 ET 3 : bas des bâtiments, sol extérieur (repère global, raccords automatiques)
+# ==========================================================================================
+N0_Y = N1_Y + 576              # plancher de l'étage N0 (ligne 2)
+G_Y = N0_Y + 576               # plancher du rez-de-chaussée = sol extérieur au droit des façades (Z = 0)
+EXT = Room(0, G_Y, 0)          # sol extérieur : X = x écran à Z = 0 ; Z < 0 vers le spectateur
+Z_WALK = (0, -90)              # trottoir le long des bâtiments
+Z_PROM = (-760, -900)          # allée principale, à cheval sur les lignes 2 et 3
+Z_ROAD = (-2700, -3000)        # route de service, en bas du master
+GRASS, STONE, ASPHALT = "#a9c47f", "#e2d6bf", "#6b6b70"
+
+
+def zy(Z):
+    """Ordonnée écran d'une profondeur Z du sol extérieur."""
+    return G_Y - DY * Z
+
+
+def _hill(x):
+    return 2110 - 38 * math.sin(x / 700) - 22 * math.sin(x / 290 + 1)
+
+
+def landscape(x0, x1):
+    """Arrière-plan de la ligne 2 (entre les bâtiments) : ciel, collines, rideau d'arbres, prairie.
+    Fonction pure du x global : deux blocs voisins dessinent la même chose de part et d'autre de la couture."""
+    o = rect(x0, BH, x1 - x0, G_Y - BH, "#d6e6e0", sw=0)
+    xs = list(range(int(x0) - 40, int(x1) + 60, 20))
+    o += path("M" + " L".join(f"{x},{_hill(x):.1f}" for x in xs) + f" L{xs[-1]},{G_Y} L{xs[0]},{G_Y} Z", "#b9cfa8", sw=1.6)
+    for gx in range(90 * (int(x0) // 90 - 3), int(x1) + 270, 90):
+        rr = random.Random(gx * 31 + 7)
+        cx = gx + rr.uniform(-20, 20)
+        o += circle(cx, _hill(cx) + 4, rr.uniform(24, 40), rr.choice(["#8fae7f", "#7fa868", "#9cbb88"]), sw=1.4)
+    o += rect(x0, 2200, x1 - x0, G_Y - 2200, GRASS, sw=0) + line(x0, 2200, x1, 2200, stroke="#8fae6a", sw=1.2)
+    return o
+
+
+def _band(x0, x1, za, zb, fill, sw=1.6):
+    return rect(x0, zy(za), x1 - x0, zy(zb) - zy(za), fill, sw=0) + line(x0, zy(za), x1, zy(za), sw=sw) + line(x0, zy(zb), x1, zy(zb), sw=sw)
+
+
+def exterior(x0, x1, y0, y1):
+    """Sol extérieur devant les bâtiments, entre les ordonnées y0 et y1 (fonction pure du repère global)."""
+    y0 = max(y0, G_Y)
+    o = rect(x0, y0, x1 - x0, y1 - y0, GRASS, sw=0)
+    # touffes d'herbe sur une grille globale
+    for cx in range(60 * (int(x0) // 60) - 60, int(x1) + 60, 60):
+        for cy in range(40 * (int(y0) // 40), int(y1) + 40, 40):
+            rr = random.Random(cx * 7919 + cy * 104729)
+            if rr.random() < 0.5:
+                tx, ty = cx + rr.uniform(0, 50), cy + rr.uniform(0, 30)
+                o += path(f"M{tx-4:.1f},{ty:.1f} l3,-7 l2,6 l3,-8 l2,9", stroke="#86a862", sw=1.1)
+    # trottoir le long des façades
+    o += _band(x0, x1, *Z_WALK, "#d8cbb4")
+    for X in range(80 * (int(x0) // 80) - 80, int(x1) + 160, 80):
+        o += line(*EXT.p(X, Z_WALK[0]), *EXT.p(X, Z_WALK[1]), stroke="#b9ab92", sw=1)
+    # allée principale
+    o += _band(x0, x1, *Z_PROM, STONE)
+    for X in range(120 * (int(x0) // 120) - 240, int(x1) + 360, 120):
+        o += line(*EXT.p(X, Z_PROM[0]), *EXT.p(X, Z_PROM[1]), stroke="#c9bca3", sw=1.1)
+    o += line(x0, zy((Z_PROM[0] + Z_PROM[1]) / 2), x1, zy((Z_PROM[0] + Z_PROM[1]) / 2), stroke="#c9bca3", sw=1.1)
+    # route de service, bas-côté et clôture
+    if y1 > zy(Z_ROAD[0]):
+        o += _band(x0, x1, *Z_ROAD, ASPHALT, sw=2)
+        ym = zy((Z_ROAD[0] + Z_ROAD[1]) / 2)
+        for X in range(160 * (int(x0) // 160) - 160, int(x1) + 160, 160):
+            o += line(X, ym, X + 80, ym, stroke="#f4f1ea", sw=3)
+        for Z in (Z_ROAD[0] - 12, Z_ROAD[1] + 12):
+            o += line(x0, zy(Z), x1, zy(Z), stroke="#f4f1ea", sw=2)
+        yf = zy(Z_ROAD[1] - 140)
+        for X in range(120 * (int(x0) // 120) - 120, int(x1) + 120, 120):
+            o += line(X, yf, X, yf - 60, stroke="#7a6a55", sw=3)
+        o += line(x0, yf - 50, x1, yf - 50, stroke="#7a6a55", sw=2.2) + line(x0, yf - 22, x1, yf - 22, stroke="#7a6a55", sw=2.2)
+    return o
+
+
+def lower_slabs(x_from, x_to):
+    """Ligne 2 : fin de la dalle sous l'étage N1 (commencée dans la ligne 1), dalle N0, seuil du rez-de-chaussée."""
+    g = rect(x_from, BH - 22, x_to - x_from, 30, "#cdbfa8", sw=2.2)
+    for y in (N0_Y,):
+        g += rect(x_from, y, x_to - x_from, 36, "#cdbfa8", sw=2.2) + rect(x_from, y, x_to - x_from, 36, "url(#hatch)", sw=0)
+    g += rect(x_from, G_Y, x_to - x_from, 22, "#cdbfa8", sw=2.2) + rect(x_from, G_Y, x_to - x_from, 22, "url(#hatch)", sw=0)
+    return g
+
+
+def lower_gable(x):
+    return wall_section(x, BH - 22, G_Y + 22, 45)
+
+
+def lower_facade(gb, col="#e2cfae", glass="#bcd6d9"):
+    """Face extérieure d'un pignon est (vue en biais), de la ligne 1 jusqu'au sol, avec ses fenêtres."""
+    o = poly([(gb, BH - 30), (gb + 100, BH - 30), (gb + 100, G_Y - 240), (gb, G_Y)], col, sw=2.2)
+    for oy in (N0_Y, G_Y):
+        for z0, z1 in ((60, 170), (230, 340)):
+            P = [(gb + DX * z0, oy - DY * z0 - 150), (gb + DX * z1, oy - DY * z1 - 150),
+                 (gb + DX * z1, oy - DY * z1 - 380), (gb + DX * z0, oy - DY * z0 - 380)]
+            o += poly(P, glass, sw=2) + line((P[0][0] + P[1][0]) / 2, (P[0][1] + P[1][1]) / 2, (P[2][0] + P[3][0]) / 2, (P[2][1] + P[3][1]) / 2, sw=1.6)
+        o += line(gb, oy + 18, gb + 100, oy + 18 - 240, stroke="#b8a586", sw=3)
+    return o
+
+
+def put_ext(person, X, Z, facing=1, extra=None, s=S):
+    """Personnage sur le sol extérieur : renvoie (clé de profondeur, svg)."""
+    x, y = EXT.p(X, Z)
+    svg = person.render(x, y, facing, s)
+    if extra:
+        svg += extra(person.screen_hands, x, y)
+    return svg
+
+
+def bench_ext(X, Z, w=120, col="#a77b52"):
+    """Banc de jardin (assise + dossier), vu de face."""
+    x, y = EXT.p(X, Z)
+    return (rect(x - w / 2, y - 44, w, 8, col, sw=1.6) + rect(x - w / 2, y - 76, w, 18, col, sw=1.6)
+            + line(x - w / 2 + 8, y - 36, x - w / 2 + 8, y, sw=2.4) + line(x + w / 2 - 8, y - 36, x + w / 2 - 8, y, sw=2.4))
+
+
+def street_lamp(X, Z):
+    x, y = EXT.p(X, Z)
+    return (line(x, y, x, y - 230, stroke="#4a4a52", sw=4) + path(f"M{x},{y-230} q0,-20 24,-20", stroke="#4a4a52", sw=3)
+            + path(f"M{x+12},{y-246} L{x+36},{y-246} L{x+30},{y-234} L{x+18},{y-234} Z", "#e9c46a", sw=1.4))
+
+
+def shrub(X, Z, r=26, seed=0):
+    rr = random.Random(seed)
+    x, y = EXT.p(X, Z)
+    return "".join(circle(x + rr.uniform(-r * 0.6, r * 0.6), y - r * 0.6 - rr.uniform(0, r * 0.5), r * rr.uniform(0.5, 0.75),
+                          rr.choice(["#6f9a5a", "#5f8a4a", "#7fa868"]), sw=1.4) for _ in range(5))
+
+
+# Objet de raccord blocs 06 | 10 : parvis dallé devant le hall d'accueil (de la façade à l'allée principale)
+PARVIS_X = (2980, 4640)        # X du sol extérieur (x écran à Z = 0)
+
+
+def parvis():
+    x0, x1 = PARVIS_X
+    za, zb = Z_WALK[1], Z_PROM[0]
+    o = poly([EXT.p(x0, za), EXT.p(x1, za), EXT.p(x1, zb), EXT.p(x0, zb)], "#e6dcc8", sw=1.8)
+    for X in range(x0 + 80, x1, 80):
+        o += line(*EXT.p(X, za), *EXT.p(X, zb), stroke="#cdbf9e", sw=1)
+    for Z in range(za - 60, zb, -60):
+        o += line(*EXT.p(x0, Z), *EXT.p(x1, Z), stroke="#cdbf9e", sw=1)
+    return o
+
+
+# Personnage récurrent des gags (cherche son badge) : béret, écharpe orange, cheveux roux
+REC = dict(hair="afro", hair_color=HAIR["roux"], skin=SKIN[1], top="#d9a032", bottom="#2f6b6b", scarf="#e2552b", hat="beret")
+
+
+def recurrent(**kw):
+    return Person(24, **dict(REC, **kw))
+
+
+# Passants de l'allée principale : l'allée (y 3090–3174) est dans la ligne 3, mais les personnages et les
+# réverbères montent dans la ligne 2. Objets de raccord : les blocs des deux lignes appellent promenade_life(),
+# qui dessine tout ce qui touche leur emprise (fonction pure du repère global).
+PROM_WALKERS = [   # (X, Z, graine, sens, options)
+    (600, -830, 910, 1, dict(walk=1, outfit="tshirt", arms="down", expr="smile", badge=None, top="#e07a2a")),
+    (1700, -860, 911, -1, dict(walk=1, arms="phone", expr="talk")),
+    (2350, -800, 912, 1, dict(walk=1, arms="carry", expr="neutral")),
+    (3400, -840, 913, -1, dict(walk=1, arms="hold_doc", expr="smile")),
+    (4300, -820, 914, 1, dict(walk=1, outfit="tshirt", arms="down", expr="laugh", top="#4f8a5a", badge=None)),
+    (5600, -850, 915, -1, dict(walk=1, arms="down", expr="neutral", stetho=True, badge="#4f8a5a")),
+    (6500, -830, 916, 1, dict(walk=1, arms="phone", expr="talk", badge="#e07a2a")),
+    (7600, -860, 917, -1, dict(walk=1, arms="carry", expr="smile")),
+    (8700, -820, 918, 1, dict(walk=1, arms="down", expr="neutral", vest=True, top="#e9b23a", hat="cap", badge=None)),
+    (9800, -850, 919, -1, dict(walk=1, arms="hold_doc", expr="talk")),
+]
+
+
+def promenade_life(E, x0, x1):
+    """Réverbères (grille de 650) et passants de l'allée principale qui touchent [x0, x1]."""
+    for X in range(500, 10400 + 650, 650):
+        x = X + DX * Z_PROM[1]
+        if x0 - 80 <= x <= x1 + 80:
+            E.add(Z_PROM[1] - 10, street_lamp(X, Z_PROM[1] - 10))
+    for X, Z, seed, fc, kw in PROM_WALKERS:
+        x = X + DX * Z
+        if x0 - 100 <= x <= x1 + 100:
+            p = rand_person(seed, **kw)
+            extra = None
+            if kw.get("arms") == "phone":
+                extra = lambda hds, x, y: rect(hds["R"][0] - 4, hds["R"][1] - 10, 8, 14, "#2e2e36", sw=1, rx=1.5)
+            elif kw.get("arms") == "hold_doc":
+                extra = lambda hds, x, y: doc(hds["R"][0] - 8, hds["R"][1] - 18, 20, 26)
+            elif kw.get("arms") == "carry":
+                extra = lambda hds, x, y: briefcase((hds["L"][0] + hds["R"][0]) / 2 - 14, hds["R"][1] - 4)
+            E.add(Z, put_ext(p, X, Z, fc, extra=extra))
+
+
+def road_trees(x0, x1, skip=()):
+    """Alignement d'arbres le long de la route de service, côté campus (grille globale)."""
+    o = ""
+    for X in range(200, 10400 + 400, 400):
+        rr = random.Random(X)
+        x = X + DX * (Z_ROAD[0] + 90)
+        if x0 - 200 <= x <= x1 + 200 and not any(a <= x <= b for a, b in skip):
+            o += tree(x, zy(Z_ROAD[0] + 90), rr.uniform(240, 300), X)
+    return o

@@ -1,0 +1,48 @@
+{
+  "bloc": "10",
+  "titre": "Jardins : fontaine, bancs, pelouses",
+  "colonne": 1,
+  "ligne": 2,
+  "emprise": [
+    2600,
+    3080,
+    2600,
+    1540
+  ],
+  "repere": "global (master)",
+  "zones": {
+    "r-recurrent-6": {
+      "type": "recurrent",
+      "label": "Le personnage récurrent retrouve enfin son badge, dans le bec d'un canard",
+      "bloc": "10",
+      "bbox": [
+        3990,
+        3340,
+        250,
+        312
+      ]
+    },
+    "h-jardinier": {
+      "type": "humour",
+      "label": "Un jardinier taille une haie en forme de molécule",
+      "bloc": "10",
+      "bbox": [
+        2618,
+        3414,
+        320,
+        244
+      ]
+    },
+    "l-depart": {
+      "type": "leurre",
+      "label": "Pot de départ : un cadeau collectif pour une collègue",
+      "bloc": "10",
+      "bbox": [
+        3020,
+        3510,
+        470,
+        340
+      ]
+    }
+  }
+}

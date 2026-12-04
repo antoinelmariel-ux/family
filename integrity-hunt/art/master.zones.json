@@ -1,7 +1,7 @@
 {
   "taille": [
     10400,
-    1540
+    4620
   ],
   "repere": "global (master)",
   "zones": {
@@ -359,13 +359,13 @@
     },
     "l-dejeuner": {
       "type": "leurre",
-      "label": "Déjeuner entre collègues",
-      "bloc": "04",
+      "label": "Un déjeuner de travail modeste",
+      "bloc": "07",
       "bbox": [
-        9725,
-        540,
-        235,
-        318
+        6162,
+        1690,
+        180,
+        278
       ]
     },
     "r-recurrent-4": {
@@ -399,6 +399,303 @@
         1156,
         238,
         260
+      ]
+    },
+    "s05": {
+      "type": "risque",
+      "label": "Le conflit d'intérêts",
+      "bloc": "05",
+      "bbox": [
+        1070,
+        1628,
+        295,
+        334
+      ]
+    },
+    "l-photos": {
+      "type": "leurre",
+      "label": "Des collègues se montrent leurs photos de vacances",
+      "bloc": "05",
+      "bbox": [
+        1665,
+        1592,
+        222,
+        292
+      ]
+    },
+    "h-visio": {
+      "type": "humour",
+      "label": "Un chat s'installe devant la caméra pendant une visio",
+      "bloc": "05",
+      "bbox": [
+        1942,
+        1768,
+        195,
+        236
+      ]
+    },
+    "s09": {
+      "type": "risque",
+      "label": "Le contournement des contrôles",
+      "bloc": "05",
+      "bbox": [
+        1005,
+        2154,
+        352,
+        402
+      ]
+    },
+    "l-copies": {
+      "type": "leurre",
+      "label": "Trois copies d'un même document pour une réunion",
+      "bloc": "05",
+      "bbox": [
+        1625,
+        2178,
+        225,
+        276
+      ]
+    },
+    "h-plante": {
+      "type": "humour",
+      "label": "Il arrose une plante… peinte sur une affiche",
+      "bloc": "05",
+      "bbox": [
+        2105,
+        2134,
+        148,
+        314
+      ]
+    },
+    "l-selection": {
+      "type": "leurre",
+      "label": "Une réunion normale de sélection des fournisseurs",
+      "bloc": "06",
+      "bbox": [
+        2930,
+        1628,
+        645,
+        334
+      ]
+    },
+    "h-postit": {
+      "type": "humour",
+      "label": "Un écran couvert de notes repositionnables",
+      "bloc": "06",
+      "bbox": [
+        3745,
+        1742,
+        195,
+        256
+      ]
+    },
+    "h-colis": {
+      "type": "humour",
+      "label": "Un livreur derrière une pile de colis plus haute que lui",
+      "bloc": "06",
+      "bbox": [
+        3192,
+        2272,
+        155,
+        332
+      ]
+    },
+    "s07": {
+      "type": "risque",
+      "label": "Le don intéressé",
+      "bloc": "06",
+      "bbox": [
+        3755,
+        2264,
+        360,
+        274
+      ]
+    },
+    "l-trophee": {
+      "type": "leurre",
+      "label": "Un manager remet un trophée à une collaboratrice",
+      "bloc": "06",
+      "bbox": [
+        4272,
+        2184,
+        330,
+        288
+      ]
+    },
+    "r-recurrent-5": {
+      "type": "recurrent",
+      "label": "Le personnage récurrent cherche son badge sous une table",
+      "bloc": "07",
+      "bbox": [
+        6852,
+        1792,
+        230,
+        224
+      ]
+    },
+    "h-desserts": {
+      "type": "humour",
+      "label": "Cinq desserts sur un seul plateau",
+      "bloc": "07",
+      "bbox": [
+        6415,
+        2332,
+        135,
+        242
+      ]
+    },
+    "h-pigeon": {
+      "type": "humour",
+      "label": "Un pigeon chipe une frite",
+      "bloc": "07",
+      "bbox": [
+        6150,
+        2730,
+        200,
+        250
+      ]
+    },
+    "h-pizza": {
+      "type": "humour",
+      "label": "Une boîte à pizza parmi les boîtes de médicaments",
+      "bloc": "08",
+      "bbox": [
+        9082,
+        1773,
+        130,
+        80
+      ]
+    },
+    "l-technicien": {
+      "type": "leurre",
+      "label": "Un technicien externe intervient sur la ligne",
+      "bloc": "08",
+      "bbox": [
+        8288,
+        1648,
+        220,
+        308
+      ]
+    },
+    "h-velo": {
+      "type": "humour",
+      "label": "Il ne reste que la roue, toujours attachée",
+      "bloc": "09",
+      "bbox": [
+        751,
+        3102,
+        190,
+        290
+      ]
+    },
+    "l-kiosque": {
+      "type": "leurre",
+      "label": "Des collègues discutent au kiosque à café",
+      "bloc": "09",
+      "bbox": [
+        1150,
+        3120,
+        650,
+        388
+      ]
+    },
+    "s10": {
+      "type": "risque",
+      "label": "Le silence",
+      "bloc": "09",
+      "bbox": [
+        1190,
+        3514,
+        590,
+        388
+      ]
+    },
+    "r-recurrent-6": {
+      "type": "recurrent",
+      "label": "Le personnage récurrent retrouve enfin son badge, dans le bec d'un canard",
+      "bloc": "10",
+      "bbox": [
+        3990,
+        3340,
+        250,
+        312
+      ]
+    },
+    "h-jardinier": {
+      "type": "humour",
+      "label": "Un jardinier taille une haie en forme de molécule",
+      "bloc": "10",
+      "bbox": [
+        2618,
+        3414,
+        320,
+        244
+      ]
+    },
+    "l-depart": {
+      "type": "leurre",
+      "label": "Pot de départ : un cadeau collectif pour une collègue",
+      "bloc": "10",
+      "bbox": [
+        3020,
+        3510,
+        470,
+        340
+      ]
+    },
+    "s03": {
+      "type": "risque",
+      "label": "Le paiement de facilitation",
+      "bloc": "11",
+      "bbox": [
+        5975,
+        3452,
+        430,
+        283
+      ]
+    },
+    "h-fleches": {
+      "type": "humour",
+      "label": "Un carton dont les flèches « haut » sont à l'envers",
+      "bloc": "11",
+      "bbox": [
+        5665,
+        3634,
+        250,
+        275
+      ]
+    },
+    "l-garde": {
+      "type": "leurre",
+      "label": "Un chauffeur fait contrôler et tamponner ses documents",
+      "bloc": "11",
+      "bbox": [
+        6585,
+        3826,
+        380,
+        311
+      ]
+    },
+    "h-palette": {
+      "type": "humour",
+      "label": "Un minuscule colis sur une énorme palette",
+      "bloc": "12",
+      "bbox": [
+        9272,
+        3574,
+        370,
+        240
+      ]
+    },
+    "l-livraison": {
+      "type": "leurre",
+      "label": "Un livreur remet un colis contre signature",
+      "bloc": "12",
+      "bbox": [
+        8240,
+        3704,
+        430,
+        270
       ]
     }
   }

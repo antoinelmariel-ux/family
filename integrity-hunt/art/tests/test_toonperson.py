@@ -154,7 +154,10 @@ def test_le_nez_passe_devant_le_verre_du_fond(i, kw):
         assert hidden > 30, "cas de base : le nez devrait recouvrir une partie du verre du fond"
 
 
-BLOCKS = {"01": "bloc01_admin.py", "02": "bloc02_admin_est.py", "03": "bloc03_congres.py", "04": "bloc04_labo.py"}
+BLOCKS = {"01": "bloc01_admin.py", "02": "bloc02_admin_est.py", "03": "bloc03_congres.py", "04": "bloc04_labo.py",
+          "05": "bloc05_admin_bas.py", "06": "bloc06_admin_hall.py", "07": "bloc07_restaurant.py", "08": "bloc08_production.py",
+          "09": "bloc09_allees.py", "10": "bloc10_jardins.py", "11": "bloc11_quai.py", "12": "bloc12_entrepot.py"}
+MIN_TOONS = {"01": 40, "02": 40, "03": 40, "04": 40}     # lignes 2 et 3 : blocs plus aérés (cf. README, densité)
 
 
 @pytest.fixture(scope="module", params=sorted(BLOCKS))
@@ -169,6 +172,6 @@ def test_bloc_nouveau_generateur_et_decor_net(bloc):
     n, svg = bloc
     root = ET.fromstring(svg)
     toons = [e for e in root.iter() if e.get("class") == "toon"]
-    assert len(toons) >= 40, f"bloc {n} : seulement {len(toons)} personnages du nouveau générateur"
+    assert len(toons) >= MIN_TOONS.get(n, 15), f"bloc {n} : seulement {len(toons)} personnages du nouveau générateur"
     assert 'filter="url(#ink)"' not in svg, f"bloc {n} : il reste du trait tremblé"
     assert "<!--toon-->" in svg

@@ -1,0 +1,37 @@
+{
+  "bloc": "12",
+  "titre": "Entrepôt : rayonnages, chariots élévateurs, expédition",
+  "colonne": 3,
+  "ligne": 2,
+  "emprise": [
+    7800,
+    3080,
+    2600,
+    1540
+  ],
+  "repere": "global (master)",
+  "zones": {
+    "h-palette": {
+      "type": "humour",
+      "label": "Un minuscule colis sur une énorme palette",
+      "bloc": "12",
+      "bbox": [
+        9272,
+        3574,
+        370,
+        240
+      ]
+    },
+    "l-livraison": {
+      "type": "leurre",
+      "label": "Un livreur remet un colis contre signature",
+      "bloc": "12",
+      "bbox": [
+        8240,
+        3704,
+        430,
+        270
+      ]
+    }
+  }
+}

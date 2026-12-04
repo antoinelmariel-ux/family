@@ -1,0 +1,81 @@
+{
+  "bloc": "05",
+  "titre": "Bâtiment administratif ouest, bas : salles de réunion, bureaux administratifs",
+  "colonne": 0,
+  "ligne": 1,
+  "emprise": [
+    0,
+    1540,
+    2600,
+    1540
+  ],
+  "repere": "global (master)",
+  "zones": {
+    "s05": {
+      "type": "risque",
+      "label": "Le conflit d'intérêts",
+      "bloc": "05",
+      "bbox": [
+        1070,
+        1628,
+        295,
+        334
+      ]
+    },
+    "l-photos": {
+      "type": "leurre",
+      "label": "Des collègues se montrent leurs photos de vacances",
+      "bloc": "05",
+      "bbox": [
+        1665,
+        1592,
+        222,
+        292
+      ]
+    },
+    "h-visio": {
+      "type": "humour",
+      "label": "Un chat s'installe devant la caméra pendant une visio",
+      "bloc": "05",
+      "bbox": [
+        1942,
+        1768,
+        195,
+        236
+      ]
+    },
+    "s09": {
+      "type": "risque",
+      "label": "Le contournement des contrôles",
+      "bloc": "05",
+      "bbox": [
+        1005,
+        2154,
+        352,
+        402
+      ]
+    },
+    "l-copies": {
+      "type": "leurre",
+      "label": "Trois copies d'un même document pour une réunion",
+      "bloc": "05",
+      "bbox": [
+        1625,
+        2178,
+        225,
+        276
+      ]
+    },
+    "h-plante": {
+      "type": "humour",
+      "label": "Il arrose une plante… peinte sur une affiche",
+      "bloc": "05",
+      "bbox": [
+        2105,
+        2134,
+        148,
+        314
+      ]
+    }
+  }
+}

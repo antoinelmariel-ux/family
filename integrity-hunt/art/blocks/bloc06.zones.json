@@ -1,0 +1,70 @@
+{
+  "bloc": "06",
+  "titre": "Bâtiment administratif est, bas : sélection des fournisseurs, hall d'accueil",
+  "colonne": 1,
+  "ligne": 1,
+  "emprise": [
+    2600,
+    1540,
+    2600,
+    1540
+  ],
+  "repere": "global (master)",
+  "zones": {
+    "l-selection": {
+      "type": "leurre",
+      "label": "Une réunion normale de sélection des fournisseurs",
+      "bloc": "06",
+      "bbox": [
+        2930,
+        1628,
+        645,
+        334
+      ]
+    },
+    "h-postit": {
+      "type": "humour",
+      "label": "Un écran couvert de notes repositionnables",
+      "bloc": "06",
+      "bbox": [
+        3745,
+        1742,
+        195,
+        256
+      ]
+    },
+    "h-colis": {
+      "type": "humour",
+      "label": "Un livreur derrière une pile de colis plus haute que lui",
+      "bloc": "06",
+      "bbox": [
+        3192,
+        2272,
+        155,
+        332
+      ]
+    },
+    "s07": {
+      "type": "risque",
+      "label": "Le don intéressé",
+      "bloc": "06",
+      "bbox": [
+        3755,
+        2264,
+        360,
+        274
+      ]
+    },
+    "l-trophee": {
+      "type": "leurre",
+      "label": "Un manager remet un trophée à une collaboratrice",
+      "bloc": "06",
+      "bbox": [
+        4272,
+        2184,
+        330,
+        288
+      ]
+    }
+  }
+}
