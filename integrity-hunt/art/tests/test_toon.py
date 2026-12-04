@@ -122,6 +122,78 @@ def test_ids_uniques_et_references_resolues():
     assert not missing, f"références introuvables : {sorted(missing)[:5]}"
 
 
+# --- jonctions des traits ------------------------------------------------------------------
+from lines import Lines
+
+_LINES = {}
+
+
+def lines_of(name, expr, part):
+    """Analyse des traits (rendu ×8 : 8 pixels par unité), mise en cache par personnage."""
+    key = (name, expr, part)
+    if key not in _LINES:
+        cv, body = build(name, expr, part, prefix="j")
+        vb, w, h = ("-10 90 150 260", 150, 260) if part == "full" else ("-5 -5 110 125", 110, 125)
+        svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}" width="{w * 4}" height="{h * 4}">'
+               f'<defs>{"".join(cv.defs)}</defs><rect class="bg" x="-50" y="-50" width="400" height="500" fill="rgb{BG}"/>{body}</svg>')
+        L = Lines(svg, f"traits_{name}_{expr}_{part}", 4, 2)
+        L.origin = (-10, 90) if part == "full" else (-5, -5)
+        _LINES[key] = L
+    return _LINES[key]
+
+
+JCASES = [(n, e, "head") for n, e in CASES] + [(n, CHARACTERS[n]["exprs"][0], "full") for n in CHARACTERS]
+
+
+def _at(L, x, y):
+    return f"({x / L.u + L.origin[0]:.1f}, {y / L.u + L.origin[1]:.1f})"
+
+
+@pytest.mark.parametrize("name,expr,part", JCASES)
+def test_contours_fermes(name, expr, part):
+    """Un aplat ne touche jamais le fond sans trait entre les deux (contour ouvert, trou entre deux pièces)."""
+    L = lines_of(name, expr, part)
+    bad = [(n, x, y) for n, x, y in L.open_contours()
+           if not (part == "head" and y / L.u + L.origin[1] > 104)]     # tête seule : le bas du cou est coupé
+    assert not bad, f"{name}/{expr}/{part} : contour ouvert en " + ", ".join(f"{_at(L, x, y)} sur {n:.1f}" for n, x, y in bad)
+
+
+@pytest.mark.parametrize("name,expr,part", JCASES)
+def test_aucun_trait_ne_sort_du_dessin(name, expr, part):
+    """Pas de pointe, de crochet ni de bavure de trait dans le vide."""
+    L = lines_of(name, expr, part)
+    bad = L.overshoots()
+    assert not bad, f"{name}/{expr}/{part} : trait qui sort du dessin en " + ", ".join(_at(L, x, y) for _, x, y in bad)
+
+
+@pytest.mark.parametrize("name,expr,part", JCASES)
+def test_raccords_nets(name, expr, part):
+    """Un trait qui finit près d’un autre doit le toucher : pas d’écart visible (0,25 à 1,5 unité entre les encres)."""
+    L = lines_of(name, expr, part)
+    bad = L.near_misses()
+    assert not bad, f"{name}/{expr}/{part} : raccord raté en " + ", ".join(f"{_at(L, x, y)} (écart {g:.2f})" for g, x, y in bad)
+
+
+@pytest.mark.parametrize("name,expr,part", JCASES)
+def test_ni_bout_qui_depasse_ni_crochet(name, expr, part):
+    """Un trait s'arrête sur celui qu'il rejoint (pas de petit bout au-delà) ; un contour ne finit pas
+    par un petit retour vers l'intérieur qui ne s'appuie sur rien."""
+    L = lines_of(name, expr, part)
+    bad = L.tails()
+    assert not bad, f"{name}/{expr}/{part} : " + ", ".join(f"{k} en {_at(L, x, y)} ({v:.1f})" for k, v, x, y in bad)
+
+
+@pytest.mark.parametrize("name", CHARACTERS)
+def test_jonctions_construites(name):
+    """Les jonctions calculées (épaule, emmanchure, oreille → cou, branche de lunettes) tombent bien
+    sur le trait visé."""
+    for part in ("head", "full"):
+        cv, _ = build(name, CHARACTERS[name]["exprs"][0], part)
+        for label, p, Q in cv.meta.get("joins", []):
+            d = min(dist_to_poly(p, [a, b]) for a, b in zip(Q, Q[1:]))
+            assert d < 0.05, f"{name} : {label} tombe à {d:.2f} du trait visé"
+
+
 # --- rendu -----------------------------------------------------------------------------------
 @pytest.mark.parametrize("name,expr", CASES)
 def test_aucun_morceau_ne_flotte(name, expr):
