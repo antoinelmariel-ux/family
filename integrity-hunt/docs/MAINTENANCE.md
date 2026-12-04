@@ -28,6 +28,14 @@ Les marqueurs entre accolades (`{n}`, `{area}`) doivent rester tels quels : ils 
 
 **Espagnol du Mexique** : `content/es-MX.json` ne contient que ce qui diffère de `es.json` (vocabulaire). Une clé absente est reprise de `es.json`. Pour une liste (`ui.rules`), il faut recopier la liste entière.
 
+## Faire relire les textes des situations
+
+```
+python3 tools/export_textes.py fr      # ou en, de, es, es-MX, nl-BE
+```
+
+Produit `docs/relecture/situations-<langue>.md` et `.docx` : pour chaque situation, la scène, pourquoi c'est un risque, le bon réflexe et l'indice de la liste. Les corrections se reportent ensuite dans `content/<langue>.json` (le fichier Word n'est pas relu par le jeu), puis on relance `build.py`.
+
 ## Ajouter une référence du Code de conduite ou un contact
 
 Les fiches n'affichent plus d'emplacement « à compléter » (retiré à la demande du porteur). Pour ajouter plus tard une référence propre à chaque situation :
