@@ -1,0 +1,183 @@
+# ¿Dónde se esconde el riesgo de corrupción? — Situación de riesgo (es)
+
+Textes affichés dans la fiche de chaque situation, dans l'ordre de lecture du jeu. Le dernier point est l'indice proposé dans la liste des situations tant que la scène n'est pas trouvée.
+
+## 1/10 — El regalo del proveedor
+
+**1. La escena**
+
+En Compras, un comprador compara tres ofertas de la competencia. Un proveedor, con un cordón de visitante naranja, le tiende discretamente un paquete de regalo, sujeto a la altura de la cintura.
+
+**2. Por qué es un riesgo**
+
+Un regalo ofrecido durante un proceso de selección puede comprometer, o parecer que compromete, la independencia de la decisión.
+
+**3. El reflejo correcto**
+
+No decidas tú solo si aceptarlo: consulta las normas sobre regalos e invitaciones y, si tienes dudas, pide consejo.
+
+**Pista (Las diez situaciones)**
+
+En el departamento de Compras, en las plantas superiores del edificio de oficinas.
+
+## 2/10 — La contratación de favor
+
+**1. La escena**
+
+En Recursos Humanos, un socio comercial entrega a una responsable el currículum de un joven que se le parece mucho, mientras agita el contrato de una colaboración en curso.
+
+**2. Por qué es un riesgo**
+
+Una decisión de contratación nunca debe permitir ni recompensar la obtención o el mantenimiento de una ventaja comercial.
+
+**3. El reflejo correcto**
+
+Trata cada candidatura según el proceso de selección habitual, sin relación con la relación comercial, y comunica cualquier presión.
+
+**Pista (Las diez situaciones)**
+
+En el departamento de Recursos Humanos.
+
+## 3/10 — El pago de facilitación
+
+**1. La escena**
+
+En el muelle de carga, un paquete está retenido, marcado con un sello de aduanas. Un transitario tiende la mano, con el sello preparado; un empleado saca a medias un fajo de billetes de un sobre.
+
+**2. Por qué es un riesgo**
+
+Entregar una ventaja indebida para acelerar un trámite administrativo constituye un pago de facilitación prohibido.
+
+**3. El reflejo correcto**
+
+No pagues nada fuera de las tasas oficiales y justificadas. Si te lo piden, niégate y comunícalo.
+
+**Pista (Las diez situaciones)**
+
+En el muelle de carga, cerca de un paquete retenido.
+
+## 4/10 — La invitación inapropiada
+
+**1. La escena**
+
+Junto a un estand del congreso científico, un delegado le pasa a un profesional sanitario dos entradas, para un partido y para la ópera, sin ninguna relación con el programa.
+
+**2. Por qué es un riesgo**
+
+Las ventajas e invitaciones ofrecidas a los profesionales sanitarios están estrictamente reguladas y nunca deben tener como fin influir en sus decisiones.
+
+**3. El reflejo correcto**
+
+Ofrece a un profesional sanitario solo lo que permiten las normas, en relación con el programa científico. Si tienes dudas, pide consejo.
+
+**Pista (Las diez situaciones)**
+
+En el congreso científico, en la zona de estands.
+
+## 5/10 — El conflicto de intereses
+
+**1. La escena**
+
+En una sala de reuniones, un proveedor presenta su oferta a las personas a cargo de la licitación. Una de ellas le guiña un ojo; delante de ella, una foto de vacaciones en la que posan juntos.
+
+**2. Por qué es un riesgo**
+
+Un conflicto de intereses no es necesariamente un acto de corrupción, pero debe identificarse, declararse y gestionarse conforme a las normas internas.
+
+**3. El reflejo correcto**
+
+Declara la relación antes de la selección y apártate de la decisión.
+
+**Pista (Las diez situaciones)**
+
+En una sala de reuniones del edificio de oficinas.
+
+## 6/10 — El servicio ficticio
+
+**1. La escena**
+
+En el departamento financiero, una empleada está a punto de sellar una factura importante. El consultor presenta un informe con las páginas en blanco, y su caja de entregables está vacía.
+
+**2. Por qué es un riesgo**
+
+Un servicio ficticio o insuficientemente justificado puede, en particular, encubrir la entrega de una ventaja indebida.
+
+**3. El reflejo correcto**
+
+Antes de aprobar un pago, comprueba que el servicio se ha prestado realmente y que está documentado.
+
+**Pista (Las diez situaciones)**
+
+En el departamento financiero.
+
+## 7/10 — La donación interesada
+
+**1. La escena**
+
+En el vestíbulo de recepción de socios, el representante de una asociación sostiene un cheque gigante de apoyo; el responsable que se lo entrega le enseña al mismo tiempo una orden de compra.
+
+**2. Por qué es un riesgo**
+
+Una donación nunca debe utilizarse para obtener una decisión favorable o una contrapartida indebida.
+
+**3. El reflejo correcto**
+
+Una donación sigue su propio procedimiento de aprobación y no va acompañada de ninguna contrapartida comercial. No puede ser iniciada por el área Comercial. Si tienes dudas, pide consejo.
+
+**Pista (Las diez situaciones)**
+
+En el vestíbulo de recepción de socios.
+
+## 8/10 — El intermediario dudoso
+
+**1. La escena**
+
+En la dirección internacional, un intermediario enseña en su tableta una foto en la que estrecha la mano de un funcionario. Sobre la mesa, un documento marcado con un enorme «%».
+
+**2. Por qué es un riesgo**
+
+Recurrir a un intermediario es una situación de riesgo especialmente alto en materia de corrupción. Las señales de alerta deben evaluarse antes de cualquier colaboración.
+
+**3. El reflejo correcto**
+
+Contactos exhibidos con funcionarios públicos, comisión inusual: son señales de alerta. En todos los casos, haz evaluar a los intermediarios antes de cualquier colaboración.
+
+**Pista (Las diez situaciones)**
+
+En la dirección internacional.
+
+## 9/10 — La elusión de los controles
+
+**1. La escena**
+
+En las oficinas, tres solicitudes de compra idénticas de 19 000 €, justo por debajo del umbral de 20 000 € colgado en la pared. Un vendedor corta un pedido con unas tijeras.
+
+**2. Por qué es un riesgo**
+
+Los controles internos ayudan a prevenir y detectar los riesgos de corrupción. Eludirlos de forma deliberada es una señal de alerta.
+
+**3. El reflejo correcto**
+
+Nunca fracciones un gasto para evitar un nivel de aprobación: preséntalo completo, al nivel que corresponde.
+
+**Pista (Las diez situaciones)**
+
+En las oficinas de la planta baja.
+
+## 10/10 — El silencio
+
+**1. La escena**
+
+En los paseos, detrás de un seto, un hombre con gabardina entrega un sobre a un empleado. Una testigo lo ha visto todo; su compañero le hace un gesto para que se calle.
+
+**2. Por qué es un riesgo**
+
+No hace falta tener todas las respuestas ni llevar a cabo una investigación para pedir consejo o comunicar de buena fe una situación preocupante.
+
+**3. El reflejo correcto**
+
+No te guardes una situación preocupante: pide consejo o utiliza el canal de denuncias.
+
+**Pista (Las diez situaciones)**
+
+En los paseos del campus, en el exterior.

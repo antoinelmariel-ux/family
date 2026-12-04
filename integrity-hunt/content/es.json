@@ -105,14 +105,14 @@
     "s02": {
       "title": "La contratación de favor",
       "scene": "En Recursos Humanos, un socio comercial entrega a una responsable el currículum de un joven que se le parece mucho, mientras agita el contrato de una colaboración en curso.",
-      "why": "Una decisión de contratación nunca debe constituir una contrapartida indebida para obtener o mantener una ventaja comercial.",
+      "why": "Una decisión de contratación nunca debe permitir ni recompensar la obtención o el mantenimiento de una ventaja comercial.",
       "reflex": "Trata cada candidatura según el proceso de selección habitual, sin relación con la relación comercial, y comunica cualquier presión.",
       "hint": "En el departamento de Recursos Humanos."
     },
     "s03": {
       "title": "El pago de facilitación",
       "scene": "En el muelle de carga, un paquete está retenido, marcado con un sello de aduanas. Un transitario tiende la mano, con el sello preparado; un empleado saca a medias un fajo de billetes de un sobre.",
-      "why": "Entregar una ventaja indebida para acelerar un trámite administrativo puede constituir un pago de facilitación prohibido.",
+      "why": "Entregar una ventaja indebida para acelerar un trámite administrativo constituye un pago de facilitación prohibido.",
       "reflex": "No pagues nada fuera de las tasas oficiales y justificadas. Si te lo piden, niégate y comunícalo.",
       "hint": "En el muelle de carga, cerca de un paquete retenido."
     },
@@ -125,9 +125,9 @@
     },
     "s05": {
       "title": "El conflicto de intereses",
-      "scene": "En una sala de reuniones, un proveedor candidato presenta su oferta al comité. Una miembro del comité le guiña un ojo; delante de ella, una foto de vacaciones en la que posan juntos.",
+      "scene": "En una sala de reuniones, un proveedor presenta su oferta a las personas a cargo de la licitación. Una de ellas le guiña un ojo; delante de ella, una foto de vacaciones en la que posan juntos.",
       "why": "Un conflicto de intereses no es necesariamente un acto de corrupción, pero debe identificarse, declararse y gestionarse conforme a las normas internas.",
-      "reflex": "Declara la relación antes de la selección y apártate de la decisión si las normas internas lo prevén.",
+      "reflex": "Declara la relación antes de la selección y apártate de la decisión.",
       "hint": "En una sala de reuniones del edificio de oficinas."
     },
     "s06": {
@@ -141,19 +141,19 @@
       "title": "La donación interesada",
       "scene": "En el vestíbulo de recepción de socios, el representante de una asociación sostiene un cheque gigante de apoyo; el responsable que se lo entrega le enseña al mismo tiempo una orden de compra.",
       "why": "Una donación nunca debe utilizarse para obtener una decisión favorable o una contrapartida indebida.",
-      "reflex": "Una donación sigue su propio procedimiento de aprobación y no va acompañada de ninguna contrapartida comercial. Si tienes dudas, pide consejo.",
+      "reflex": "Una donación sigue su propio procedimiento de aprobación y no va acompañada de ninguna contrapartida comercial. No puede ser iniciada por el área Comercial. Si tienes dudas, pide consejo.",
       "hint": "En el vestíbulo de recepción de socios."
     },
     "s08": {
       "title": "El intermediario dudoso",
-      "scene": "En la dirección comercial internacional, un intermediario enseña en su tableta una foto en la que estrecha la mano de un funcionario. Sobre la mesa, un documento marcado con un enorme «%».",
-      "why": "Recurrir a un intermediario no exime a la empresa de sus obligaciones anticorrupción. Las señales de alerta deben evaluarse antes de cualquier colaboración.",
-      "reflex": "Contactos exhibidos, comisión inusual: son señales de alerta. Haz evaluar al intermediario antes de cualquier colaboración.",
-      "hint": "En la dirección comercial internacional."
+      "scene": "En la dirección internacional, un intermediario enseña en su tableta una foto en la que estrecha la mano de un funcionario. Sobre la mesa, un documento marcado con un enorme «%».",
+      "why": "Recurrir a un intermediario es una situación de riesgo especialmente alto en materia de corrupción. Las señales de alerta deben evaluarse antes de cualquier colaboración.",
+      "reflex": "Contactos exhibidos con funcionarios públicos, comisión inusual: son señales de alerta. En todos los casos, haz evaluar a los intermediarios antes de cualquier colaboración.",
+      "hint": "En la dirección internacional."
     },
     "s09": {
       "title": "La elusión de los controles",
-      "scene": "En las oficinas, tres solicitudes de compra idénticas de 4900 €, justo por debajo del umbral de 5000 € colgado en la pared. Un vendedor corta un pedido con unas tijeras.",
+      "scene": "En las oficinas, tres solicitudes de compra idénticas de 19 000 €, justo por debajo del umbral de 20 000 € colgado en la pared. Un vendedor corta un pedido con unas tijeras.",
       "why": "Los controles internos ayudan a prevenir y detectar los riesgos de corrupción. Eludirlos de forma deliberada es una señal de alerta.",
       "reflex": "Nunca fracciones un gasto para evitar un nivel de aprobación: preséntalo completo, al nivel que corresponde.",
       "hint": "En las oficinas de la planta baja."

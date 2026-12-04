@@ -173,7 +173,7 @@ Chaque situation à risque a un **jumeau visuel normal** ailleurs dans l'image, 
 
 ### 4.3 Texte dans l'image et localisation
 - Aucun mot dans l'illustration. On utilise des pictogrammes (%, €, billets, stade, tampon, globe), des logos fictifs et des graphiques.
-- Les montants sont écrits sans séparateur de milliers (`4900`) pour éviter l'écart entre la notation FR et EN. Le symbole € est conservé, sauf avis contraire du LFB.
+- Les montants sont écrits sans séparateur de milliers (`19000`) pour éviter l'écart entre la notation FR et EN. Le symbole € est conservé, sauf avis contraire du LFB.
 - Toute enseigne indispensable est traitée en pictogramme. Si du texte s'avère inévitable, il passe dans un calque séparé exporté en deux versions, ce qui complexifie la production : à éviter.
 
 ### 4.3 bis Le corrupteur récurrent (décision du 3 décembre 2026)
@@ -380,6 +380,7 @@ Ce journal sera tenu dans `docs/decisions.md`.
 | 2026-12-04 | Titre « Où se cache le risque de corruption ? » ; règles réécrites (4 points) ; retrait des mentions « sans JavaScript », « version de travail », de l'avertissement sur le suspect, du bloc Code de conduite et du contact Compliance ; fiche réordonnée (la scène d'abord, numérotée 1-2-3) ; fenêtres réduites et limitées à la hauteur de l'écran | Retours du porteur |
 | 2026-12-04 | Plus de personnages aux deux bras levés : gestes `reach` et `cheer` à un seul bras, `shrug` mains ouvertes à la taille ; personnage récurrent du vestiaire (bloc 04) vu de dos, une main dans une blouse | Retour du porteur : on aurait dit des gens braqués |
 | 2026-12-04 | Un fichier HTML autonome par langue (`dist/integrity-hunt-<langue>.html`), sans choix de langue dans le jeu ; abandon de la version en plusieurs fichiers et de la page de choix de langue | Demande du porteur |
+| 2026-12-04 | Textes des situations revus par le porteur (s02, s03, s05, s07, s08, s09), reportés dans les 6 langues ; seuil de la situation 09 porté à 20000 € (demandes à 19000 €), dans les textes et dans l'illustration ; « direction commerciale internationale » devient « direction internationale » | Relecture du porteur |
 
 ---
 
