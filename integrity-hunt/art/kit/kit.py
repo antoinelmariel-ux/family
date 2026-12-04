@@ -90,12 +90,13 @@ ARMS = {  # (coude, main) en coordonnées locales, personnage tourné vers la dr
     "carry":   {"L": [(-2, -84), (22, -92)], "R": [(24, -86), (34, -92)]},
     "chin":    {"L": [(-4, -86), (12, -90)], "R": [(20, -88), (12, -116)]},
     "crossed": {"L": [(-12, -90), (12, -91)], "R": [(12, -88), (-10, -92)]},
-    "reach":   {"L": [(-20, -128), (-14, -152)], "R": [(22, -128), (26, -154)]},
-    "shrug":   {"L": [(-28, -96), (-32, -112)], "R": [(28, -96), (32, -112)]},
+    # un seul bras levé : deux bras en l'air donnaient l'impression d'un braquage
+    "reach":   {"L": [(-17, -84), (-18, -63)], "R": [(22, -128), (26, -154)]},
+    "shrug":   {"L": [(-22, -82), (-36, -76)], "R": [(22, -82), (36, -76)]},   # mains ouvertes à la taille
     "type":    {"L": [(-6, -80), (22, -86)], "R": [(22, -82), (36, -88)]},
     "write":   {"L": [(-4, -82), (20, -84)], "R": [(24, -86), (36, -82)]},
     "stamp":   {"L": [(-4, -82), (22, -84)], "R": [(26, -104), (34, -112)]},
-    "cheer":   {"L": [(-24, -122), (-30, -142)], "R": [(24, -122), (30, -142)]},
+    "cheer":   {"L": [(-17, -84), (-18, -63)], "R": [(24, -118), (28, -142)]},   # un poing levé
     "hold_doc": {"L": [(-17, -84), (-18, -63)], "R": [(22, -92), (30, -104)]},
     "present": {"L": [(-6, -88), (20, -98)], "R": [(24, -92), (40, -96)]},
     "thumbsup": {"L": [(-17, -84), (-18, -63)], "R": [(26, -86), (40, -90)]},
@@ -111,8 +112,8 @@ HAND_MAP = {
     "down": ("relaxed", "relaxed"), "offer": ("relaxed", "hold"), "offer_low": ("relaxed", "hold"), "give2": ("hold", "hold"),
     "point": ("relaxed", "point"), "wave": ("relaxed", "open"), "hips": ("fist", "fist"), "phone": ("relaxed", "hold"),
     "shush": ("relaxed", "shush"), "carry": ("hold", "hold"), "chin": ("relaxed", "fist"), "crossed": ("hidden", "fist"),
-    "reach": ("open", "open"), "shrug": ("palmup", "palmup"), "type": ("relaxed", "relaxed"), "write": ("relaxed", "pen"),
-    "stamp": ("relaxed", "hold"), "cheer": ("fist", "fist"), "hold_doc": ("relaxed", "hold"), "present": ("hold", "hold"),
+    "reach": ("relaxed", "open"), "shrug": ("palmup", "palmup"), "type": ("relaxed", "relaxed"), "write": ("relaxed", "pen"),
+    "stamp": ("relaxed", "hold"), "cheer": ("relaxed", "fist"), "hold_doc": ("relaxed", "hold"), "present": ("hold", "hold"),
     "thumbsup": ("relaxed", "thumbsup"), "explain": ("relaxed", "palmup"), "explain2": ("open", "palmup"),
     "handshake": ("relaxed", "shake"), "facepalm": ("relaxed", "open"), "pocket": ("hidden", "hidden"),
 }

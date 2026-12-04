@@ -336,7 +336,9 @@ N.add(390, coat_rack(x, y, 5, seed=4))
 N.add(388, cabinet(N, XL0 + 260, 340, 60, 40, 150, col="#b7b0a2", drawers=3))
 # PERSONNAGE RÉCURRENT : fouille les poches des blouses du vestiaire
 p_rec = Person(24, hair="afro", hair_color=HAIR["roux"], skin=SKIN[1], top="#d9a032", bottom="#2f6b6b", scarf="#e2552b", hat="beret",
-               arms={"L": [(8, -96), (24, -116)], "R": [(26, -98), (40, -118)]}, expr="surprised", look=-1)
+               # de dos, tourné vers les blouses, une main dans une poche (face à nous, les deux mains levées
+               # faisaient penser à quelqu'un qu'on braque)
+               back=True, arms={"L": [(-17, -84), (-18, -63)], "R": [(22, -104), (30, -120)]}, expr="surprised")
 put(N, p_rec, XL0 + 160, 300, -1)
 zone("r-recurrent-4", "recurrent", "Le personnage récurrent fouille les poches des blouses", *N.p(XL0 + 100, 300, 220), *N.p(XL0 + 260, 290))
 put(N, rand_person(740, arms="crossed", expr="neutral", outfit="labcoat", badge=STAFF, hair="long", glasses=True), XL0 + 120, 140, 1)

@@ -376,6 +376,10 @@ Ce journal sera tenu dans `docs/decisions.md`.
 | 2026-12-04 | Jeu sans JavaScript : état porté par des cases à cocher lues en CSS (`:has()`), écrans par ancres (`:target`), compteur en compteurs CSS, loupe en CSS (grille de cases au survol, souris uniquement) | Contrainte du brief |
 | 2026-12-04 | Les extraits des fiches sont des recadrages CSS de l'illustration (pas d'images supplémentaires) | Poids du monofichier |
 | 2026-12-04 | Interface aux couleurs corporate LFB 2026 (nuancier « Couleurs corpo 2026 ») et police Roboto, embarquée dans le jeu (licence SIL OFL 1.1), Arial à défaut | Demande du porteur |
+| 2026-12-04 | Navigation sans liens internes (`#…`), remplacés par des cases à cocher, des boutons radio et des fenêtres `popover` : dans SharePoint, ces liens ouvraient un nouvel onglet | Test du porteur sur SharePoint |
+| 2026-12-04 | Titre « Où se cache le risque de corruption ? » ; règles réécrites (4 points) ; retrait des mentions « sans JavaScript », « version de travail », de l'avertissement sur le suspect, du bloc Code de conduite et du contact Compliance ; fiche réordonnée (la scène d'abord, numérotée 1-2-3) ; fenêtres réduites et limitées à la hauteur de l'écran | Retours du porteur |
+| 2026-12-04 | Plus de personnages aux deux bras levés : gestes `reach` et `cheer` à un seul bras, `shrug` mains ouvertes à la taille ; personnage récurrent du vestiaire (bloc 04) vu de dos, une main dans une blouse | Retour du porteur : on aurait dit des gens braqués |
+| 2026-12-04 | Un fichier HTML autonome par langue (`dist/integrity-hunt-<langue>.html`), sans choix de langue dans le jeu ; abandon de la version en plusieurs fichiers et de la page de choix de langue | Demande du porteur |
 
 ---
 

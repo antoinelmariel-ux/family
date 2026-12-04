@@ -3,7 +3,7 @@
 Le jeu est **généré** : on ne modifie pas `dist/` à la main, on modifie les sources puis on relance la génération.
 
 ```
-python3 tools/build.py          # régénère tout dist/ (6 langues, pages et monofichiers), environ 1 s
+python3 tools/build.py          # régénère dist/ : un fichier par langue, environ 1 s
 python3 -m pytest tests -q      # vérifie le résultat (environ 10 s ; le parcours navigateur demande node + Playwright)
 ```
 
@@ -22,16 +22,26 @@ Tous les textes sont dans `content/<langue>.json` :
 | `fun` | Détails amusants : une phrase |
 | `badge` | Les six apparitions du collègue qui cherche son badge |
 
+La règle 4 existe en deux versions : `ui.rules` (dernier point, pour l'accueil, où le suspect est sur l'écran suivant) et `ui.rules_last_sheet` (pour la fenêtre « Règles », où il est présenté plus bas). Modifier les deux ensemble.
+
 Les marqueurs entre accolades (`{n}`, `{area}`) doivent rester tels quels : ils sont remplacés à la génération (`{n}` devient par exemple le compteur).
 
 **Espagnol du Mexique** : `content/es-MX.json` ne contient que ce qui diffère de `es.json` (vocabulaire). Une clé absente est reprise de `es.json`. Pour une liste (`ui.rules`), il faut recopier la liste entière.
 
-## Compléter les références du Code de conduite et le contact Compliance
+## Faire relire les textes des situations
 
-Aujourd'hui, chaque fiche affiche deux emplacements en pointillés : `ui.code_placeholder` et `ui.help_placeholder`. Ils sont communs aux dix fiches. Quand la Compliance aura fourni les références :
+```
+python3 tools/export_textes.py fr      # ou en, de, es, es-MX, nl-BE
+```
 
-1. ajouter dans chaque `risks.sXX` une clé (par exemple `code`) avec la référence propre à la situation ;
-2. dans `tools/build.py`, fonction `panel()`, afficher `r["code"]` à la place de `u["code_placeholder"]`, et, si besoin, un lien (`<a href="…">`) vers la ressource interne ;
+Produit `docs/relecture/situations-<langue>.md` et `.docx` : pour chaque situation, la scène, pourquoi c'est un risque, le bon réflexe et l'indice de la liste. Les corrections se reportent ensuite dans `content/<langue>.json` (le fichier Word n'est pas relu par le jeu), puis on relance `build.py`.
+
+## Ajouter une référence du Code de conduite ou un contact
+
+Les fiches n'affichent plus d'emplacement « à compléter » (retiré à la demande du porteur). Pour ajouter plus tard une référence propre à chaque situation :
+
+1. ajouter dans chaque `risks.sXX` une clé (par exemple `code`) avec la référence, dans chaque langue ;
+2. dans `tools/build.py`, fonction `panel()`, ajouter un quatrième bloc dans `<div class="rkeys">` (et, si besoin, un lien `<a href="…">` vers la ressource interne ; jamais un lien `#…`) ;
 3. ajouter la clé à la vérification `check()` pour qu'aucune langue ne l'oublie.
 
 ## Modifier ou ajouter une zone cliquable
@@ -51,7 +61,7 @@ Une nouvelle zone doit avoir un texte dans chaque langue (section `decoys`, `fun
 ## Ajouter une langue
 
 1. Copier `content/en.json` en `content/<code>.json`, traduire, et mettre à jour `lang` et `name`.
-2. Ajouter la langue à la liste `LANGS` en tête de `tools/build.py` (dossier de sortie, code `lang` HTML, nom du fichier).
+2. Ajouter la langue à la liste `LANGS` en tête de `tools/build.py` (suffixe du fichier produit, code `lang` HTML, nom du fichier de textes).
 3. Ajouter la langue à `LANGS` dans `tests/test_jeu.py`.
 
 ## Comment fonctionne la page (sans JavaScript)
@@ -61,9 +71,15 @@ Une nouvelle zone doit avoir un texte dans chaque langue (section `decoys`, `fun
 | Scène trouvée | Une case à cocher par scène (`#t-<id>`), invisible, cliquée à travers la zone. Une fois cochée, elle le reste jusqu'à « Recommencer ». |
 | Fiche ouverte ou fermée | Une seconde case par scène (`#c-<id>`, cochée par défaut). La fiche s'affiche quand les deux sont cochées ; « Retour à l'illustration » décoche la seconde ; un clic sur la zone la recoche. |
 | Compteur | Compteurs CSS (`counter-increment` sur les cases cochées), affichés après les zones dans le document. |
-| Accueil, liste, bilan | Ancres (`#etape-1` … `#etape-4`, `#liste`, `#bilan`) et sélecteur `:target`. Sans ancre, l'accueil s'affiche. |
+| Accueil | Visible tant que la case `#intro` est cochée (elle l'est au chargement) ; c'est le bouton « Passer l'introduction / Commencer l'exploration ». Les étapes suivent les boutons radio `#step-1` … `#step-4` (pastilles 1 à 4, flèches du clavier) ; « Précédent » et « Suivant » sont des étiquettes de ces boutons. |
+| Règles, liste, bilan | Fenêtres natives du navigateur (attribut `popover`), ouvertes et fermées par des boutons `popovertarget`. Touche Échap et clic à côté pour fermer. |
 | Fin de partie, liste, solutions | Sélecteur `:has()` sur le formulaire (règles générées par `build.py`). |
+| Aucun lien | La page ne contient aucun lien (`href`) : SharePoint (et d'autres hébergeurs) affiche les pages HTML dans un cadre isolé où les liens partent vers un nouvel onglet. Il n'y a pas non plus de choix de langue : un fichier par langue. Un test le vérifie. |
 | Loupe | Une grille de petites cases couvre l'illustration ; la case survolée affiche un disque qui reprend l'image agrandie au bon endroit. La loupe saute de case en case (environ 30 px à ×1) au lieu de suivre le pointeur au pixel près. |
 | Recommencer | Bouton `reset` du formulaire. |
 
-Navigateurs : il faut un navigateur récent (sélecteur `:has()` : Chrome et Edge 105+, Safari 15.4+, Firefox 121+). La page n'a été testée automatiquement que dans Chromium.
+Navigateurs : il faut un navigateur récent (fenêtres `popover` : Chrome et Edge 114+, Safari 17+, Firefox 125+ ; sélecteur `:has()` : Chrome et Edge 105+, Safari 15.4+, Firefox 121+). La page n'a été testée automatiquement que dans Chromium.
+
+## Publication sur SharePoint
+
+Déposer le fichier de la langue voulue (`dist/integrity-hunt-<langue>.html`) : il se suffit à lui-même et ne dépend d'aucun autre fichier. Le test `test_parcours_navigateur[…sharepoint]` rejoue une partie dans une simulation de cet affichage (cadre isolé, scripts interdits, liens forcés vers un nouvel onglet) ; ce n'est pas un test sur un vrai SharePoint.

@@ -1,11 +1,13 @@
 """Tests du jeu généré par tools/build.py (dossier dist/).
 
-- génération sans erreur, dans les six langues, en multi-fichiers et en monofichier ;
+- génération sans erreur : un fichier autonome par langue (six langues), et rien d'autre ;
 - aucune ligne de JavaScript, aucun attribut d'événement, aucune ressource extérieure ;
 - chaque page porte la bonne langue, les 63 zones, des identifiants uniques ;
 - textes complets : la vérification de build.py repère une clé manquante ;
+- aucun lien (ni interne ni vers une autre langue) : SharePoint, entre autres, les détourne vers un nouvel onglet ;
 - parcours dans un navigateur, JavaScript désactivé : accueil, clic sur une scène, fiche, scène qui reste
-  trouvée, fausse piste, compteur, liste, bandeau de fin, bilan, « Recommencer ».
+  trouvée, fausse piste, compteur, règles, liste, bandeau de fin, bilan, « Recommencer » ; le même parcours
+  dans une simulation de l'affichage SharePoint (cadre isolé, liens forcés vers un nouvel onglet).
 
 Lancer : python3 -m pytest tests -q   (depuis integrity-hunt/ ; le parcours demande node + Playwright)
 """
@@ -34,10 +36,13 @@ def built():
     subprocess.run([sys.executable, os.path.join(ROOT, "tools", "build.py")], check=True, capture_output=True)
 
 
+def page(d):
+    return os.path.join(DIST, f"integrity-hunt-{d}.html")
+
+
 def pages():
     for d in LANGS:
-        yield d, os.path.join(DIST, d, "index.html")
-        yield d, os.path.join(DIST, "monofichier", f"integrity-hunt-{d}.html")
+        yield d, page(d)
 
 
 class Ids(html.parser.HTMLParser):
@@ -59,6 +64,7 @@ def test_page_sans_javascript_et_complete(lang, path):
     assert "<script" not in src.lower()
     assert not re.search(r"\son[a-z]+\s*=", src), "attribut d'événement (JavaScript) trouvé"
     assert "javascript:" not in src.lower()
+    assert 'href="#' not in src, "lien interne : détourné par SharePoint vers un nouvel onglet"
     # aucune ressource extérieure (le seul « http » admis est l'espace de noms SVG du curseur loupe)
     assert set(re.findall(r"https?://[^\s\"')]+", src)) <= {"http://www.w3.org/2000/svg"}
     p = Ids()
@@ -69,12 +75,12 @@ def test_page_sans_javascript_et_complete(lang, path):
         assert f'id="z-{zid}"' in src and f'id="t-{zid}"' in src and f'id="c-{zid}"' in src
 
 
-def test_choix_de_langue():
-    src = open(os.path.join(DIST, "index.html"), encoding="utf-8").read()
+def test_un_fichier_par_langue_sans_choix_de_langue():
+    assert sorted(os.listdir(DIST)) == sorted(f"integrity-hunt-{d}.html" for d in LANGS)
     for d in LANGS:
-        assert f'href="{d}/index.html"' in src
-    for f in ("campus.webp", "suspect.webp", "chercheur.webp"):
-        assert os.path.exists(os.path.join(DIST, "assets", f))
+        src = open(page(d), encoding="utf-8").read()
+        assert "<a " not in src and "href=" not in src, d            # aucun lien vers une autre langue
+        assert "integrity-hunt-" not in src.replace(f"integrity-hunt-{d}", ""), d
 
 
 def test_controle_des_textes():
@@ -97,13 +103,14 @@ def test_es_mx_herite_de_es():
 
 
 @pytest.mark.skipif(shutil.which("node") is None, reason="node absent")
-@pytest.mark.parametrize("path", [os.path.join(DIST, "fr", "index.html"),
-                                  os.path.join(DIST, "monofichier", "integrity-hunt-nl-be.html")])
-def test_parcours_navigateur(path):
-    out = subprocess.run(["node", os.path.join(ROOT, "tests", "jeu_navigateur.js"), path],
+@pytest.mark.parametrize("path,mode", [(page("fr"), ""), (page("nl-be"), ""), (page("fr"), "sharepoint")])
+def test_parcours_navigateur(path, mode):
+    out = subprocess.run(["node", os.path.join(ROOT, "tests", "jeu_navigateur.js"), path, mode],
                          check=True, capture_output=True, text=True, timeout=180).stdout
     r = json.loads(out.strip().splitlines()[-1])
-    assert r["intro_default"] and r["step2"] and r["intro_closed"]
+    assert r["intro_default"] and r["step2"] and r["step4"] and r["intro_closed"]
+    assert r["rules_open"] and r["list_open"] and r["list_closed"]
+    assert r["popups"] == 0, "un bouton a ouvert un nouvel onglet"
     assert r["panel_open"] and r["panel_closed"] and r["still_found"] and r["mark"] and r["reopen"]
     assert r["decoy_panel"]
     assert r["counter1"] != r["counter0"], "le compteur n'a pas bougé après une situation trouvée"

@@ -1,4 +1,4 @@
-"""Génère le jeu « Où se cache le risque ? » : HTML et CSS seulement, aucun JavaScript.
+"""Génère le jeu « Où se cache le risque de corruption ? » : HTML et CSS seulement, aucun JavaScript.
 
 Entrées :
 - content/<langue>.json   tous les textes (es-MX.json ne contient que les écarts avec es.json)
@@ -7,10 +7,8 @@ Entrées :
 - src/styles.css          la feuille de style commune
 
 Sorties (dossier dist/) :
-- dist/index.html                       choix de la langue
-- dist/<langue>/index.html              une page par langue (fr, en, de, es, es-mx, nl-be)
-- dist/assets/                          images partagées
-- dist/monofichier/integrity-hunt-<langue>.html   pages autonomes (images incluses dans le fichier)
+- dist/integrity-hunt-<langue>.html    un fichier autonome par langue (fr, en, de, es, es-mx, nl-be),
+  images et polices incluses ; aucun choix de langue dans le jeu
 
 Usage : python3 tools/build.py        (Python standard, aucune dépendance)
 """
@@ -84,7 +82,7 @@ def crop_box(x, y, w, h, ratio=4 / 3):
 def shot(bbox, label):
     """Extrait agrandi de la scène : l'illustration elle-même, recadrée en CSS (aucune image en plus)."""
     x, y, w, h = crop_box(*bbox)
-    st = (f"aspect-ratio:{w:.0f}/{h:.0f};background-size:{100 * W / w:.3f}% auto;"
+    st = (f"aspect-ratio:{w:.0f}/{h:.0f};--ar:{w / h:.4f};background-size:{100 * W / w:.3f}% auto;"
           f"background-position:{100 * x / (W - w):.3f}% {100 * y / (H - h):.3f}%")
     return f'<div class="shot" role="img" aria-label="{esc(label)}" style="{st}"></div>'
 
@@ -120,15 +118,6 @@ def zone_cells(bbox):
     return "".join(out)
 
 
-def lang_links(cur, mono, langs_meta):
-    items = []
-    for d, hl, name in langs_meta:
-        href = f"integrity-hunt-{d}.html" if mono else f"../{d}/index.html"
-        cur_attr = ' aria-current="page"' if d == cur else ""
-        items.append(f'<li><a href="{href}" hreflang="{hl}" lang="{hl}"{cur_attr}>{esc(name)}</a></li>')
-    return "".join(items)
-
-
 def panel(zid, kind, z, c, n):
     u = c["ui"]
     close = (f'<label class="close" for="c-{zid}" aria-hidden="true"><span>×</span> {esc(u["close"])}</label>')
@@ -137,11 +126,10 @@ def panel(zid, kind, z, c, n):
     if kind == "risk":
         r = c["risks"][zid]
         body = (f'<p class="kicker">{esc(u["risk_kicker"])} · {int(zid[1:])}/10</p><h2 id="h-{zid}">{esc(r["title"])}</h2>'
-                f'<div class="pb"><div>{sh}<h3>{esc(u["risk_scene"])}</h3><p>{esc(r["scene"])}</p></div>'
-                f'<div><h3>{esc(u["risk_why"])}</h3><p>{esc(r["why"])}</p>'
-                f'<h3>{esc(u["risk_reflex"])}</h3><p>{esc(r["reflex"])}</p>'
-                f'<h3>{esc(u["risk_code"])}</h3><p class="todo">{esc(u["code_placeholder"])}</p>'
-                f'<p class="todo">{esc(u["help_placeholder"])}</p></div></div>')
+                # ordre de lecture : d'abord la scène (à côté de l'image), puis l'analyse
+                f'<div class="rtop">{sh}<div class="rscene"><h3><span>1</span>{esc(u["risk_scene"])}</h3><p>{esc(r["scene"])}</p></div></div>'
+                f'<div class="rkeys"><div><h3><span>2</span>{esc(u["risk_why"])}</h3><p>{esc(r["why"])}</p></div>'
+                f'<div><h3><span>3</span>{esc(u["risk_reflex"])}</h3><p>{esc(r["reflex"])}</p></div></div>')
     elif kind == "decoy":
         title, text = c["decoys"][zid]
         body = (f'<p class="kicker">{esc(u["decoy_kicker"])}</p><h2 id="h-{zid}">{esc(title)}</h2>'
@@ -185,6 +173,9 @@ def dynamic_css():
         f"{all_found} .end-some {{ display: none; }}",
         ".game:has(#t-r-recurrent-6:checked) .badge-done { display: block; }",
     ]
+    for n in range(1, 5):
+        rules.append(f".game:has(#step-{n}:checked) .onb .s-{n} {{ display: block; }}")
+        rules.append(f".game:has(#step-{n}:checked) .onb .nav .on-{n} {{ display: inline-flex; }}")
     for v, _ in ZOOMS[1:]:
         rules.append(f".game:has(#zoom-{v.replace('.', '-')}:checked) {{ --zoom: {v}; }}")
     for s in RISKS:
@@ -196,23 +187,28 @@ def dynamic_css():
     return "\n".join(rules)
 
 
-def build_page(cur, hl, c, mono, langs_meta, zones, css, img):
+def build_page(hl, c, zones, css, img):
     u = c["ui"]
     ids, stack = ordered_zones(zones)
     zhtml = "".join(zone_html(zid, zones[zid], c, i + 1, stack) for i, zid in enumerate(ids))
     nrisk = '<span class="n-risk"></span>'
     cells = "".join(f'<b style="--ry:{r}">' + "<i></i>" * COLS + "</b>" for r in range(ROWS))
     dyn = dynamic_css()
-    langs = lang_links(cur, mono, langs_meta)
-    cur_name = next(n for d, _, n in langs_meta if d == cur)
     zoom = "".join(
         f'<label><input type="radio" name="zoom" id="zoom-{v.replace(".", "-")}" value="{v}"{" checked" if v == "1" else ""}>'
         f'<span>{lbl}</span></label>' for v, lbl in ZOOMS)
-    step = lambda n: f'<p class="stepno">{fill(u["step"], n=str(n))}</p>'
-    skip = f'<a class="btn skipintro" href="#outils">{esc(u["skip_intro"])}</a>'
-    nxt = lambda n: f'<a class="btn primary" href="#etape-{n}">{esc(u["next"])} →</a>'
-    prv = lambda n: f'<a class="btn" href="#etape-{n}">← {esc(u["previous"])}</a>'
+    # navigation de l'accueil : boutons radio (une étape cochée à la fois) et étiquettes « Précédent / Suivant ».
+    # Aucun lien interne (#…) : certains hébergeurs (SharePoint) les détournent vers un nouvel onglet.
+    stepper = "".join(
+        f'<label class="stp"><input type="radio" name="step" id="step-{n}"{" checked" if n == 1 else ""} '
+        f'aria-label="{esc(fill(u["step"], n=str(n)))}"><span>{n}</span></label>' for n in range(1, 5))
+    onb_nav = (f'<label class="btn go"><input type="checkbox" id="intro" checked>'
+               f'<span class="t-skip">{esc(u["skip_intro"])}</span><span class="t-start">{esc(u["start"])} →</span></label>'
+               + "".join(f'<label class="btn on-{n}" for="step-{n - 1}" aria-hidden="true">← {esc(u["previous"])}</label>' for n in range(2, 5))
+               + "".join(f'<label class="btn primary on-{n}" for="step-{n + 1}" aria-hidden="true">{esc(u["next"])} →</label>' for n in range(1, 4)))
     rules = "".join(f"<li>{esc(r)}</li>" for r in u["rules"])
+    # dans la fenêtre « Règles », le suspect est présenté plus bas, pas « sur l'écran suivant »
+    rules_sheet = "".join(f"<li>{esc(r)}</li>" for r in u["rules"][:-1]) + f"<li>{esc(u['rules_last_sheet'])}</li>"
     traits = "".join(f"<li>{esc(t)}</li>" for t in u["suspect_traits"])
     pips = "".join(f'<i class="pip-{s}"></i>' for s in RISKS)
 
@@ -225,7 +221,7 @@ def build_page(cur, hl, c, mono, langs_meta, zones, css, img):
             f'<details><summary>{esc(u["hint"])}</summary><p>{esc(r["hint"])}</p></details></div>'
             f'<div class="fd"><strong>{esc(r["title"])}</strong>'
             f'<details><summary>{esc(u["review"])}</summary><p>{esc(r["why"])}</p><p><b>{esc(u["risk_reflex"])} :</b> {esc(r["reflex"])}</p></details>'
-            f'<p><a href="#z-{s}">{esc(u["see_in_image"])}</a></p></div></li>')
+            f'</div></li>')
         lessons.append(f'<li id="le-{s}"><span class="num">{i}</span><div><strong>{esc(r["title"])}</strong>'
                        f'<p>{esc(r["why"])}</p></div></li>')
     n_decoys = sum(1 for z in zones.values() if KIND[z["type"]] == "decoy")
@@ -236,7 +232,13 @@ def build_page(cur, hl, c, mono, langs_meta, zones, css, img):
              f'<li>{esc(u["fun_label"])} : <b><span class="n-fun"></span> / {n_fun}</b></li>'
              f'<li>{esc(u["bonus_tally_badge"])} : <b><span class="n-badge"></span> / {n_badge}</b></li></ul>')
     reset = f'<button type="reset">↺ {esc(u["restart"])}</button>'
-    back = f'<a class="close" href="#outils"><span aria-hidden="true">×</span> {esc(u["close"])}</a>'
+    back = lambda pid: (f'<button type="button" class="close" popovertarget="{pid}" popovertargetaction="hide">'
+                        f'<span aria-hidden="true">×</span> {esc(u["close"])}</button>')
+    portrait = lambda k, alt, w, h: f'<div class="portrait p-{k}" role="img" aria-label="{esc(alt)}" style="aspect-ratio:{w}/{h}"></div>'
+    suspect = (f'<div class="duo">{portrait("suspect", u["suspect_alt"], 460, 640)}'
+               f'<div><p class="hook">{esc(u["suspect_lead"])}</p><p>{esc(u["suspect_text"])}</p><ol class="traits">{traits}</ol></div></div>'
+)
+    bonus = f'<div class="duo">{portrait("chercheur", u["bonus_alt"], 440, 640)}<div><p>{esc(u["bonus_text"])}</p></div></div>'
 
     return f"""<!DOCTYPE html>
 <html lang="{hl}">
@@ -247,59 +249,56 @@ def build_page(cur, hl, c, mono, langs_meta, zones, css, img):
 <title>{esc(u["page_title"])}</title>
 <style>
 {img['fonts']}{css}
-.game {{ --img: url("{img['campus']}"); }}
+.game {{ --img: url("{img['campus']}"); --suspect: url("{img['suspect']}"); --chercheur: url("{img['chercheur']}"); }}
 {dyn}
 </style>
 </head>
 <body>
 <form class="game" autocomplete="off">
-<a class="btn skip" href="#outils">{esc(u["skip_to_tools"])}</a>
 
 <div class="onb" role="region" aria-label="{esc(u["title"])}">
 <div class="onb-card">
-<section class="step" id="etape-1" tabindex="-1" aria-labelledby="t1">
-{step(1)}
+<div class="stepper" role="radiogroup" aria-label="{esc(u["title"])}">{stepper}</div>
+<section class="step s-1" id="etape-1" aria-labelledby="t1">
 <p class="eyebrow">{esc(u["brand"])}</p>
 <h1 id="t1">{esc(u["title"])}</h1>
 <p class="hook">{esc(u["hook"])}</p>
 <p>{esc(u["subtitle"])}</p>
-<p><strong>{esc(u["choose_language"])}</strong></p>
-<ul class="langs">{langs}</ul>
-<div class="nav">{skip}{nxt(2)}</div>
 </section>
-<section class="step" id="etape-2" tabindex="-1" aria-labelledby="t2">
-{step(2)}
+<section class="step s-2" id="etape-2" aria-labelledby="t2">
 <h2 id="t2">{esc(u["rules_title"])}</h2>
 <ol class="rules">{rules}</ol>
-<div class="nav">{skip}{prv(1)}{nxt(3)}</div>
 </section>
-<section class="step" id="etape-3" tabindex="-1" aria-labelledby="t3">
-{step(3)}
+<section class="step s-3" id="etape-3" aria-labelledby="t3">
 <h2 id="t3">{esc(u["suspect_title"])}</h2>
-<div class="duo"><img src="{img['suspect']}" width="460" height="640" alt="{esc(u["suspect_alt"])}">
-<div><p class="hook">{esc(u["suspect_lead"])}</p><p>{esc(u["suspect_text"])}</p><ol class="traits">{traits}</ol></div></div>
-<p class="warn">{esc(u["suspect_warning"])}</p>
-<div class="nav">{skip}{prv(2)}{nxt(4)}</div>
+{suspect}
 </section>
-<section class="step" id="etape-4" tabindex="-1" aria-labelledby="t4">
-{step(4)}
+<section class="step s-4" id="etape-4" aria-labelledby="t4">
 <h2 id="t4">{esc(u["bonus_title"])}</h2>
-<div class="duo"><img src="{img['chercheur']}" width="440" height="640" alt="{esc(u["bonus_alt"])}">
-<div><p>{esc(u["bonus_text"])}</p></div></div>
-<div class="nav">{prv(3)}<a class="btn primary" href="#outils">{esc(u["start"])} →</a></div>
+{bonus}
 </section>
-<p class="fine">{esc(u["no_js"])} {esc(u["draft_note"])}</p>
+<div class="nav">{onb_nav}</div>
 </div>
 </div>
 
-<header class="bar" id="outils" tabindex="-1" aria-label="{esc(u["tools"])}">
+<header class="bar" id="outils" aria-label="{esc(u["tools"])}">
 <p class="brand"><small>{esc(u["brand"])}</small>{esc(u["title"])}</p>
 <fieldset class="zoom"><legend>{esc(u["zoom"])}</legend>{zoom}</fieldset>
 <label class="tog loupe-tog"><input type="checkbox" id="loupe" checked><span>{esc(u["loupe"])}</span></label>
-<a class="btn" href="#liste">{esc(u["list"])}</a>
-<a class="btn" href="#etape-2">{esc(u["rules_button"])}</a>
-<details class="lang"><summary class="btn" aria-label="{esc(u["language"])} : {esc(cur_name)}">{esc(cur.upper())}</summary><ul>{langs}</ul></details>
+<button type="button" class="btn" popovertarget="liste">{esc(u["list"])}</button>
+<button type="button" class="btn" popovertarget="aide">{esc(u["rules_button"])}</button>
 </header>
+
+<section class="sheet" popover id="aide" aria-labelledby="h-aide">
+{back("aide")}
+<h2 id="h-aide">{esc(u["rules_title"])}</h2>
+<ol class="rules">{rules_sheet}</ol>
+<h2>{esc(u["suspect_title"])}</h2>
+{suspect}
+<h2>{esc(u["bonus_title"])}</h2>
+{bonus}
+<div class="row"><button type="button" class="btn primary" popovertarget="aide" popovertargetaction="hide">{esc(u["continue"])}</button></div>
+</section>
 
 <main class="scene">
 <p class="sr">{esc(u["illustration_alt"])}</p>
@@ -312,34 +311,33 @@ def build_page(cur, hl, c, mono, langs_meta, zones, css, img):
 <span class="pips" aria-hidden="true">{pips}</span>
 </div>
 
-<section class="sheet" id="liste" tabindex="-1" aria-labelledby="h-liste">
-{back}
+<section class="sheet" popover id="liste" aria-labelledby="h-liste">
+{back("liste")}
 <h2 id="h-liste">{esc(u["list_title"])}</h2>
 <p>{esc(u["list_intro"])}</p>
 {tally}
 <ol class="items">{"".join(items)}</ol>
 <label class="tog"><input type="checkbox" id="solutions"><span>{esc(u["solutions"])}</span></label>
 <p class="note">{esc(u["solutions_note"])}</p>
-<div class="row"><a class="btn primary" href="#bilan">{esc(u["see_results"])}</a>{reset}</div>
+<div class="row"><button type="button" class="btn primary" popovertarget="bilan">{esc(u["see_results"])}</button>{reset}</div>
 </section>
 
-<section class="sheet" id="bilan" tabindex="-1" aria-labelledby="h-bilan">
-{back}
+<section class="sheet" popover id="bilan" aria-labelledby="h-bilan">
+{back("bilan")}
 <h2 id="h-bilan"><span class="end-all">{esc(u["end_title_all"])}</span><span class="end-some">{esc(u["end_title_some"])}</span></h2>
 <p><strong>{fill(u["end_score"], n=nrisk)}</strong></p>
 <p class="big">{esc(u["end_message"])}</p>
 <p>{esc(u["end_next"])}</p>
-<p class="todo">{esc(u["help_placeholder"])}</p>
 <h3>{esc(u["end_lessons"])}</h3>
 <ol class="items lessons">{"".join(lessons)}</ol>
 <h3>{esc(u["end_bonus"])}</h3>
 {tally}
 <p class="badge-done">★ {esc(u["end_badge_found"])}</p>
 <p class="sig">{esc(u["signature"])}</p>
-<div class="row"><a class="btn primary" href="#outils">{esc(u["continue"])}</a>{reset}</div>
+<div class="row"><button type="button" class="btn primary" popovertarget="bilan" popovertargetaction="hide">{esc(u["continue"])}</button>{reset}</div>
 </section>
 
-<div class="banner"><p>{esc(u["all_found_banner"])}</p><a class="btn" href="#bilan">{esc(u["see_results"])}</a></div>
+<div class="banner"><p>{esc(u["all_found_banner"])}</p><button type="button" class="btn" popovertarget="bilan">{esc(u["see_results"])}</button></div>
 </div></div>
 </main>
 </form>
@@ -363,42 +361,6 @@ def font_faces(urls):
                    f'src: url("{urls[name]}") format("woff2"); }}\n' for name, w, st in FONTS)
 
 
-def chooser(langs_meta, contents):
-    faces = font_faces({n: f"assets/fonts/{n}.woff2" for n, _, _ in FONTS})
-    items = "".join(
-        f'<li lang="{hl}"><a href="{d}/index.html" hreflang="{hl}"><strong>{esc(n)}</strong>'
-        f'<span>{esc(contents[d]["ui"]["title"])}</span></a></li>' for d, hl, n in langs_meta)
-    return f"""<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Integrity Hunt</title>
-<style>
-{faces}body {{ margin: 0; min-height: 100vh; display: grid; place-items: center; background: #eeeeee; color: #1b1b1b;
-  font: 16px/1.5 Roboto, Arial, sans-serif; }}
-main {{ width: min(560px, calc(100vw - 24px)); background: #f7f6f6; border-radius: 18px; padding: 28px;
-  border-top: 8px solid #e10943; box-shadow: 0 20px 60px rgba(0,0,0,.2); }}
-h1 {{ color: #143455; margin: 0 0 16px; }}
-ul {{ list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }}
-a {{ display: flex; justify-content: space-between; gap: 12px; padding: 12px 16px; border: 2px solid #e0e0de; border-radius: 12px;
-  color: inherit; text-decoration: none; background: #fff; }}
-a:hover {{ border-color: #143455; }}
-a:focus-visible {{ outline: 3px solid #e84a16; outline-offset: 2px; }}
-strong {{ color: #143455; }}
-span {{ color: #4e4d4d; text-align: right; }}
-</style>
-</head>
-<body>
-<main>
-<h1>The Integrity Hunt</h1>
-<ul>{items}</ul>
-</main>
-</body>
-</html>
-"""
-
-
 def main():
     with open(os.path.join(ROOT, "art", "master.zones.json"), encoding="utf-8") as fh:
         zones = json.load(fh)["zones"]
@@ -413,26 +375,15 @@ def main():
 
     if os.path.isdir(DIST):
         shutil.rmtree(DIST)
-    os.makedirs(os.path.join(DIST, "assets"))
-    os.makedirs(os.path.join(DIST, "monofichier"))
-    for f in ("campus.webp", "suspect.webp", "chercheur.webp"):
-        shutil.copy(os.path.join(ROOT, "assets", f), os.path.join(DIST, "assets", f))
-    shutil.copytree(os.path.join(ROOT, "assets", "fonts"), os.path.join(DIST, "assets", "fonts"))
-    ext = {k: f"../assets/{k}.webp" for k in ("campus", "suspect", "chercheur")}
-    mono = {k: data_uri(os.path.join(ROOT, "assets", f"{k}.webp")) for k in ext}
-    ext["fonts"] = font_faces({n: f"../assets/fonts/{n}.woff2" for n, _, _ in FONTS})
-    mono["fonts"] = font_faces({n: data_uri(os.path.join(ROOT, "assets", "fonts", n + ".woff2"), "font/woff2") for n, _, _ in FONTS})
+    os.makedirs(DIST)
+    # un fichier autonome par langue (images et polices incluses), sans choix de langue dans le jeu
+    img = {k: data_uri(os.path.join(ROOT, "assets", f"{k}.webp")) for k in ("campus", "suspect", "chercheur")}
+    img["fonts"] = font_faces({n: data_uri(os.path.join(ROOT, "assets", "fonts", n + ".woff2"), "font/woff2") for n, _, _ in FONTS})
     for d, hl, _ in langs_meta:
-        os.makedirs(os.path.join(DIST, d))
-        with open(os.path.join(DIST, d, "index.html"), "w", encoding="utf-8") as fh:
-            fh.write(build_page(d, hl, contents[d], False, langs_meta, zones, css, ext))
-        with open(os.path.join(DIST, "monofichier", f"integrity-hunt-{d}.html"), "w", encoding="utf-8") as fh:
-            fh.write(build_page(d, hl, contents[d], True, langs_meta, zones, css, mono))
-    with open(os.path.join(DIST, "index.html"), "w", encoding="utf-8") as fh:
-        fh.write(chooser(langs_meta, contents))
-    size = os.path.getsize(os.path.join(DIST, "fr", "index.html")) // 1024
-    msize = os.path.getsize(os.path.join(DIST, "monofichier", "integrity-hunt-fr.html")) // 1024
-    print(f"{len(langs_meta)} langues : {', '.join(d for d, _, _ in langs_meta)} — page {size} Ko, monofichier {msize} Ko")
+        with open(os.path.join(DIST, f"integrity-hunt-{d}.html"), "w", encoding="utf-8") as fh:
+            fh.write(build_page(hl, contents[d], zones, css, img))
+    size = os.path.getsize(os.path.join(DIST, "integrity-hunt-fr.html")) // 1024
+    print(f"{len(langs_meta)} langues : {', '.join(f'integrity-hunt-{d}.html' for d, _, _ in langs_meta)} — {size} Ko par fichier")
 
 
 def check(contents, zones):

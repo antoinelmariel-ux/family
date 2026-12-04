@@ -4,12 +4,10 @@
   "name": "Español (México)",
   "ui": {
     "rules": [
-      "Explora la ilustración: desplázate por ella y cambia el nivel de zoom con los botones de la parte superior de la pantalla (el zoom de tu dispositivo también funciona).",
-      "Con el mouse, pasa por encima de la imagen: la lupa amplía lo que está bajo el puntero. Puedes desactivarla.",
-      "Haz clic en una escena que te parezca sospechosa. Si es una situación de riesgo, se abre una ficha que la explica y la escena queda marcada como descubierta.",
-      "Cuidado con las pistas falsas: algunas escenas parecen situaciones de riesgo, pero son totalmente normales. También se abren, para explicarte por qué.",
-      "El contador, en la parte superior de la pantalla, indica cómo vas. Encuentra las diez situaciones para acceder al balance.",
-      "¿Te atoraste? La lista de situaciones ofrece una pista para cada una, y puedes mostrar las soluciones."
+      "Con el mouse, pasa por encima de la imagen para identificar las escenas que te parezcan sospechosas.",
+      "En cuanto identifiques una, ¡haz clic! Hay 10 por encontrar.",
+      "Cuidado con las pistas falsas: algunas escenas parecen situaciones de riesgo, pero son totalmente normales.",
+      "Para ayudarte, en la siguiente pantalla conocerás al sospechoso que está detrás de todas las fechorías."
     ],
     "bonus_text": "Un compañero distraído perdió su gafete. Boina, bufanda naranja, pelo pelirrojo: síguelo en sus seis búsquedas hasta que por fin lo recupere. Fíjate también en los muchos detalles divertidos escondidos en la imagen.",
     "bonus_alt": "El compañero que busca su gafete: boina, bufanda naranja, pelo pelirrojo, cara de preocupación.",
@@ -47,11 +45,26 @@
     }
   },
   "decoys": {
-    "l-echantillon": ["Entrega de una muestra técnica", "Un proveedor entrega una muestra técnica, con su nota de remisión, para una evaluación. Es una práctica normal."],
-    "l-conference": ["Una conferencia", "Un profesional de la salud presenta sus trabajos ante el público: es la razón de ser de un congreso científico."],
-    "l-documentation": ["Documentación científica", "Un representante médico entrega documentación científica a un profesional de la salud: información relacionada con el programa del congreso."],
-    "l-dejeuner": ["Una comida de trabajo", "Una comida de trabajo sencilla: sándwiches, agua y documentos de trabajo."],
-    "l-garde": ["Un control en la caseta de vigilancia", "Un conductor hace revisar y sellar sus documentos de transporte: el procedimiento normal."]
+    "l-echantillon": [
+      "Entrega de una muestra técnica",
+      "Un proveedor entrega una muestra técnica, con su nota de remisión, para una evaluación. Es una práctica normal."
+    ],
+    "l-conference": [
+      "Una conferencia",
+      "Un profesional de la salud presenta sus trabajos ante el público: es la razón de ser de un congreso científico."
+    ],
+    "l-documentation": [
+      "Documentación científica",
+      "Un representante médico entrega documentación científica a un profesional de la salud: información relacionada con el programa del congreso."
+    ],
+    "l-dejeuner": [
+      "Una comida de trabajo",
+      "Una comida de trabajo sencilla: sándwiches, agua y documentos de trabajo."
+    ],
+    "l-garde": [
+      "Un control en la caseta de vigilancia",
+      "Un conductor hace revisar y sellar sus documentos de transporte: el procedimiento normal."
+    ]
   },
   "fun": {
     "h-lunettes": "Un investigador busca sus lentes… que trae en la cabeza.",
