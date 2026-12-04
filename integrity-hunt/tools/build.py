@@ -1,4 +1,4 @@
-"""Génère le jeu « Où se cache le risque ? » : HTML et CSS seulement, aucun JavaScript.
+"""Génère le jeu « Où se cache le risque de corruption ? » : HTML et CSS seulement, aucun JavaScript.
 
 Entrées :
 - content/<langue>.json   tous les textes (es-MX.json ne contient que les écarts avec es.json)
@@ -7,10 +7,8 @@ Entrées :
 - src/styles.css          la feuille de style commune
 
 Sorties (dossier dist/) :
-- dist/index.html                       choix de la langue
-- dist/<langue>/index.html              une page par langue (fr, en, de, es, es-mx, nl-be)
-- dist/assets/                          images partagées
-- dist/monofichier/integrity-hunt-<langue>.html   pages autonomes (images incluses dans le fichier)
+- dist/integrity-hunt-<langue>.html    un fichier autonome par langue (fr, en, de, es, es-mx, nl-be),
+  images et polices incluses ; aucun choix de langue dans le jeu
 
 Usage : python3 tools/build.py        (Python standard, aucune dépendance)
 """
@@ -120,15 +118,6 @@ def zone_cells(bbox):
     return "".join(out)
 
 
-def lang_links(cur, mono, langs_meta):
-    items = []
-    for d, hl, name in langs_meta:
-        href = f"integrity-hunt-{d}.html" if mono else f"../{d}/index.html"
-        cur_attr = ' aria-current="page"' if d == cur else ""
-        items.append(f'<li><a href="{href}" hreflang="{hl}" lang="{hl}"{cur_attr}>{esc(name)}</a></li>')
-    return "".join(items)
-
-
 def panel(zid, kind, z, c, n):
     u = c["ui"]
     close = (f'<label class="close" for="c-{zid}" aria-hidden="true"><span>×</span> {esc(u["close"])}</label>')
@@ -198,15 +187,13 @@ def dynamic_css():
     return "\n".join(rules)
 
 
-def build_page(cur, hl, c, mono, langs_meta, zones, css, img):
+def build_page(hl, c, zones, css, img):
     u = c["ui"]
     ids, stack = ordered_zones(zones)
     zhtml = "".join(zone_html(zid, zones[zid], c, i + 1, stack) for i, zid in enumerate(ids))
     nrisk = '<span class="n-risk"></span>'
     cells = "".join(f'<b style="--ry:{r}">' + "<i></i>" * COLS + "</b>" for r in range(ROWS))
     dyn = dynamic_css()
-    langs = lang_links(cur, mono, langs_meta)
-    cur_name = next(n for d, _, n in langs_meta if d == cur)
     zoom = "".join(
         f'<label><input type="radio" name="zoom" id="zoom-{v.replace(".", "-")}" value="{v}"{" checked" if v == "1" else ""}>'
         f'<span>{lbl}</span></label>' for v, lbl in ZOOMS)
@@ -277,8 +264,6 @@ def build_page(cur, hl, c, mono, langs_meta, zones, css, img):
 <h1 id="t1">{esc(u["title"])}</h1>
 <p class="hook">{esc(u["hook"])}</p>
 <p>{esc(u["subtitle"])}</p>
-<p><strong>{esc(u["choose_language"])}</strong></p>
-<ul class="langs">{langs}</ul>
 </section>
 <section class="step s-2" id="etape-2" aria-labelledby="t2">
 <h2 id="t2">{esc(u["rules_title"])}</h2>
@@ -302,7 +287,6 @@ def build_page(cur, hl, c, mono, langs_meta, zones, css, img):
 <label class="tog loupe-tog"><input type="checkbox" id="loupe" checked><span>{esc(u["loupe"])}</span></label>
 <button type="button" class="btn" popovertarget="liste">{esc(u["list"])}</button>
 <button type="button" class="btn" popovertarget="aide">{esc(u["rules_button"])}</button>
-<details class="lang"><summary class="btn" aria-label="{esc(u["language"])} : {esc(cur_name)}">{esc(cur.upper())}</summary><ul>{langs}</ul></details>
 </header>
 
 <section class="sheet" popover id="aide" aria-labelledby="h-aide">
@@ -377,42 +361,6 @@ def font_faces(urls):
                    f'src: url("{urls[name]}") format("woff2"); }}\n' for name, w, st in FONTS)
 
 
-def chooser(langs_meta, contents):
-    faces = font_faces({n: f"assets/fonts/{n}.woff2" for n, _, _ in FONTS})
-    items = "".join(
-        f'<li lang="{hl}"><a href="{d}/index.html" hreflang="{hl}"><strong>{esc(n)}</strong>'
-        f'<span>{esc(contents[d]["ui"]["title"])}</span></a></li>' for d, hl, n in langs_meta)
-    return f"""<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Integrity Hunt</title>
-<style>
-{faces}body {{ margin: 0; min-height: 100vh; display: grid; place-items: center; background: #eeeeee; color: #1b1b1b;
-  font: 16px/1.5 Roboto, Arial, sans-serif; }}
-main {{ width: min(560px, calc(100vw - 24px)); background: #f7f6f6; border-radius: 18px; padding: 28px;
-  border-top: 8px solid #e10943; box-shadow: 0 20px 60px rgba(0,0,0,.2); }}
-h1 {{ color: #143455; margin: 0 0 16px; }}
-ul {{ list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }}
-a {{ display: flex; justify-content: space-between; gap: 12px; padding: 12px 16px; border: 2px solid #e0e0de; border-radius: 12px;
-  color: inherit; text-decoration: none; background: #fff; }}
-a:hover {{ border-color: #143455; }}
-a:focus-visible {{ outline: 3px solid #e84a16; outline-offset: 2px; }}
-strong {{ color: #143455; }}
-span {{ color: #4e4d4d; text-align: right; }}
-</style>
-</head>
-<body>
-<main>
-<h1>The Integrity Hunt</h1>
-<ul>{items}</ul>
-</main>
-</body>
-</html>
-"""
-
-
 def main():
     with open(os.path.join(ROOT, "art", "master.zones.json"), encoding="utf-8") as fh:
         zones = json.load(fh)["zones"]
@@ -427,26 +375,15 @@ def main():
 
     if os.path.isdir(DIST):
         shutil.rmtree(DIST)
-    os.makedirs(os.path.join(DIST, "assets"))
-    os.makedirs(os.path.join(DIST, "monofichier"))
-    for f in ("campus.webp", "suspect.webp", "chercheur.webp"):
-        shutil.copy(os.path.join(ROOT, "assets", f), os.path.join(DIST, "assets", f))
-    shutil.copytree(os.path.join(ROOT, "assets", "fonts"), os.path.join(DIST, "assets", "fonts"))
-    ext = {k: f"../assets/{k}.webp" for k in ("campus", "suspect", "chercheur")}
-    mono = {k: data_uri(os.path.join(ROOT, "assets", f"{k}.webp")) for k in ext}
-    ext["fonts"] = font_faces({n: f"../assets/fonts/{n}.woff2" for n, _, _ in FONTS})
-    mono["fonts"] = font_faces({n: data_uri(os.path.join(ROOT, "assets", "fonts", n + ".woff2"), "font/woff2") for n, _, _ in FONTS})
+    os.makedirs(DIST)
+    # un fichier autonome par langue (images et polices incluses), sans choix de langue dans le jeu
+    img = {k: data_uri(os.path.join(ROOT, "assets", f"{k}.webp")) for k in ("campus", "suspect", "chercheur")}
+    img["fonts"] = font_faces({n: data_uri(os.path.join(ROOT, "assets", "fonts", n + ".woff2"), "font/woff2") for n, _, _ in FONTS})
     for d, hl, _ in langs_meta:
-        os.makedirs(os.path.join(DIST, d))
-        with open(os.path.join(DIST, d, "index.html"), "w", encoding="utf-8") as fh:
-            fh.write(build_page(d, hl, contents[d], False, langs_meta, zones, css, ext))
-        with open(os.path.join(DIST, "monofichier", f"integrity-hunt-{d}.html"), "w", encoding="utf-8") as fh:
-            fh.write(build_page(d, hl, contents[d], True, langs_meta, zones, css, mono))
-    with open(os.path.join(DIST, "index.html"), "w", encoding="utf-8") as fh:
-        fh.write(chooser(langs_meta, contents))
-    size = os.path.getsize(os.path.join(DIST, "fr", "index.html")) // 1024
-    msize = os.path.getsize(os.path.join(DIST, "monofichier", "integrity-hunt-fr.html")) // 1024
-    print(f"{len(langs_meta)} langues : {', '.join(d for d, _, _ in langs_meta)} — page {size} Ko, monofichier {msize} Ko")
+        with open(os.path.join(DIST, f"integrity-hunt-{d}.html"), "w", encoding="utf-8") as fh:
+            fh.write(build_page(hl, contents[d], zones, css, img))
+    size = os.path.getsize(os.path.join(DIST, "integrity-hunt-fr.html")) // 1024
+    print(f"{len(langs_meta)} langues : {', '.join(f'integrity-hunt-{d}.html' for d, _, _ in langs_meta)} — {size} Ko par fichier")
 
 
 def check(contents, zones):

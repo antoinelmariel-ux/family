@@ -3,7 +3,7 @@
 Le jeu est **généré** : on ne modifie pas `dist/` à la main, on modifie les sources puis on relance la génération.
 
 ```
-python3 tools/build.py          # régénère tout dist/ (6 langues, pages et monofichiers), environ 1 s
+python3 tools/build.py          # régénère dist/ : un fichier par langue, environ 1 s
 python3 -m pytest tests -q      # vérifie le résultat (environ 10 s ; le parcours navigateur demande node + Playwright)
 ```
 
@@ -61,7 +61,7 @@ Une nouvelle zone doit avoir un texte dans chaque langue (section `decoys`, `fun
 ## Ajouter une langue
 
 1. Copier `content/en.json` en `content/<code>.json`, traduire, et mettre à jour `lang` et `name`.
-2. Ajouter la langue à la liste `LANGS` en tête de `tools/build.py` (dossier de sortie, code `lang` HTML, nom du fichier).
+2. Ajouter la langue à la liste `LANGS` en tête de `tools/build.py` (suffixe du fichier produit, code `lang` HTML, nom du fichier de textes).
 3. Ajouter la langue à `LANGS` dans `tests/test_jeu.py`.
 
 ## Comment fonctionne la page (sans JavaScript)
@@ -74,7 +74,7 @@ Une nouvelle zone doit avoir un texte dans chaque langue (section `decoys`, `fun
 | Accueil | Visible tant que la case `#intro` est cochée (elle l'est au chargement) ; c'est le bouton « Passer l'introduction / Commencer l'exploration ». Les étapes suivent les boutons radio `#step-1` … `#step-4` (pastilles 1 à 4, flèches du clavier) ; « Précédent » et « Suivant » sont des étiquettes de ces boutons. |
 | Règles, liste, bilan | Fenêtres natives du navigateur (attribut `popover`), ouvertes et fermées par des boutons `popovertarget`. Touche Échap et clic à côté pour fermer. |
 | Fin de partie, liste, solutions | Sélecteur `:has()` sur le formulaire (règles générées par `build.py`). |
-| Aucun lien interne | La page ne contient aucun lien `href="#…"` : SharePoint (et d'autres hébergeurs) affiche les pages HTML dans un cadre isolé où ces liens partent vers un nouvel onglet vide. Un test le vérifie. Seuls les liens de changement de langue sont de vrais liens. |
+| Aucun lien | La page ne contient aucun lien (`href`) : SharePoint (et d'autres hébergeurs) affiche les pages HTML dans un cadre isolé où les liens partent vers un nouvel onglet. Il n'y a pas non plus de choix de langue : un fichier par langue. Un test le vérifie. |
 | Loupe | Une grille de petites cases couvre l'illustration ; la case survolée affiche un disque qui reprend l'image agrandie au bon endroit. La loupe saute de case en case (environ 30 px à ×1) au lieu de suivre le pointeur au pixel près. |
 | Recommencer | Bouton `reset` du formulaire. |
 
@@ -82,4 +82,4 @@ Navigateurs : il faut un navigateur récent (fenêtres `popover` : Chrome et Edg
 
 ## Publication sur SharePoint
 
-Déposer les monofichiers (`dist/monofichier/`) dans un même dossier : le changement de langue pointe vers le fichier voisin (`integrity-hunt-en.html`…). Dans SharePoint, ce lien s'ouvre dans un nouvel onglet ; le reste du jeu fonctionne dans l'onglet en cours. Le test `test_parcours_navigateur[…sharepoint]` rejoue une partie dans une simulation de cet affichage (cadre isolé, scripts interdits, liens forcés vers un nouvel onglet) ; ce n'est pas un test sur un vrai SharePoint.
+Déposer le fichier de la langue voulue (`dist/integrity-hunt-<langue>.html`) : il se suffit à lui-même et ne dépend d'aucun autre fichier. Le test `test_parcours_navigateur[…sharepoint]` rejoue une partie dans une simulation de cet affichage (cadre isolé, scripts interdits, liens forcés vers un nouvel onglet) ; ce n'est pas un test sur un vrai SharePoint.

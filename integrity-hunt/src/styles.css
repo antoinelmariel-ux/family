@@ -96,17 +96,6 @@ a { color: var(--navy); }
 .zoom input:checked + span { background: var(--ink); color: var(--paper); }
 .zoom input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; position: relative; z-index: 1; }
 
-.lang { position: relative; }
-.lang summary { list-style: none; }
-.lang summary::-webkit-details-marker { display: none; }
-.lang summary::after { content: "▾"; font-size: .8em; }
-.lang ul {
-  position: absolute; right: 0; top: calc(100% + 6px); margin: 0; padding: 6px; list-style: none; min-width: 220px;
-  background: var(--paper); border: 2px solid var(--ink); border-radius: 12px; box-shadow: 0 6px 20px rgba(0, 0, 0, .15);
-}
-.lang li a { display: block; padding: .45em .7em; border-radius: 8px; text-decoration: none; color: var(--ink); }
-.lang li a:hover { background: var(--sand); }
-.lang li a[aria-current] { font-weight: 700; background: var(--sand); }
 
 /* compteur : placé en fin de document (les compteurs CSS se lisent dans l'ordre du document),
    affiché dans l'emplacement réservé à gauche de la barre */
@@ -323,9 +312,6 @@ a { color: var(--navy); }
 .onb h2 { font-size: 1.45rem; }
 .eyebrow { font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--rust-text); font-size: .85rem; margin: 0; }
 .hook { font: 700 1.15rem/1.35 var(--font); }
-.langs { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 4px; padding: 0; list-style: none; }
-.langs a { display: inline-block; padding: .4em .85em; border: 2px solid var(--line); border-radius: 999px; text-decoration: none; color: var(--ink); background: #fff; }
-.langs a[aria-current] { border-color: var(--ink); font-weight: 700; }
 .rules { padding-left: 1.4em; }
 .rules li { margin-bottom: .55em; }
 .duo { display: grid; grid-template-columns: 190px 1fr; gap: 24px; align-items: start; }
