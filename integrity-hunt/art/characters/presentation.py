@@ -18,16 +18,16 @@ S_ = 3.0
 
 def marker(x, y, n, tx, ty):
     """Repère numéroté : cercle autour du détail, trait, pastille avec le numéro."""
-    return (circle(x, y, 13, "none", stroke="#c8553d", sw=3)
-            + line(x + (tx - x) * 0.25, y + (ty - y) * 0.25, tx, ty, stroke="#c8553d", sw=2.4)
-            + circle(tx, ty, 17, "#c8553d", stroke="#fbf6ea", sw=2.5)
-            + f'<text x="{tx}" y="{ty + 7}" font-family="Georgia,serif" font-size="20" font-weight="bold" fill="#fbf6ea" '
+    return (circle(x, y, 13, "none", stroke="#e10943", sw=3)
+            + line(x + (tx - x) * 0.25, y + (ty - y) * 0.25, tx, ty, stroke="#e10943", sw=2.4)
+            + circle(tx, ty, 17, "#e10943", stroke="#ffffff", sw=2.5)
+            + f'<text x="{tx}" y="{ty + 7}" font-family="Georgia,serif" font-size="20" font-weight="bold" fill="#ffffff" '
               f'text-anchor="middle">{n}</text>')
 
 
 def doc_svg(body, w, h):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">'
-            f'<rect width="{w}" height="{h}" fill="#f3ead6"/>{body}</svg>')
+            f'<rect width="{w}" height="{h}" fill="#f5f4f1"/>{body}</svg>')
 
 
 # Le suspect ---------------------------------------------------------------------------------
@@ -49,8 +49,8 @@ with open(os.path.join(HERE, "suspect.svg"), "w") as fh:
 q = recurrent(arms={"L": [(10, -92), (28, -102)], "R": [(26, -94), (44, -106)]}, expr="worried", lean=8)
 body = ellipse(200, 600, 110, 14, "#000", sw=0, extra='opacity="0.08"') + q.render(190, 600, 1, S_)
 # point d'interrogation dessiné (pas de texte) : crochet et point
-body += path("M330,150 q0,-40 36,-40 q36,0 36,34 q0,24 -30,34 q-8,4 -8,24", stroke="#3d5a80", sw=9)
-body += circle(364, 232, 7, "#3d5a80", sw=0)
+body += path("M330,150 q0,-40 36,-40 q36,0 36,34 q0,24 -30,34 q-8,4 -8,24", stroke="#1a61ab", sw=9)
+body += circle(364, 232, 7, "#1a61ab", sw=0)
 with open(os.path.join(HERE, "chercheur.svg"), "w") as fh:
     fh.write(doc_svg(body, 440, 640))
 print("ok")

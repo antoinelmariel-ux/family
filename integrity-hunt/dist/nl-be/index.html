@@ -6,23 +6,32 @@
 <meta name="referrer" content="no-referrer">
 <title>Waar zit het risico? — The Integrity Hunt</title>
 <style>
+@font-face { font-family: Roboto; font-style: normal; font-weight: 400; font-display: swap; src: url("../assets/fonts/roboto-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: Roboto; font-style: normal; font-weight: 700; font-display: swap; src: url("../assets/fonts/roboto-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: Roboto; font-style: italic; font-weight: 400; font-display: swap; src: url("../assets/fonts/roboto-latin-400-italic.woff2") format("woff2"); }
 /* The Integrity Hunt — feuille de style du jeu (aucun JavaScript).
    L'état du jeu est porté par des cases à cocher et des boutons radio du formulaire .game,
    lus avec :has(). La navigation entre écrans (accueil, liste, bilan) passe par :target.
    Les règles propres à chaque langue et à chaque scène (bilan, liste) sont ajoutées par tools/build.py. */
 
 :root {
-  --ink: #26283a;
-  --ink-2: #4b4e63;
-  --paper: #fbf6ea;
-  --sand: #f3ead6;
-  --line: #d9ccb0;
-  --rust: #b8452f;
-  --navy: #2f4b73;
-  --green: #3f7a4c;
-  --gold: #c98f12;
-  --plum: #7a4d8c;
-  --focus: #1f6feb;
+  /* couleurs corporate LFB 2026 (nuancier « Couleurs corpo 2026 ») */
+  --text: #1b1b1b;      /* gris 1b1b1b : texte courant */
+  --ink: #143455;       /* bleu corporate foncé : titres, boutons, contours */
+  --ink-2: #4e4d4d;     /* gris 4e4d4d : texte secondaire */
+  --paper: #f7f6f6;     /* arrière-plan f7f6f6 : fiches et barre */
+  --sand: #f5f4f1;      /* arrière-plan f5f4f1 */
+  --page: #eeeeee;      /* gris eeeeee : fond de page */
+  --line: #e0e0de;      /* gris e0e0de : filets */
+  --rust: #e10943;      /* rouge e10943 : situations à risque (repères) */
+  --rust-text: #90172a; /* rouge 90172a : textes en rouge (contraste suffisant) */
+  --navy: #1a61ab;      /* bleu 1a61ab : fausses pistes, liens */
+  --green: #217d60;     /* vert 217d60 */
+  --gold: #996b14;      /* or 996b14 : détails amusants */
+  --plum: #932579;      /* rose 932579 : défi bonus */
+  --focus: #e84a16;     /* orange e84a16 : focus clavier */
+  --veil: rgba(20, 52, 85, .55); /* voile bleu corporate derrière les fiches */
+  --font: Roboto, Arial, sans-serif;
   --bar-h: 58px;
   --L: 250px;   /* diamètre de la loupe */
   --M: 2.6;     /* grossissement de la loupe */
@@ -30,14 +39,17 @@
   color-scheme: light;
 }
 
+/* Roboto (licence SIL OFL 1.1, assets/fonts/OFL-Roboto.txt), embarquée : aucun service extérieur.
+   Les adresses des fichiers sont ajoutées par build.py ; à défaut, Arial. */
+
 *, *::before, *::after { box-sizing: border-box; }
 body {
   margin: 0; overflow: hidden;
-  background: #e9e1cd;
-  color: var(--ink);
-  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--page);
+  color: var(--text);
+  font: 16px/1.5 var(--font);
 }
-h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.2; margin: 0 0 .5em; }
+h1, h2, h3 { font-family: var(--font); font-weight: 700; color: var(--ink); line-height: 1.2; margin: 0 0 .5em; }
 p { margin: 0 0 .8em; }
 a { color: var(--navy); }
 .sr {
@@ -58,7 +70,7 @@ a { color: var(--navy); }
 }
 .btn:hover, .close:hover, button:hover, .tog:hover > span { background: #fff; }
 .btn.primary { background: var(--ink); color: var(--paper); }
-.btn.primary:hover { background: #3a3d55; }
+.btn.primary:hover { background: var(--navy); border-color: var(--navy); }
 .tog { display: inline-flex; position: relative; }
 .tog > input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
 .tog > span::before {
@@ -76,12 +88,12 @@ a { color: var(--navy); }
   position: relative; flex: none; z-index: 2000; min-height: var(--bar-h);
   display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
   padding: 8px 12px 8px 250px;
-  background: rgba(251, 246, 234, .96); border-bottom: 2px solid var(--line);
+  background: rgba(247, 246, 246, .97); border-bottom: 3px solid var(--ink);
   box-shadow: 0 2px 10px rgba(0, 0, 0, .08);
 }
 .bar:focus { outline: none; }
-.bar .brand { font-family: Georgia, serif; font-weight: 700; margin-right: auto; white-space: nowrap; }
-.bar .brand small { display: block; font: 600 .7rem/1 system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--rust); }
+.bar .brand { font-family: var(--font); font-weight: 700; margin-right: auto; white-space: nowrap; }
+.bar .brand small { display: block; font: 700 .7rem/1 var(--font); letter-spacing: .08em; text-transform: uppercase; color: var(--rust-text); }
 .zoom { display: inline-flex; align-items: center; gap: 2px; border: 0; margin: 0; padding: 0; }
 .zoom legend { float: left; font-size: .85rem; font-weight: 600; margin-right: 6px; padding: 0; }
 .zoom label { position: relative; }
@@ -115,8 +127,8 @@ a { color: var(--navy); }
   display: flex; flex-direction: column; gap: 3px; pointer-events: none;
 }
 .status .lbl { font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
-.status .val { font: 700 1.25rem/1 Georgia, serif; }
-.status .val .n-risk { color: var(--rust); }
+.status .val { font: 700 1.25rem/1 var(--font); }
+.status .val .n-risk { color: var(--rust-text); }
 .pips { display: flex; gap: 4px; }
 .pips i { width: 16px; height: 6px; border-radius: 3px; background: var(--line); }
 .n-risk::before { content: counter(risk); }
@@ -174,9 +186,9 @@ a { color: var(--navy); }
 .mark::after {
   content: var(--kg); position: absolute; right: -12px; top: -12px; width: 24px; height: 24px;
   display: grid; place-items: center; border-radius: 50%; border: 2px solid #fff;
-  background: var(--kc); color: #fff; font: 700 14px/1 system-ui, sans-serif;
+  background: var(--kc); color: #fff; font: 700 14px/1 var(--font);
 }
-.k-risk { --kc: var(--rust); --kg: "!"; }
+.k-risk { --kc: var(--rust); --kt: var(--rust-text); --kg: "!"; }
 .k-decoy { --kc: var(--navy); --kg: "✓"; }
 .k-fun { --kc: var(--gold); --kg: "☺"; }
 .k-badge { --kc: var(--plum); --kg: "★"; }
@@ -186,12 +198,12 @@ a { color: var(--navy); }
 }
 .game:has(#solutions:checked) .z.k-risk:not(:has(> .t:checked)) > .mark::after { content: "?"; }
 .z:target > .mark { animation: pulse 1s ease-in-out 3; }
-@keyframes pulse { 50% { box-shadow: 0 0 0 10px rgba(184, 69, 47, .35); } }
+@keyframes pulse { 50% { box-shadow: 0 0 0 10px rgba(225, 9, 67, .35); } }
 
 /* ---------- loupe (souris uniquement) ---------- */
 @media (hover: hover) and (pointer: fine) {
   .game:has(#loupe:checked) .map {
-    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ccircle cx='13' cy='13' r='9' fill='none' stroke='%23fff' stroke-width='5'/%3E%3Cline x1='20' y1='20' x2='29' y2='29' stroke='%23fff' stroke-width='7' stroke-linecap='round'/%3E%3Ccircle cx='13' cy='13' r='9' fill='none' stroke='%2326283a' stroke-width='3'/%3E%3Cline x1='20' y1='20' x2='29' y2='29' stroke='%2326283a' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") 13 13, zoom-in;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ccircle cx='13' cy='13' r='9' fill='none' stroke='%23fff' stroke-width='5'/%3E%3Cline x1='20' y1='20' x2='29' y2='29' stroke='%23fff' stroke-width='7' stroke-linecap='round'/%3E%3Ccircle cx='13' cy='13' r='9' fill='none' stroke='%23143455' stroke-width='3'/%3E%3Cline x1='20' y1='20' x2='29' y2='29' stroke='%23143455' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") 13 13, zoom-in;
   }
   .game:has(#loupe:checked) .cells i:hover::after,
   .game:has(#loupe:checked) .hit i:hover::after {
@@ -211,7 +223,7 @@ a { color: var(--navy); }
 /* ---------- fiches des scènes ---------- */
 .backdrop, .panel { display: none; }
 .z:has(> .t:checked):has(> .c:checked) > .backdrop {
-  display: block; position: fixed; inset: 0; z-index: 2400; background: rgba(38, 40, 58, .55); cursor: pointer;
+  display: block; position: fixed; inset: 0; z-index: 2400; background: var(--veil); cursor: pointer;
 }
 .z:has(> .t:checked):has(> .c:checked) > .panel { display: block; }
 /* la case « fiche ouverte » sert de bouton de fermeture : invisible, son focus s'affiche sur le bouton */
@@ -227,7 +239,7 @@ a { color: var(--navy); }
 .panel.p-fun, .panel.p-badge { width: min(560px, calc(100vw - 24px)); }
 .panel.p-decoy { width: min(760px, calc(100vw - 24px)); }
 .panel .close, .sheet .close { float: right; margin: 0 0 10px 14px; position: sticky; top: 0; z-index: 1; }
-.kicker { font-size: .78rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: var(--kc, var(--rust)); margin: 0 0 .3em; }
+.kicker { font-size: .78rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--kt, var(--kc, var(--rust-text))); margin: 0 0 .3em; }
 .panel h2 { font-size: 1.7rem; }
 .panel h3 { font-size: 1.02rem; margin: 1em 0 .3em; color: var(--ink); }
 .pb { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 22px; align-items: start; clear: both; }
@@ -237,20 +249,20 @@ a { color: var(--navy); }
   background-image: var(--img); background-repeat: no-repeat; background-color: var(--sand);
 }
 .p-fun .shot, .p-badge .shot { max-width: 420px; margin: 0 auto; }
-.lead { font: 700 1.25rem/1.3 Georgia, serif; color: var(--kc); }
+.lead { font: 700 1.25rem/1.3 var(--font); color: var(--kt, var(--kc)); }
 .context { font-style: italic; color: var(--ink-2); border-left: 4px solid var(--kc); padding-left: 12px; }
 .todo { border: 2px dashed var(--line); border-radius: 10px; padding: 8px 12px; color: var(--ink-2); font-size: .92rem; background: #fff; }
 .panel .foot { clear: both; margin-top: 16px; text-align: right; }
 .count-badge { font-weight: 700; color: var(--plum); }
 
 /* ---------- liste et bilan (écrans ciblés par une ancre) ---------- */
-.sheet { display: none; border-top-color: var(--ink); box-shadow: 0 0 0 100vmax rgba(38, 40, 58, .55), 0 20px 60px rgba(0, 0, 0, .35); }
+.sheet { display: none; border-top-color: var(--ink); box-shadow: 0 0 0 100vmax var(--veil), 0 20px 60px rgba(0, 0, 0, .35); }
 .sheet:target { display: block; }
 .sheet:target ~ .banner { display: none !important; }
 .sheet h2 { font-size: 1.8rem; }
 .tally { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 16px; padding: 0; list-style: none; }
 .tally li { background: #fff; border: 2px solid var(--line); border-radius: 10px; padding: 6px 12px; font-size: .92rem; }
-.tally b { font: 700 1.15rem Georgia, serif; }
+.tally b { font: 700 1.15rem var(--font); }
 .items { margin: 0 0 18px; padding: 0; list-style: none; display: grid; gap: 8px; }
 .items > li {
   display: grid; grid-template-columns: 2.2em 1fr; gap: 4px 10px; align-items: start;
@@ -258,21 +270,21 @@ a { color: var(--navy); }
 }
 .items .num {
   grid-row: span 2; width: 2em; height: 2em; display: grid; place-items: center; border-radius: 50%;
-  background: var(--line); font-weight: 800;
+  background: var(--line); font-weight: 700;
 }
 .items .fd { display: none; }   /* affiché quand la situation est trouvée (règles de build.py) */
 .items p:last-child { margin-bottom: 0; }
 .items .nf .st { color: var(--ink-2); font-style: italic; }
 .items details { margin-top: 4px; }
 .items summary { cursor: pointer; color: var(--navy); font-weight: 600; }
-.items .fd strong { font-family: Georgia, serif; font-size: 1.05rem; }
+.items .fd strong { font-family: var(--font); font-size: 1.05rem; }
 .items .fd p { margin: .3em 0; font-size: .95rem; }
 .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; }
 .note { font-size: .88rem; color: var(--ink-2); margin: 4px 0 0; }
 
 .end-all { display: none; }
-.big { font: 600 1.3rem/1.4 Georgia, serif; }
-.sig { font: italic 700 1.15rem Georgia, serif; color: var(--rust); }
+.big { font: 600 1.3rem/1.4 var(--font); }
+.sig { font: italic 700 1.15rem var(--font); color: var(--rust-text); }
 .lessons > li { grid-template-columns: 2.2em 1fr; }
 .lessons .num { grid-row: auto; }
 .badge-done { display: none; color: var(--plum); font-weight: 700; }
@@ -284,13 +296,13 @@ a { color: var(--navy); }
   background: var(--ink); color: var(--paper); box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
   align-items: center; gap: 14px; flex-wrap: wrap;
 }
-.banner p { margin: 0; flex: 1; font: 700 1.1rem Georgia, serif; }
+.banner p { margin: 0; flex: 1; font: 700 1.1rem var(--font); }
 .banner .btn { border-color: var(--paper); }
 
 /* ---------- accueil (règles, suspect, bonus) ---------- */
 .onb {
   display: none; position: fixed; inset: 0; z-index: 3000; overflow: auto; padding: 16px;
-  background: rgba(38, 40, 58, .6); align-items: center; justify-content: center;
+  background: var(--veil); align-items: center; justify-content: center;
 }
 html:not(:has(:target)) .onb, .onb:has(:target) { display: flex; }
 .onb-card {
@@ -303,8 +315,8 @@ html:not(:has(:target)) .onb, .onb:has(:target) { display: flex; }
 .stepno { font-size: .8rem; font-weight: 700; color: var(--ink-2); letter-spacing: .06em; text-transform: uppercase; }
 .onb h1 { font-size: clamp(1.9rem, 4.5vw, 2.8rem); margin-top: .1em; }
 .onb h2 { font-size: 1.7rem; }
-.eyebrow { font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--rust); font-size: .85rem; margin: 0; }
-.hook { font: 700 1.3rem/1.35 Georgia, serif; }
+.eyebrow { font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--rust-text); font-size: .85rem; margin: 0; }
+.hook { font: 700 1.3rem/1.35 var(--font); }
 .langs { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 4px; padding: 0; list-style: none; }
 .langs a { display: inline-block; padding: .4em .85em; border: 2px solid var(--line); border-radius: 999px; text-decoration: none; color: var(--ink); background: #fff; }
 .langs a[aria-current] { border-color: var(--ink); font-weight: 700; }
@@ -316,7 +328,7 @@ html:not(:has(:target)) .onb, .onb:has(:target) { display: flex; }
 .traits li { counter-increment: tr; display: flex; gap: 10px; align-items: baseline; margin-bottom: .4em; }
 .traits li::before {
   content: counter(tr); flex: none; width: 1.6em; height: 1.6em; border-radius: 50%; display: grid; place-items: center;
-  background: var(--rust); color: #fff; font-weight: 800; font-size: .9rem;
+  background: var(--rust); color: #fff; font-weight: 700; font-size: .9rem;
 }
 .warn { background: #fff; border-left: 5px solid var(--rust); padding: 10px 14px; border-radius: 0 10px 10px 0; }
 .nav { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: flex-end; margin-top: 18px; }

@@ -32,7 +32,8 @@ Aucune connexion extérieure, aucun cookie, aucune donnée collectée. La progre
 | [`brief/BRIEF.md`](brief/BRIEF.md) | Brief créatif et technique de référence |
 | [`docs/MAINTENANCE.md`](docs/MAINTENANCE.md) | Modifier un texte, une zone ou une langue, puis régénérer |
 | `content/<langue>.json` | Tous les textes, une langue par fichier (`es-MX.json` ne contient que les écarts avec `es.json`) |
-| `src/styles.css` | Feuille de style du jeu |
+| `src/styles.css` | Feuille de style du jeu (couleurs corporate LFB 2026 en tête de fichier) |
+| `assets/fonts/` | Police Roboto embarquée (licence SIL OFL 1.1, `OFL-Roboto.txt`) ; Arial à défaut |
 | `tools/build.py` | Génère `dist/` (Python standard, sans dépendance) |
 | `tools/make_assets.py` | Prépare les images (`assets/`) à partir de l'illustration |
 | `art/` | Illustration en blocs SVG et zones cliquables (voir [`art/README.md`](art/README.md)) |

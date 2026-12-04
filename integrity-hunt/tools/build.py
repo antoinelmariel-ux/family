@@ -246,7 +246,7 @@ def build_page(cur, hl, c, mono, langs_meta, zones, css, img):
 <meta name="referrer" content="no-referrer">
 <title>{esc(u["page_title"])}</title>
 <style>
-{css}
+{img['fonts']}{css}
 .game {{ --img: url("{img['campus']}"); }}
 {dyn}
 </style>
@@ -348,12 +348,23 @@ def build_page(cur, hl, c, mono, langs_meta, zones, css, img):
 """
 
 
-def data_uri(path):
+FONTS = [("roboto-latin-400-normal", 400, "normal"), ("roboto-latin-700-normal", 700, "normal"),
+         ("roboto-latin-400-italic", 400, "italic")]
+
+
+def data_uri(path, mime="image/webp"):
     with open(path, "rb") as fh:
-        return "data:image/webp;base64," + base64.b64encode(fh.read()).decode("ascii")
+        return f"data:{mime};base64," + base64.b64encode(fh.read()).decode("ascii")
+
+
+def font_faces(urls):
+    """Roboto embarquée (licence SIL OFL 1.1) : jamais chargée depuis un service extérieur."""
+    return "".join(f'@font-face {{ font-family: Roboto; font-style: {st}; font-weight: {w}; font-display: swap; '
+                   f'src: url("{urls[name]}") format("woff2"); }}\n' for name, w, st in FONTS)
 
 
 def chooser(langs_meta, contents):
+    faces = font_faces({n: f"assets/fonts/{n}.woff2" for n, _, _ in FONTS})
     items = "".join(
         f'<li lang="{hl}"><a href="{d}/index.html" hreflang="{hl}"><strong>{esc(n)}</strong>'
         f'<span>{esc(contents[d]["ui"]["title"])}</span></a></li>' for d, hl, n in langs_meta)
@@ -364,17 +375,18 @@ def chooser(langs_meta, contents):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Integrity Hunt</title>
 <style>
-body {{ margin: 0; min-height: 100vh; display: grid; place-items: center; background: #e9e1cd; color: #26283a;
-  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }}
-main {{ width: min(560px, calc(100vw - 24px)); background: #fbf6ea; border-radius: 18px; padding: 28px;
-  border-top: 8px solid #b8452f; box-shadow: 0 20px 60px rgba(0,0,0,.2); }}
-h1 {{ font-family: Georgia, serif; margin: 0 0 16px; }}
+{faces}body {{ margin: 0; min-height: 100vh; display: grid; place-items: center; background: #eeeeee; color: #1b1b1b;
+  font: 16px/1.5 Roboto, Arial, sans-serif; }}
+main {{ width: min(560px, calc(100vw - 24px)); background: #f7f6f6; border-radius: 18px; padding: 28px;
+  border-top: 8px solid #e10943; box-shadow: 0 20px 60px rgba(0,0,0,.2); }}
+h1 {{ color: #143455; margin: 0 0 16px; }}
 ul {{ list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }}
-a {{ display: flex; justify-content: space-between; gap: 12px; padding: 12px 16px; border: 2px solid #d9ccb0; border-radius: 12px;
+a {{ display: flex; justify-content: space-between; gap: 12px; padding: 12px 16px; border: 2px solid #e0e0de; border-radius: 12px;
   color: inherit; text-decoration: none; background: #fff; }}
-a:hover {{ border-color: #26283a; }}
-a:focus-visible {{ outline: 3px solid #1f6feb; outline-offset: 2px; }}
-span {{ color: #4b4e63; font-family: Georgia, serif; font-style: italic; text-align: right; }}
+a:hover {{ border-color: #143455; }}
+a:focus-visible {{ outline: 3px solid #e84a16; outline-offset: 2px; }}
+strong {{ color: #143455; }}
+span {{ color: #4e4d4d; text-align: right; }}
 </style>
 </head>
 <body>
@@ -405,8 +417,11 @@ def main():
     os.makedirs(os.path.join(DIST, "monofichier"))
     for f in ("campus.webp", "suspect.webp", "chercheur.webp"):
         shutil.copy(os.path.join(ROOT, "assets", f), os.path.join(DIST, "assets", f))
+    shutil.copytree(os.path.join(ROOT, "assets", "fonts"), os.path.join(DIST, "assets", "fonts"))
     ext = {k: f"../assets/{k}.webp" for k in ("campus", "suspect", "chercheur")}
     mono = {k: data_uri(os.path.join(ROOT, "assets", f"{k}.webp")) for k in ext}
+    ext["fonts"] = font_faces({n: f"../assets/fonts/{n}.woff2" for n, _, _ in FONTS})
+    mono["fonts"] = font_faces({n: data_uri(os.path.join(ROOT, "assets", "fonts", n + ".woff2"), "font/woff2") for n, _, _ in FONTS})
     for d, hl, _ in langs_meta:
         os.makedirs(os.path.join(DIST, d))
         with open(os.path.join(DIST, d, "index.html"), "w", encoding="utf-8") as fh:
