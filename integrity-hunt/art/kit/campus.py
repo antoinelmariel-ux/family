@@ -41,7 +41,7 @@ class Block:
         svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{self.x0} {self.y0} {BW} {BH}" width="{BW}" height="{BH}">'
                + defs(seed=5)
                + f'<clipPath id="emprise"><rect x="{self.x0}" y="{self.y0}" width="{BW}" height="{BH}"/></clipPath>'
-               + f'<g clip-path="url(#emprise)"><g filter="url(#ink)">{frag}</g></g>'
+               + f'<g clip-path="url(#emprise)">{ink_wrap(frag)}</g>'
                + paper_overlay(BW, BH, self.x0, self.y0) + "</svg>")
         with open(os.path.join(BLOCKS_DIR, name + ".svg"), "w") as fh:
             fh.write(svg)

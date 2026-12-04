@@ -9,6 +9,9 @@ L'illustration est construite **bloc par bloc**, chaque bloc étant une zone du 
 | Chemin | Rôle |
 |---|---|
 | `kit/kit.py` | Kit commun : palette, projection, personnages paramétrables (`Person`, `rand_person`), objets, filtre « encre » et grain papier |
+| `kit/toon.py` | Nouveau générateur « dessiné à la main » : têtes, traits d'épaisseur variable (`brush`), raccords exacts entre traits (`meet`), corrupteur et acheteuse de la situation 01 |
+| `kit/toonperson.py` | `ToonPerson` : personnage de scène du nouveau générateur, même interface que `kit.Person` (utilisé par le bloc 01) |
+| `kit/inspect.js` | Rendus séparés trait / remplissage et géométrie des traits, pour les tests de jonction |
 | `kit/campus.py` | Éléments partagés : constantes du master, classe `Block`, mobilier, structure des bâtiments, objets de raccord |
 | `assemble.py` | Assemblage des blocs en `master.svg` + `master.zones.json` + `previews/master.jpg` |
 | `kit/render.js` | Rendu PNG d'un SVG avec Playwright : `node kit/render.js in.svg out.png [échelle] [x y l h]` |
@@ -26,13 +29,15 @@ python3 assemble.py          # régénère tous les blocs, assemble, produit pre
 ## Tests
 
 ```
-python3 -m pytest tests -q                      # environ 15 s, demande node + Playwright (déjà présents)
+python3 -m pytest tests -q                      # environ 2 min, demande node + Playwright (déjà présents)
 UPDATE_BASELINES=1 python3 -m pytest tests -q   # après un changement visuel voulu : régénère les images de référence
 ```
 
 | Fichier | Ce qui est vérifié |
 |---|---|
 | `tests/test_toon.py` | Pour chaque personnage du registre `CHARACTERS` et chaque expression : yeux dans la tête ; pupilles dans les yeux et sous la paupière ; verres de lunettes séparés, chaque œil dans son verre, pont qui relie les deux verres ; mains et accessoires attachés (poignet, cadeau, boucle d'oreille) ; SVG valide, sans NaN ni filtre de tremblé ; ids uniques et références résolues quand plusieurs personnages partagent un document ; rendu d'un seul tenant (aucun morceau qui flotte) ; aucun changement visuel par rapport aux images de `tests/baselines/`. |
+| `tests/test_toonperson.py` | Personnages de scène du nouveau générateur, dans toutes les poses (`ARMS`), assis, de dos, en marche, en fauteuil, en sieste, avec chaque coiffure, chapeau et tenue : SVG valide et net (aucun filtre) ; rendu d'un seul tenant ; **jonctions** (contours fermés, aucun trait qui dépasse) ; **perspective** (pied du fond plus haut, ombre au sol projetée avec la pente des lignes de fuite de la pièce) ; **lumière** (ombre propre du buste à droite de l'écran, quel que soit le sens du personnage). Bloc 01 : au moins 50 personnages du nouveau générateur, aucun pris dans le filtre de tremblé, décor toujours tremblé. |
+| `tests/lines.py` | Outil d'analyse des traits utilisé par les tests de jonction : contours ouverts, traits qui dépassent, raccords manqués de peu, bouts qui dépassent après un croisement. |
 | `tests/test_pipeline.py` | Assemblage du master sans erreur ; master et fragments de blocs valides ; zones cliquables dans le master et dans leur bloc ; situations à risque sans chevauchement ; corrupteur présent ; toutes les poses du générateur `kit.py` se calculent. |
 
 Les tests ont été vérifiés en réintroduisant volontairement six défauts : les verres qui se chevauchent (bug signalé), une boucle d'oreille décrochée, une pupille cachée par la paupière, une main détachée du bras, une couleur modifiée et un filtre de tremblé ajouté. Chacun fait échouer au moins un test. Ils ont aussi révélé un défaut réel, corrigé depuis : l'apiculteur du bloc 02 et sa zone cliquable débordaient du haut de l'image.
@@ -78,6 +83,21 @@ Deuxième méthode, construite sur le modèle du pen « CSS Cartoon » d'Alvaro 
 - **Raccords soignés :** épaule arrondie qui prolonge l'emmanchure, coude fermé par une rotule, bras du fond masqué plutôt qu'à moitié visible.
 - **Aucun filtre de tremblé :** le dessin reste net.
 
+### Dans les scènes : `ToonPerson` (`kit/toonperson.py`)
+
+Le bloc 01 dessine ses 55 personnages avec le nouveau générateur. Il suffit de deux lignes en tête de bloc : `from toonperson import use_toon` puis `Person = use_toon()`. Le bloc 02 utilise encore l'ancien générateur.
+
+- **Même interface que `kit.Person`** : mêmes paramètres, mêmes poses (`ARMS`), même squelette ; seul le dessin change.
+- **Tête du nouveau générateur**, ramenée à l'échelle du corps. La tête et le cou tournent ensemble autour de la base du cou, ce qui garde l'oreille et le cou raccordés quand le personnage penche la tête.
+- **Membres d'un seul tenant**, arrondis au coude et au genou. Le contour d'un bras posé sur le buste s'arrête au buste, sans anneau de traits à l'emmanchure.
+- **Perspective** (projection oblique de la pièce) :
+  - le pied du fond est un peu plus haut et un peu plus à droite ;
+  - les membres du fond sont plus sombres et dessinés derrière ;
+  - l'ombre au sol est un disque du sol projeté.
+- **Lumière unique en haut à gauche** de la scène : l'ombre propre est toujours à droite de l'écran.
+- **Net :** `ink_wrap()` (`kit/kit.py`) n'applique le tremblé « encre » qu'au décor. Les personnages, balisés `<!--toon-->`, y échappent.
+- **Limite :** à l'échelle de la scène, les mains restent simplifiées (poing, main ouverte, doigt tendu). Elles n'ont pas le détail des deux personnages de `kit/toon.py`.
+
 ## Conventions communes (indispensables à la fusion)
 
 - **Repère global :** chaque bloc dessine directement dans le repère du master, à l'emprise (colonne × 2 600, ligne × 1 540). Les pièces du bâtiment administratif ont toutes leur origine X à `OX = 215`, ce qui fait se raccorder parquets, plinthes et dalles.
@@ -97,7 +117,7 @@ Deuxième méthode, construite sur le modèle du pen « CSS Cartoon » d'Alvaro 
 | **Ligne 2** | B05 Admin ouest bas : salles de réunion [05], bureaux admin [09] | B06 Hall d'accueil des partenaires [07] et parvis | B07 Restaurant et terrasse | B08 Site de production |
 | **Ligne 3** | B09 Allées et parking vélos [10] | B10 Jardins et circulation | B11 Quai logistique [03] | B12 Entrepôt |
 
-**Fusion (`assemble.py`) :** chaque bloc est découpé à son emprise, puis le tremblé « encre » et le grain papier sont appliqués une seule fois sur l'ensemble. Trois règles de raccord :
+**Fusion (`assemble.py`) :** chaque bloc est découpé à son emprise, puis le tremblé « encre » est appliqué au décor seulement (`ink_wrap`, les personnages du nouveau générateur restent nets). Le grain papier est appliqué une seule fois sur l'ensemble. Trois règles de raccord :
 1. **Cloison à la couture :** à l'intérieur d'un bâtiment, une cloison coupée tombe pile sur la limite des blocs (bloc 01 | bloc 02 : `ADMIN_SPLIT_X`). Le bloc de droite dessine sa section et sa face. Le bloc de gauche ne place rien dans les 40 unités qui la précèdent.
 2. **Objets de raccord :** un objet à cheval sur deux blocs (édicule du toit, arbre…) est défini une seule fois dans `campus.py` et appelé par les deux blocs. Le découpage reconstitue l'objet entier.
 3. **Structures continues** (toit, dalles, ciel) : chaque bloc les dessine avec les mêmes fonctions et les mêmes paramètres, un peu au-delà de son emprise.

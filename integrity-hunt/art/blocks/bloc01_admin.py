@@ -17,6 +17,9 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "kit"))
 from campus import *  # noqa
+from toonperson import use_toon
+
+Person = use_toon()   # bloc dessiné avec le nouveau générateur : tous les personnages sont des ToonPerson
 
 B = Block(1, 0, 0, "Bâtiment administratif ouest : toit, Achats, Finance")
 zone, art = B.zone, B.art

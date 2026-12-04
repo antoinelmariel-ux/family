@@ -8,6 +8,7 @@ Conventions (identiques pour tous les blocs, condition pour pouvoir les fusionne
   au niveau du bloc.
 """
 import math
+import re
 import random
 
 INK = "#2a211c"
@@ -1015,6 +1016,18 @@ def defs(seed=3):
     <line x1="0" y1="0" x2="0" y2="9" stroke="{INK}" stroke-width="1.1" opacity="0.45"/>
   </pattern>
 </defs>"""
+
+
+def ink_wrap(frag):
+    """Applique le tremblé d'encre (#ink) au décor seulement : les personnages du nouveau générateur
+    (balisés <!--toon-->…<!--/toon-->) restent nets, sans casser l'ordre de superposition."""
+    out = []
+    for part in re.split(r"(<!--toon-->.*?<!--/toon-->)", frag, flags=re.S):
+        if part.startswith("<!--toon-->"):
+            out.append(part)
+        elif part.strip():
+            out.append(f'<g filter="url(#ink)">{part}</g>')
+    return "".join(out)
 
 
 def paper_overlay(w, h, x=0, y=0):

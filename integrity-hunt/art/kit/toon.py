@@ -13,6 +13,7 @@ Repère : la tête tient dans une boîte de 100 × 100 (celle du pen), personnag
 import math
 
 INK = "#231c19"
+WIDTH_K = 1.0     # multiplicateur des épaisseurs de trait (tête réduite à l'échelle d'une scène)
 
 
 def f(v):
@@ -69,7 +70,8 @@ def brush(P, w, color=INK, extra="", hl=False, taper=(True, True)):
     taper : effiler (ou non) le début et la fin ; un bout qui s'appuie franchement sur un autre trait reste plein."""
     if len(P) < 2:
         return ""
-    wf = w if callable(w) else (lambda u, w=w: w)
+    w0 = w
+    wf = (lambda u: w0(u) * WIDTH_K) if callable(w0) else (lambda u: w0 * WIDTH_K)
     L = [0.0]
     for i in range(1, len(P)):
         L.append(L[-1] + math.dist(P[i], P[i - 1]))
@@ -208,6 +210,9 @@ def head(cv, skin, skin_dark, eyes="calme", mouth="sourire", brows="calme", nose
     # cheveux, puis sourcils par-dessus (convention cartoon : un sourcil levé peut mordre sur la frange)
     o.append(hair_front)
     o.append(brows)
+    if face.get("no_ear"):
+        o.append(extra_top)
+        return "".join(o)
     ear = EAR
     o.append(shape(ear, skin))
     nl = face.get("neck", (20, 50))[0]
