@@ -14,6 +14,7 @@
     "next": "Suivant",
     "previous": "Précédent",
     "start": "Commencer l'exploration",
+    "skip_intro": "Passer l'introduction",
     "step": "Étape {n} sur 4",
     "rules_title": "Les règles du jeu",
     "rules": [
@@ -44,6 +45,7 @@
     "decoys_label": "Fausses pistes",
     "fun_label": "Détails amusants",
     "badge_label": "Badge",
+    "bonus_tally_badge": "Apparitions du collègue au badge",
     "zoom": "Zoom",
     "loupe": "Loupe",
     "list": "Liste des situations",
@@ -71,7 +73,9 @@
     "list_intro": "Les situations découvertes s'affichent ici. Pour les autres, un indice peut vous mettre sur la voie.",
     "not_found": "Pas encore trouvée",
     "hint": "Indice",
-    "reopen": "Revoir la fiche",
+    "review": "Revoir l'explication",
+    "see_in_image": "Voir dans l'illustration",
+    "situation_n": "Situation {n}",
     "solutions": "Afficher les solutions dans l'illustration",
     "solutions_note": "Les dix situations seront entourées dans l'image.",
     "see_results": "Voir le bilan",
@@ -176,27 +180,90 @@
     }
   },
   "decoys": {
-    "l-anniversaire": ["Anniversaire entre collègues", "Un cadeau entre collègues pour un anniversaire, offert ouvertement, sans lien avec une décision professionnelle."],
-    "l-echantillon": ["Remise d'un échantillon technique", "Un fournisseur remet un échantillon technique, avec son bordereau, pour une évaluation. C'est une pratique normale."],
-    "l-felicitations": ["Des félicitations", "Un manager félicite un collaborateur pour son travail. Aucun avantage n'est en jeu."],
-    "l-controle": ["Des documents contrôlés", "Des documents vérifiés à la loupe, cochés et validés : c'est le contrôle interne qui fonctionne."],
-    "l-maintenance": ["Une vraie prestation", "Un prestataire réalise réellement la prestation prévue, ici la maintenance de l'éclairage. Le service est rendu, la facture est justifiée."],
-    "l-visio": ["Une visioconférence", "Une visioconférence de travail avec un partenaire étranger, dans un cadre normal."],
-    "l-candidats": ["Des candidats en attente", "Des candidats attendent leur entretien. Le recrutement suit son cours habituel."],
-    "l-accueil": ["Un nouvel arrivant", "Un nouvel arrivant reçoit son kit d'accueil. Rien d'anormal."],
-    "l-conference": ["Une conférence", "Un professionnel de santé présente ses travaux devant un public : c'est l'objet même d'un congrès scientifique."],
-    "l-documentation": ["Une documentation scientifique", "Un délégué remet une documentation scientifique à un professionnel de santé : une information en lien avec le programme du congrès."],
-    "l-audit": ["Un audit qualité", "Un auditeur qualité contrôle et valide les cahiers de laboratoire."],
-    "l-photos": ["Des photos de vacances", "Des collègues se montrent leurs photos de vacances pendant la pause. Aucune décision n'est en jeu."],
-    "l-copies": ["Trois copies", "Trois copies d'un même document, préparées pour une réunion. Rien à voir avec un fractionnement de dépense."],
-    "l-selection": ["Une sélection de fournisseurs", "Une réunion de sélection des fournisseurs qui se déroule normalement, sans lien personnel apparent avec le candidat."],
-    "l-trophee": ["Un trophée", "Un manager remet un trophée à une collaboratrice pour la féliciter, devant ses collègues."],
-    "l-dejeuner": ["Un déjeuner de travail", "Un déjeuner de travail modeste : sandwichs, eau et documents de travail."],
-    "l-technicien": ["Un technicien externe", "Un technicien externe intervient réellement sur la ligne de conditionnement, avec l'opérateur."],
-    "l-kiosque": ["Une pause café", "Des collègues discutent autour d'un café. Une conversation ordinaire."],
-    "l-depart": ["Un pot de départ", "Un cadeau collectif pour une collègue qui part à la retraite : un geste convivial entre collègues."],
-    "l-garde": ["Un contrôle au poste de garde", "Un chauffeur fait contrôler et tamponner ses documents de transport : la procédure normale."],
-    "l-livraison": ["Une livraison", "Un livreur remet un colis contre signature : la procédure normale de réception."]
+    "l-anniversaire": [
+      "Anniversaire entre collègues",
+      "Un cadeau entre collègues pour un anniversaire, offert ouvertement, sans lien avec une décision professionnelle."
+    ],
+    "l-echantillon": [
+      "Remise d'un échantillon technique",
+      "Un fournisseur remet un échantillon technique, avec son bordereau, pour une évaluation. C'est une pratique normale."
+    ],
+    "l-felicitations": [
+      "Des félicitations",
+      "Un manager félicite un collaborateur pour son travail. Aucun avantage n'est en jeu."
+    ],
+    "l-controle": [
+      "Des documents contrôlés",
+      "Des documents vérifiés à la loupe, cochés et validés : c'est le contrôle interne qui fonctionne."
+    ],
+    "l-maintenance": [
+      "Une vraie prestation",
+      "Un prestataire réalise réellement la prestation prévue, ici la maintenance de l'éclairage. Le service est rendu, la facture est justifiée."
+    ],
+    "l-visio": [
+      "Une visioconférence",
+      "Une visioconférence de travail avec un partenaire étranger, dans un cadre normal."
+    ],
+    "l-candidats": [
+      "Des candidats en attente",
+      "Des candidats attendent leur entretien. Le recrutement suit son cours habituel."
+    ],
+    "l-accueil": [
+      "Un nouvel arrivant",
+      "Un nouvel arrivant reçoit son kit d'accueil. Rien d'anormal."
+    ],
+    "l-conference": [
+      "Une conférence",
+      "Un professionnel de santé présente ses travaux devant un public : c'est l'objet même d'un congrès scientifique."
+    ],
+    "l-documentation": [
+      "Une documentation scientifique",
+      "Un délégué remet une documentation scientifique à un professionnel de santé : une information en lien avec le programme du congrès."
+    ],
+    "l-audit": [
+      "Un audit qualité",
+      "Un auditeur qualité contrôle et valide les cahiers de laboratoire."
+    ],
+    "l-photos": [
+      "Des photos de vacances",
+      "Des collègues se montrent leurs photos de vacances pendant la pause. Aucune décision n'est en jeu."
+    ],
+    "l-copies": [
+      "Trois copies",
+      "Trois copies d'un même document, préparées pour une réunion. Rien à voir avec un fractionnement de dépense."
+    ],
+    "l-selection": [
+      "Une sélection de fournisseurs",
+      "Une réunion de sélection des fournisseurs qui se déroule normalement, sans lien personnel apparent avec le candidat."
+    ],
+    "l-trophee": [
+      "Un trophée",
+      "Un manager remet un trophée à une collaboratrice pour la féliciter, devant ses collègues."
+    ],
+    "l-dejeuner": [
+      "Un déjeuner de travail",
+      "Un déjeuner de travail modeste : sandwichs, eau et documents de travail."
+    ],
+    "l-technicien": [
+      "Un technicien externe",
+      "Un technicien externe intervient réellement sur la ligne de conditionnement, avec l'opérateur."
+    ],
+    "l-kiosque": [
+      "Une pause café",
+      "Des collègues discutent autour d'un café. Une conversation ordinaire."
+    ],
+    "l-depart": [
+      "Un pot de départ",
+      "Un cadeau collectif pour une collègue qui part à la retraite : un geste convivial entre collègues."
+    ],
+    "l-garde": [
+      "Un contrôle au poste de garde",
+      "Un chauffeur fait contrôler et tamponner ses documents de transport : la procédure normale."
+    ],
+    "l-livraison": [
+      "Une livraison",
+      "Un livreur remet un colis contre signature : la procédure normale de réception."
+    ]
   },
   "fun": {
     "h-vent": "Une feuille emportée par le vent.",
