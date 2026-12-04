@@ -78,7 +78,7 @@ Au congrès scientifique, du côté des stands.
 
 **1. La scène**
 
-Dans une salle de réunion, un prestataire présente son offre aux personnes en charge de l'appel d'offre. Une des personnes lui fait un clin d'œil ; devant elle, une photo de vacances où ils posent ensemble.
+Dans une salle de réunion, un prestataire présente son offre aux personnes en charge de l'appel d'offres. Une des personnes lui fait un clin d'œil ; devant elle, une photo de vacances où ils posent ensemble.
 
 **2. Pourquoi c'est un risque**
 
