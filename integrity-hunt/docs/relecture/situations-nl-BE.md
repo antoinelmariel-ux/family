@@ -114,7 +114,7 @@ Bij de financiële dienst.
 
 **1. De scène**
 
-In de onthaalhal voor partners houdt de vertegenwoordiger van een vereniging een reuzencheque vast; de manager die hem overhandigt, toont hem tegelijk een bestelbon.
+In de onthaalhal voor partners houdt een medewerker een reuzencheque als steun vast; tegelijk toont de verantwoordelijke van de vereniging hem een toespraak die hij net ten gunste van het laboratorium heeft gehouden.
 
 **2. Waarom het een risico is**
 

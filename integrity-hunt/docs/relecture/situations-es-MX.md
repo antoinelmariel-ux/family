@@ -114,7 +114,7 @@ En el departamento financiero.
 
 **1. La escena**
 
-En el vestíbulo de recepción de socios, el representante de una asociación sostiene un cheque gigante de apoyo; el responsable que se lo entrega le enseña al mismo tiempo una orden de compra.
+En el vestíbulo de recepción de socios, un empleado sostiene un cheque gigante de apoyo; al mismo tiempo, el responsable de la asociación le muestra una intervención a favor del laboratorio que acaba de hacer.
 
 **2. Por qué es un riesgo**
 
