@@ -1,0 +1,48 @@
+{
+  "bloc": "11",
+  "titre": "Quai logistique : cour, quai de chargement, poste de garde",
+  "colonne": 2,
+  "ligne": 2,
+  "emprise": [
+    5200,
+    3080,
+    2600,
+    1540
+  ],
+  "repere": "global (master)",
+  "zones": {
+    "s03": {
+      "type": "risque",
+      "label": "Le paiement de facilitation",
+      "bloc": "11",
+      "bbox": [
+        5975,
+        3452,
+        430,
+        283
+      ]
+    },
+    "h-fleches": {
+      "type": "humour",
+      "label": "Un carton dont les flèches « haut » sont à l'envers",
+      "bloc": "11",
+      "bbox": [
+        5665,
+        3634,
+        250,
+        275
+      ]
+    },
+    "l-garde": {
+      "type": "leurre",
+      "label": "Un chauffeur fait contrôler et tamponner ses documents",
+      "bloc": "11",
+      "bbox": [
+        6585,
+        3826,
+        380,
+        311
+      ]
+    }
+  }
+}

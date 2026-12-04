@@ -1,0 +1,48 @@
+{
+  "bloc": "09",
+  "titre": "Extérieurs ouest : allées, abri vélos, kiosque",
+  "colonne": 0,
+  "ligne": 2,
+  "emprise": [
+    0,
+    3080,
+    2600,
+    1540
+  ],
+  "repere": "global (master)",
+  "zones": {
+    "h-velo": {
+      "type": "humour",
+      "label": "Il ne reste que la roue, toujours attachée",
+      "bloc": "09",
+      "bbox": [
+        751,
+        3102,
+        190,
+        290
+      ]
+    },
+    "l-kiosque": {
+      "type": "leurre",
+      "label": "Des collègues discutent au kiosque à café",
+      "bloc": "09",
+      "bbox": [
+        1150,
+        3120,
+        650,
+        388
+      ]
+    },
+    "s10": {
+      "type": "risque",
+      "label": "Le silence",
+      "bloc": "09",
+      "bbox": [
+        1190,
+        3514,
+        590,
+        388
+      ]
+    }
+  }
+}

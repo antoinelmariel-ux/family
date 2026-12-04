@@ -1,0 +1,81 @@
+{
+  "bloc": "04",
+  "titre": "Laboratoire R&D : serre, laboratoire de biologie, laboratoire d'analyse",
+  "colonne": 3,
+  "ligne": 0,
+  "emprise": [
+    7800,
+    0,
+    2600,
+    1540
+  ],
+  "repere": "global (master)",
+  "zones": {
+    "h-serre": {
+      "type": "humour",
+      "label": "Une plante de la serre a beaucoup trop poussé",
+      "bloc": "04",
+      "bbox": [
+        8570,
+        10,
+        190,
+        272
+      ]
+    },
+    "h-micro-ondes": {
+      "type": "humour",
+      "label": "La file d'attente au micro-ondes",
+      "bloc": "04",
+      "bbox": [
+        9522,
+        478,
+        98,
+        332
+      ]
+    },
+    "l-dejeuner": {
+      "type": "leurre",
+      "label": "Déjeuner entre collègues",
+      "bloc": "04",
+      "bbox": [
+        9725,
+        540,
+        235,
+        318
+      ]
+    },
+    "r-recurrent-4": {
+      "type": "recurrent",
+      "label": "Le personnage récurrent fouille les poches des blouses",
+      "bloc": "04",
+      "bbox": [
+        8275,
+        1082,
+        158,
+        226
+      ]
+    },
+    "l-audit": {
+      "type": "leurre",
+      "label": "Un auditeur qualité valide les cahiers de laboratoire",
+      "bloc": "04",
+      "bbox": [
+        9320,
+        1094,
+        185,
+        304
+      ]
+    },
+    "h-chambre-froide": {
+      "type": "humour",
+      "label": "Un chercheur sort de la chambre froide, givré",
+      "bloc": "04",
+      "bbox": [
+        9810,
+        1156,
+        238,
+        260
+      ]
+    }
+  }
+}

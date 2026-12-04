@@ -1,0 +1,169 @@
+{
+  "bloc": "01",
+  "titre": "Bâtiment administratif ouest : toit, Achats, Finance",
+  "colonne": 0,
+  "ligne": 0,
+  "emprise": [
+    0,
+    0,
+    2600,
+    1540
+  ],
+  "repere": "global (master)",
+  "zones": {
+    "h-vent": {
+      "type": "humour",
+      "label": "Une feuille emportée par le vent",
+      "bloc": "01",
+      "bbox": [
+        1072,
+        10,
+        280,
+        264
+      ]
+    },
+    "h-imprimante": {
+      "type": "ambiance",
+      "label": "Bourrage d'imprimante",
+      "bloc": "01",
+      "bbox": [
+        475,
+        480,
+        195,
+        246
+      ]
+    },
+    "h-cafes": {
+      "type": "humour",
+      "label": "Beaucoup trop de cafés",
+      "bloc": "01",
+      "bbox": [
+        595,
+        652,
+        128,
+        236
+      ]
+    },
+    "s01": {
+      "type": "risque",
+      "label": "Le cadeau du fournisseur",
+      "bloc": "01",
+      "bbox": [
+        840,
+        622,
+        315,
+        200
+      ]
+    },
+    "l-echantillon": {
+      "type": "leurre",
+      "label": "Remise d'un échantillon technique",
+      "bloc": "01",
+      "bbox": [
+        1555,
+        576,
+        210,
+        210
+      ]
+    },
+    "l-anniversaire": {
+      "type": "leurre",
+      "label": "Anniversaire entre collègues",
+      "bloc": "01",
+      "bbox": [
+        2098,
+        458,
+        255,
+        358
+      ]
+    },
+    "r-recurrent-1": {
+      "type": "recurrent",
+      "label": "Le personnage récurrent cherche son badge",
+      "bloc": "01",
+      "bbox": [
+        1705,
+        712,
+        155,
+        182
+      ]
+    },
+    "l-felicitations": {
+      "type": "leurre",
+      "label": "Un manager félicite un collaborateur",
+      "bloc": "01",
+      "bbox": [
+        1328,
+        676,
+        188,
+        206
+      ]
+    },
+    "h-chat": {
+      "type": "humour",
+      "label": "Un chat endormi sur une armoire",
+      "bloc": "01",
+      "bbox": [
+        430,
+        1074,
+        80,
+        40
+      ]
+    },
+    "h-pile": {
+      "type": "humour",
+      "label": "Une pile de dossiers qui menace de tomber",
+      "bloc": "01",
+      "bbox": [
+        500,
+        1176,
+        175,
+        282
+      ]
+    },
+    "s06": {
+      "type": "risque",
+      "label": "La prestation fictive",
+      "bloc": "01",
+      "bbox": [
+        885,
+        1186,
+        362,
+        218
+      ]
+    },
+    "l-controle": {
+      "type": "leurre",
+      "label": "Des documents contrôlés et validés",
+      "bloc": "01",
+      "bbox": [
+        1418,
+        1064,
+        225,
+        280
+      ]
+    },
+    "l-maintenance": {
+      "type": "leurre",
+      "label": "Un prestataire réalise effectivement une prestation",
+      "bloc": "01",
+      "bbox": [
+        2018,
+        1002,
+        140,
+        340
+      ]
+    },
+    "h-sieste": {
+      "type": "humour",
+      "label": "Une sieste dans un fauteuil",
+      "bloc": "01",
+      "bbox": [
+        2372,
+        1202,
+        150,
+        200
+      ]
+    }
+  }
+}

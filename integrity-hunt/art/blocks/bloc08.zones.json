@@ -1,0 +1,37 @@
+{
+  "bloc": "08",
+  "titre": "Laboratoire, bas : salle propre, conditionnement, production",
+  "colonne": 3,
+  "ligne": 1,
+  "emprise": [
+    7800,
+    1540,
+    2600,
+    1540
+  ],
+  "repere": "global (master)",
+  "zones": {
+    "h-pizza": {
+      "type": "humour",
+      "label": "Une boîte à pizza parmi les boîtes de médicaments",
+      "bloc": "08",
+      "bbox": [
+        9082,
+        1773,
+        130,
+        80
+      ]
+    },
+    "l-technicien": {
+      "type": "leurre",
+      "label": "Un technicien externe intervient sur la ligne",
+      "bloc": "08",
+      "bbox": [
+        8288,
+        1648,
+        220,
+        308
+      ]
+    }
+  }
+}

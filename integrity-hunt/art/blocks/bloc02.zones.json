@@ -1,0 +1,125 @@
+{
+  "bloc": "02",
+  "titre": "Bâtiment administratif est : toit, Direction commerciale internationale, RH",
+  "colonne": 1,
+  "ligne": 0,
+  "emprise": [
+    2600,
+    0,
+    2600,
+    1540
+  ],
+  "repere": "global (master)",
+  "zones": {
+    "h-ruches": {
+      "type": "humour",
+      "label": "Un apiculteur sur le toit",
+      "bloc": "02",
+      "bbox": [
+        3242,
+        15,
+        230,
+        235
+      ]
+    },
+    "h-avion": {
+      "type": "humour",
+      "label": "Un avion en papier traverse le bureau",
+      "bloc": "02",
+      "bbox": [
+        4210,
+        486,
+        180,
+        70
+      ]
+    },
+    "h-voyageur": {
+      "type": "humour",
+      "label": "Un voyageur en plein décalage horaire",
+      "bloc": "02",
+      "bbox": [
+        3008,
+        636,
+        145,
+        252
+      ]
+    },
+    "s08": {
+      "type": "risque",
+      "label": "L'intermédiaire douteux",
+      "bloc": "02",
+      "bbox": [
+        3302,
+        606,
+        292,
+        228
+      ]
+    },
+    "l-visio": {
+      "type": "leurre",
+      "label": "Visioconférence avec un partenaire étranger",
+      "bloc": "02",
+      "bbox": [
+        4015,
+        426,
+        198,
+        342
+      ]
+    },
+    "l-candidats": {
+      "type": "leurre",
+      "label": "Des candidats attendent leur entretien",
+      "bloc": "02",
+      "bbox": [
+        2798,
+        1074,
+        358,
+        216
+      ]
+    },
+    "s02": {
+      "type": "risque",
+      "label": "Le recrutement de complaisance",
+      "bloc": "02",
+      "bbox": [
+        3305,
+        1176,
+        315,
+        210
+      ]
+    },
+    "l-accueil": {
+      "type": "leurre",
+      "label": "Accueil d'un nouvel arrivant avec son kit",
+      "bloc": "02",
+      "bbox": [
+        3988,
+        1194,
+        205,
+        222
+      ]
+    },
+    "h-arrosage": {
+      "type": "humour",
+      "label": "Une plante beaucoup trop arrosée",
+      "bloc": "02",
+      "bbox": [
+        4498,
+        1064,
+        195,
+        232
+      ]
+    },
+    "r-recurrent-2": {
+      "type": "recurrent",
+      "label": "Le personnage récurrent cherche son badge dans une corbeille",
+      "bloc": "02",
+      "bbox": [
+        4570,
+        1276,
+        125,
+        182
+      ]
+    }
+  }
+}

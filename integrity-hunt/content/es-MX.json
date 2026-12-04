@@ -1,0 +1,69 @@
+{
+  "_comment": "Español de México : seuls les textes qui diffèrent de es.json (vocabulaire). Le reste est repris de es.json par tools/build.py.",
+  "lang": "es-MX",
+  "name": "Español (México)",
+  "ui": {
+    "rules": [
+      "Explora la ilustración: desplázate por ella y cambia el nivel de zoom con los botones de la parte superior de la pantalla (el zoom de tu dispositivo también funciona).",
+      "Con el mouse, pasa por encima de la imagen: la lupa amplía lo que está bajo el puntero. Puedes desactivarla.",
+      "Haz clic en una escena que te parezca sospechosa. Si es una situación de riesgo, se abre una ficha que la explica y la escena queda marcada como descubierta.",
+      "Cuidado con las pistas falsas: algunas escenas parecen situaciones de riesgo, pero son totalmente normales. También se abren, para explicarte por qué.",
+      "El contador, en la parte superior de la pantalla, indica cómo vas. Encuentra las diez situaciones para acceder al balance.",
+      "¿Te atoraste? La lista de situaciones ofrece una pista para cada una, y puedes mostrar las soluciones."
+    ],
+    "bonus_text": "Un compañero distraído perdió su gafete. Boina, bufanda naranja, pelo pelirrojo: síguelo en sus seis búsquedas hasta que por fin lo recupere. Fíjate también en los muchos detalles divertidos escondidos en la imagen.",
+    "bonus_alt": "El compañero que busca su gafete: boina, bufanda naranja, pelo pelirrojo, cara de preocupación.",
+    "bonus_tally_badge": "Apariciones del compañero del gafete",
+    "illustration_alt": "Ilustración en corte de un campus farmacéutico: edificio de oficinas, centro de congresos, laboratorio, comedor de la empresa, producción, jardines, andén de carga y almacén, animados por cientos de personajes.",
+    "all_found_banner": "¡Felicidades, encontraste las diez situaciones!",
+    "end_title_all": "¡Felicidades, encontraste las diez situaciones!",
+    "end_badge_found": "Seguiste al compañero hasta que encontró su gafete."
+  },
+  "areas": {
+    "01": "edificio de oficinas, ala oeste, pisos superiores",
+    "02": "edificio de oficinas, ala este, pisos superiores",
+    "05": "edificio de oficinas, ala oeste, pisos inferiores",
+    "07": "comedor de la empresa",
+    "09": "andadores y estacionamiento de bicicletas",
+    "11": "andén de carga"
+  },
+  "risks": {
+    "s01": {
+      "hint": "En el departamento de Compras, en los pisos superiores del edificio de oficinas."
+    },
+    "s03": {
+      "scene": "En el andén de carga, un paquete está retenido, marcado con un sello de aduanas. Un agente de carga extiende la mano, con el sello listo; un empleado saca a medias un fajo de billetes de un sobre.",
+      "hint": "En el andén de carga, cerca de un paquete retenido."
+    },
+    "s04": {
+      "scene": "Junto a un stand del congreso científico, un representante médico le pasa a un profesional de la salud dos boletos, para un partido y para la ópera, sin ninguna relación con el programa.",
+      "why": "Las ventajas e invitaciones ofrecidas a los profesionales de la salud están estrictamente reguladas y nunca deben tener como fin influir en sus decisiones.",
+      "reflex": "Ofrece a un profesional de la salud solo lo que permiten las normas, en relación con el programa científico. Si tienes dudas, pide consejo.",
+      "hint": "En el congreso científico, en la zona de stands."
+    },
+    "s10": {
+      "scene": "En los andadores, detrás de un seto, un hombre con impermeable le entrega un sobre a un empleado. Una testigo lo vio todo; su compañero le hace una seña para que se calle.",
+      "hint": "En los andadores del campus, en el exterior."
+    }
+  },
+  "decoys": {
+    "l-echantillon": ["Entrega de una muestra técnica", "Un proveedor entrega una muestra técnica, con su nota de remisión, para una evaluación. Es una práctica normal."],
+    "l-conference": ["Una conferencia", "Un profesional de la salud presenta sus trabajos ante el público: es la razón de ser de un congreso científico."],
+    "l-documentation": ["Documentación científica", "Un representante médico entrega documentación científica a un profesional de la salud: información relacionada con el programa del congreso."],
+    "l-dejeuner": ["Una comida de trabajo", "Una comida de trabajo sencilla: sándwiches, agua y documentos de trabajo."],
+    "l-garde": ["Un control en la caseta de vigilancia", "Un conductor hace revisar y sellar sus documentos de transporte: el procedimiento normal."]
+  },
+  "fun": {
+    "h-lunettes": "Un investigador busca sus lentes… que trae en la cabeza.",
+    "h-chambre-froide": "Un investigador sale del cuarto frío, escarchado.",
+    "h-pigeon": "Una paloma se roba una papa frita.",
+    "h-palette": "Un paquete diminuto sobre una tarima enorme."
+  },
+  "badge": {
+    "r-recurrent-1": "Busca su gafete debajo de una planta.",
+    "r-recurrent-2": "Busca en un cesto de basura.",
+    "r-recurrent-3": "Busca el suyo entre los gafetes de la recepción del congreso.",
+    "r-recurrent-4": "Revisa los bolsillos de las batas del laboratorio.",
+    "r-recurrent-6": "¡Por fin! Su gafete estaba en el pico de un pato de la fuente."
+  }
+}

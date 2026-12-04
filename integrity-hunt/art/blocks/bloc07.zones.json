@@ -1,0 +1,59 @@
+{
+  "bloc": "07",
+  "titre": "Centre de congrès, bas : restaurant, self-service, terrasse",
+  "colonne": 2,
+  "ligne": 1,
+  "emprise": [
+    5200,
+    1540,
+    2600,
+    1540
+  ],
+  "repere": "global (master)",
+  "zones": {
+    "l-dejeuner": {
+      "type": "leurre",
+      "label": "Un déjeuner de travail modeste",
+      "bloc": "07",
+      "bbox": [
+        6162,
+        1690,
+        180,
+        278
+      ]
+    },
+    "r-recurrent-5": {
+      "type": "recurrent",
+      "label": "Le personnage récurrent cherche son badge sous une table",
+      "bloc": "07",
+      "bbox": [
+        6852,
+        1792,
+        230,
+        224
+      ]
+    },
+    "h-desserts": {
+      "type": "humour",
+      "label": "Cinq desserts sur un seul plateau",
+      "bloc": "07",
+      "bbox": [
+        6415,
+        2332,
+        135,
+        242
+      ]
+    },
+    "h-pigeon": {
+      "type": "humour",
+      "label": "Un pigeon chipe une frite",
+      "bloc": "07",
+      "bbox": [
+        6150,
+        2730,
+        200,
+        250
+      ]
+    }
+  }
+}
