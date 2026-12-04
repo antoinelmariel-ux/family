@@ -11,6 +11,7 @@ Différences avec le générateur paramétrique de kit.py :
 Repère : la tête tient dans une boîte de 100 × 100 (celle du pen), personnage tourné vers la droite.
 """
 import math
+import re
 
 INK = "#231c19"
 WIDTH_K = 1.0     # multiplicateur des épaisseurs de trait (tête réduite à l'échelle d'une scène)
@@ -122,6 +123,14 @@ class Canvas:
         self.defs.append(f'<clipPath id="{i}"><polygon points="{pts(P)}"/></clipPath>')
         return f'clip-path="url(#{i})"'
 
+    def hide(self, svg):
+        """Masque qui cache tout ce que couvre le dessin `svg` (sa surface et ses traits) : pour un objet qui passe derrière."""
+        i = self.uid("m")
+        black = re.sub(r'(fill|stroke)="(?!none)[^"]*"', r'\1="#000"', re.sub(r'\s(class|opacity|fill-opacity)="[^"]*"', "", svg))
+        self.defs.append(f'<mask id="{i}" maskUnits="userSpaceOnUse" x="-100" y="-100" width="300" height="300">'
+                         f'<rect x="-100" y="-100" width="300" height="300" fill="#fff"/>{black}</mask>')
+        return f'mask="url(#{i})"'
+
     def lin(self, x1, y1, x2, y2, stops):
         i = self.uid("g")
         s = "".join(f'<stop offset="{o}" stop-color="{c}" stop-opacity="{a}"/>' for o, c, a in stops)
@@ -163,6 +172,9 @@ def head(cv, skin, skin_dark, eyes="calme", mouth="sourire", brows="calme", nose
     """Tête de trois quarts tournée vers la droite, dans la boîte 100 × 100 du pen."""
     face = face or {}
     o = []
+    if 'class="far-lens"' in extra_top and nose:
+        # de trois quarts, le nez avance devant l'œil du fond : il cache la partie du verre du fond qu'il recouvre
+        extra_top = extra_top.replace('<g class="far-lens">', f'<g class="far-lens" {cv.hide(nose)}>')
     # oreille du fond (dépasse à droite, derrière le visage)
     o.append(hair_back)
     ear_b = egg(62, 57.7, 9.76, 11.7, 18, rot=10, about=(62, 61))
@@ -239,12 +251,15 @@ def nose_shape(cv, skin, skin_dark, kind="rond", far_eye=(59, 50, 10.6)):
         line = P[5:3 * 16 + 4]                       # du dessus (départ libre dans la joue) au-dessous, par le bout
         under = P[2 * 16:3 * 16 + 1]
         nostril = brush(meet(meet(bez((65.5, 71), (66.5, 65.8), (71, 65.6), (72.5, 70.5), n=12), under, "start"), under, "end"), 0.7)
-        return shape(P, g) + brush(line, ramp((0, 0.4), (0.3, 0.85), (0.6, 1.0), (0.8, 1.3), (1, 0.6))) + nostril
+        cv.note("nose", P)
+        return ('<g class="nose">' + shape(P, g) + brush(line, ramp((0, 0.4), (0.3, 0.85), (0.6, 1.0), (0.8, 1.3), (1, 0.6)))
+                + nostril + "</g>")
     P = egg(55.5, 58, 7.5, 5, 5, rot=-15, rxl=8.5)
     g = cv.lin(48, 0, 63, 0, [(0, skin, 1), (1, skin_dark, 1)])
     ex, ey, er = far_eye
     edge = meet(egg(55.5, 58, 7.5, 5, 5, rot=-15, rxl=8.5, t0=-150, t1=150), egg(ex, ey, er, er), "start")
-    return shape(P, g) + brush(edge, ramp((0, 0.6), (0.4, 0.94), (0.75, 0.94), (1, 0.4)))
+    cv.note("nose", P)
+    return '<g class="nose">' + shape(P, g) + brush(edge, ramp((0, 0.6), (0.4, 0.94), (0.75, 0.94), (1, 0.4))) + "</g>"
 
 
 def mouth_shape(kind="sourire", dy=0):
@@ -275,10 +290,14 @@ def glasses(cv, frame, eye_x, eye_r, eye_y=50, rim=1.2, gap_min=1.5, tuck=None):
     R = (x2, eye_y, r2 + rim * 0.4, r2 + rim)
     gap = (R[0] - R[2]) - (L[0] + L[2])
     assert gap >= gap_min, f"verres qui se chevauchent (écart {gap:.1f})"
-    o = ""
+    far, o = "", ""
     for cx, cy, rx, ry in (L, R):
         lens = egg(cx, cy, rx, ry)
-        o += shape(lens, "#ffffff", 'fill-opacity="0.12"') + brush(lens + lens[:1], 1.6, frame)
+        g = shape(lens, "#ffffff", 'fill-opacity="0.12"') + brush(lens + lens[:1], 1.6, frame)
+        if (cx, cy, rx, ry) == R:
+            far = '<g class="far-lens">' + g + "</g>"
+        else:
+            o += g
         cv.note("lenses", (cx, cy, rx, ry))
     bl, br = (L[0] + L[2], eye_y - 2), (R[0] - R[2], eye_y - 2)
     o += brush(bez(bl, (bl[0] + 0.6, bl[1] - 1.6), (br[0] - 0.6, br[1] - 1.6), br, n=8), 1.3, frame)
@@ -288,7 +307,7 @@ def glasses(cv, frame, eye_x, eye_r, eye_y=50, rim=1.2, gap_min=1.5, tuck=None):
     o += brush(temple, 1.3, frame, taper=(False, False))
     cv.note("joins", ("branche → cheveux ou oreille", temple[-1], stop))
     o += f'<path d="M{f(x1 - 6)},{f(eye_y - 6)} q3,-2.6 6.5,-1.4" stroke="#fff" stroke-width="1.1" fill="none" opacity="0.7" stroke-linecap="round"/>'
-    return o
+    return far + '<g class="near-lens">' + o + "</g>"
 
 
 def brow(cv, color, x0, y0, x1, y1, lift=-4, thick=2.8):

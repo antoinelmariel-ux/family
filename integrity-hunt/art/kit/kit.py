@@ -8,6 +8,7 @@ Conventions (identiques pour tous les blocs, condition pour pouvoir les fusionne
   au niveau du bloc.
 """
 import math
+import os
 import re
 import random
 
@@ -1018,9 +1019,14 @@ def defs(seed=3):
 </defs>"""
 
 
+INK_DECOR = os.environ.get("INK_DECOR", "1") != "0"   # INK_DECOR=0 : décor net, sans tremblé (essai)
+
+
 def ink_wrap(frag):
     """Applique le tremblé d'encre (#ink) au décor seulement : les personnages du nouveau générateur
     (balisés <!--toon-->…<!--/toon-->) restent nets, sans casser l'ordre de superposition."""
+    if not INK_DECOR:
+        return frag
     out = []
     for part in re.split(r"(<!--toon-->.*?<!--/toon-->)", frag, flags=re.S):
         if part.startswith("<!--toon-->"):

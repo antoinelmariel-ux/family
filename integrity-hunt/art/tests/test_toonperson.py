@@ -5,6 +5,7 @@
 - jonctions : contours fermés, aucun trait qui sort du dessin ;
 - perspective : pied du fond plus haut, ombre au sol projetée comme le sol de la pièce ;
 - lumière : ombre propre du côté droit de l'écran, quel que soit le sens du personnage ;
+- nez et lunettes : de trois quarts, le nez passe devant le verre du fond et derrière le verre proche ;
 - bloc 01 : les personnages échappent au filtre de tremblé, le décor le garde.
 """
 import os
@@ -16,7 +17,7 @@ import xml.etree.ElementTree as ET
 import numpy as np
 import pytest
 
-from conftest import ART, render, components
+from conftest import ART, render, components, nose_and_lenses
 from lines import Lines
 
 sys.path.insert(0, os.path.join(ART, "kit"))
@@ -118,6 +119,25 @@ def test_lumiere_venue_du_haut_a_gauche(facing):
     assert w > 40, "buste introuvable"
     left, right = lum[y, a:a + w // 3].mean(), lum[y, b - w // 3:b].mean()
     assert right < left - 8, f"ombre propre du mauvais côté (gauche {left:.0f}, droite {right:.0f})"
+
+
+GLASSES = [dict(), dict(nose="pointy"), dict(expr="smile"), dict(expr="surprised"), dict(expr="worried"), dict(look=-1, arms="offer"),
+           dict(lean=20), dict(head_tilt=15), dict(sit=True, arms="type"), dict(mustache="handlebar"), dict(hair="hijab"),
+           dict(hat="fedora"), dict(beard=True, nose="pointy")]
+
+
+@pytest.mark.parametrize("i,kw", list(enumerate(GLASSES)), ids=[",".join(f"{k}={v}" for k, v in p.items()) or "base" for p in GLASSES])
+def test_le_nez_passe_devant_le_verre_du_fond(i, kw):
+    """De trois quarts, le nez avance devant l'œil du fond : là où il recouvre le verre du fond, il le cache.
+    Le verre proche, lui, est devant le nez : le nez n'en cache rien."""
+    p = person(40 + i, **dict(dict(glasses=True, arms="down"), **kw))
+    svg = no_shadow(p.render(0, 0, 1, 1.0))
+    over, hidden, near_hidden, near = nose_and_lenses(doc(svg, px=8), f"tp_nez_{i}")
+    assert near > 200, "verre proche introuvable"
+    assert over <= 3, f"le cercle du verre du fond passe sur le nez ({over} pixels)"
+    assert near_hidden <= 0.02 * near, f"le nez cache le verre proche ({near_hidden} pixels)"
+    if i == 0:
+        assert hidden > 30, "cas de base : le nez devrait recouvrir une partie du verre du fond"
 
 
 @pytest.fixture(scope="module")

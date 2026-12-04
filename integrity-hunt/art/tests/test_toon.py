@@ -11,7 +11,7 @@ import xml.etree.ElementTree as ET
 
 import pytest
 
-from conftest import render, components, compare_to_baseline
+from conftest import render, components, compare_to_baseline, nose_and_lenses
 import toon
 from toon import Canvas, CHARACTERS
 
@@ -49,6 +49,20 @@ def doc(body, defs=""):
 
 
 # --- géométrie -------------------------------------------------------------------------------
+@pytest.mark.parametrize("name,expr", CASES)
+def test_le_nez_passe_devant_le_verre_du_fond(name, expr):
+    """De trois quarts, le nez cache la partie du verre du fond qu'il recouvre, et rien du verre proche."""
+    cv, svg = build(name, expr)
+    if "far-lens" not in svg:
+        pytest.skip("pas de lunettes")
+    over, hidden, near_hidden, near = nose_and_lenses(doc(svg, "".join(cv.defs)), f"nez_{name}_{expr}", 2)
+    assert near > 200, "verre proche introuvable"
+    assert over <= 3, f"le cercle du verre du fond passe sur le nez ({over} pixels)"
+    assert hidden > 30, "le nez devrait recouvrir une partie du verre du fond"
+    assert near_hidden <= 0.02 * near, f"le nez cache le verre proche ({near_hidden} pixels)"
+
+
+
 @pytest.mark.parametrize("name,expr", CASES)
 def test_les_yeux_sont_dans_la_tete(name, expr):
     cv, _ = build(name, expr)

@@ -64,3 +64,35 @@ def compare_to_baseline(img, name, mean_tol=0.3, frac_tol=0.001, px_tol=8):
     assert mean <= mean_tol and frac <= frac_tol, (
         f"{name} a changé : écart moyen {mean:.2f}, {frac:.2%} de pixels différents. "
         f"Voir tests/_out/{name}.diff.png ; si le changement est voulu : UPDATE_BASELINES=1 pytest")
+
+
+# --- nez et lunettes : qui passe devant qui ? -----------------------------------------------------
+def _with_css(svg, css):
+    i = svg.index(">", svg.index("<svg")) + 1
+    return svg[:i] + f"<style>{css}</style>" + svg[i:]
+
+
+def _erode(m, r):
+    out = m.copy()
+    for dy in range(-r, r + 1):
+        for dx in range(-r, r + 1):
+            out &= np.roll(np.roll(m, dy, 0), dx, 1)
+    return out
+
+
+def nose_and_lenses(svg, name, scale=1):
+    """Pour un dessin dont le nez est balisé <g class="nose"> et les verres <g class="far-lens"> / <g class="near-lens"> :
+    renvoie (pixels du cercle du verre du fond visibles sur le nez, pixels du verre du fond que le nez cache,
+    pixels du verre proche que le nez cache, pixels du verre proche visibles).
+    Trois rendus : cercles des verres en couleurs témoins (magenta : fond, jaune : proche), le même sans le nez,
+    et le nez seul en cyan, sans lunettes (pour sa silhouette, rognée de 2 pixels contre l'anticrénelage)."""
+    lens_css = ".far-lens .ln{fill:#ff00ff!important} .near-lens .ln{fill:#ffff00!important}"
+    a = np.asarray(render(_with_css(svg, lens_css), name + "_verres", scale)).astype(int)
+    b = np.asarray(render(_with_css(svg, lens_css + " .nose{display:none} .far-lens{mask:none!important}"), name + "_sans_nez", scale)).astype(int)
+    n = np.asarray(render(_with_css(svg, ".far-lens,.near-lens{display:none} .nose *{fill:#00ffff!important}"),
+                          name + "_nez", scale)).astype(int)
+    mag = lambda i: (i[..., 0] > 200) & (i[..., 1] < 70) & (i[..., 2] > 200)
+    yel = lambda i: (i[..., 0] > 220) & (i[..., 1] > 220) & (i[..., 2] < 60)
+    nose = _erode((n[..., 0] < 60) & (n[..., 1] > 200) & (n[..., 2] > 200), 2)
+    return (int((mag(a) & nose).sum()), int(mag(b).sum() - mag(a).sum()),
+            int(yel(b).sum() - yel(a).sum()), int(yel(b).sum()))
