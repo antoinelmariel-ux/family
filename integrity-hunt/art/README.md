@@ -85,7 +85,7 @@ Deuxième méthode, construite sur le modèle du pen « CSS Cartoon » d'Alvaro 
 
 ### Dans les scènes : `ToonPerson` (`kit/toonperson.py`)
 
-Les blocs 01, 02 et 03 dessinent tous leurs personnages avec le nouveau générateur. Il suffit de deux lignes en tête de bloc : `from toonperson import use_toon` puis `Person = use_toon()`.
+Les blocs 01 à 04 dessinent tous leurs personnages avec le nouveau générateur. Il suffit de deux lignes en tête de bloc : `from toonperson import use_toon` puis `Person = use_toon()`.
 
 - **Même interface que `kit.Person`** : mêmes paramètres, mêmes poses (`ARMS`), même squelette ; seul le dessin change.
 - **Tête du nouveau générateur**, ramenée à l'échelle du corps. La tête et le cou tournent ensemble autour de la base du cou, ce qui garde l'oreille et le cou raccordés quand le personnage penche la tête.
@@ -116,7 +116,7 @@ Les blocs 01, 02 et 03 dessinent tous leurs personnages avec le nouveau généra
 
 | | Colonne 1 | Colonne 2 | Colonne 3 | Colonne 4 |
 |---|---|---|---|---|
-| **Ligne 1** | **B01** Admin ouest : toit, Achats [01], Finance [06] ✅ | **B02** Admin est : Dir. commerciale int. [08], RH [02] ✅ | **B03** Centre de congrès : amphithéâtre, hall d'exposition [04] ✅ | B04 Laboratoire R&D |
+| **Ligne 1** | **B01** Admin ouest : toit, Achats [01], Finance [06] ✅ | **B02** Admin est : Dir. commerciale int. [08], RH [02] ✅ | **B03** Centre de congrès : amphithéâtre, hall d'exposition [04] ✅ | **B04** Laboratoire R&D : serre, biologie, analyse (sans situation) ✅ |
 | **Ligne 2** | B05 Admin ouest bas : salles de réunion [05], bureaux admin [09] | B06 Hall d'accueil des partenaires [07] et parvis | B07 Restaurant et terrasse | B08 Site de production |
 | **Ligne 3** | B09 Allées et parking vélos [10] | B10 Jardins et circulation | B11 Quai logistique [03] | B12 Entrepôt |
 
@@ -152,6 +152,24 @@ Les blocs 01, 02 et 03 dessinent tous leurs personnages avec le nouveau généra
 - **Humour :** un chercheur cherche ses lunettes, posées sur sa tête (session de posters) ; un retardataire entre dans l'amphithéâtre sur la pointe des pieds, café à la main ; un laveur de vitres salue depuis sa nacelle.
 - **Personnage récurrent :** il fouille les badges de l'accueil, à la recherche du sien.
 - **Raccords avec le bloc 02 :** l'arbre entre les deux bâtiments et une passerelle vitrée au niveau de l'étage haut. Elle est définie une seule fois (`footbridge()` dans `campus.py`) et un congressiste la traverse.
+
+## Bloc 04 — contenu
+
+- **40 personnages.** C'est le bord droit du master.
+- **Aucune situation à risque :** c'est une zone riche et « innocente », pour l'entrée du regard (plan, §4.1).
+- **Leurres :**
+  - déjeuner entre collègues dans le coin repas du laboratoire de biologie ;
+  - un auditeur qualité contrôle et valide les cahiers de laboratoire (classeurs, tampon, document coché).
+- **Humour :**
+  - un chercheur sort de la chambre froide, bonnet givré ;
+  - une file d'attente s'allonge devant le micro-ondes ;
+  - une plante de la serre a tant poussé qu'elle perce le toit.
+- **Personnage récurrent :** il fouille les poches des blouses du vestiaire.
+- **Décor :**
+  - sorbonnes, paillasse avec verrerie et étagère à réactifs, douche de sécurité et lave-œil en pictogrammes ;
+  - chaîne d'analyse, robot de pipetage dans sa vitrine ;
+  - serre de recherche et cheminées sur le toit.
+- **Raccord à prévoir :** le tronc de l'arbre placé entre le congrès et le laboratoire descend dans le bloc du dessous (ligne 2, colonne 4).
 
 ## Le corrupteur, personnage récurrent des situations à risque
 

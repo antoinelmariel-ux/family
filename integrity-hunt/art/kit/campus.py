@@ -327,7 +327,8 @@ def crown_tree(x, base_y, crown_y, crown_r, seed):
     rr = random.Random(seed)
     o = path(f"M{x-22},{base_y} C{x-16},{crown_y+200} {x-10},{crown_y+80} {x-8},{crown_y} L{x+8},{crown_y} "
              f"C{x+10},{crown_y+80} {x+18},{crown_y+200} {x+26},{base_y} Z", "#7a5a3a", sw=2)
-    o += path(f"M{x},{crown_y+120} L{x-60},{crown_y+40} M{x+2},{crown_y+170} L{x+70},{crown_y+90}", stroke="#7a5a3a", sw=9)
+    k = crown_r / 230          # branches à l'échelle du houppier (k = 1 pour l'arbre de raccord des blocs 02 | 03)
+    o += path(f"M{x},{crown_y+120*k} L{x-60*k},{crown_y+40*k} M{x+2},{crown_y+170*k} L{x+70*k},{crown_y+90*k}", stroke="#7a5a3a", sw=9 * max(k, 0.6))
     for i in range(26):
         a = rr.uniform(0, 6.28)
         d = rr.uniform(0, crown_r * 0.75)

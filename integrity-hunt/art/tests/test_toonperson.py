@@ -154,7 +154,7 @@ def test_le_nez_passe_devant_le_verre_du_fond(i, kw):
         assert hidden > 30, "cas de base : le nez devrait recouvrir une partie du verre du fond"
 
 
-BLOCKS = {"01": "bloc01_admin.py", "02": "bloc02_admin_est.py", "03": "bloc03_congres.py"}
+BLOCKS = {"01": "bloc01_admin.py", "02": "bloc02_admin_est.py", "03": "bloc03_congres.py", "04": "bloc04_labo.py"}
 
 
 @pytest.fixture(scope="module", params=sorted(BLOCKS))
