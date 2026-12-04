@@ -1019,7 +1019,7 @@ def defs(seed=3):
 </defs>"""
 
 
-INK_DECOR = os.environ.get("INK_DECOR", "1") != "0"   # INK_DECOR=0 : décor net, sans tremblé (essai)
+INK_DECOR = os.environ.get("INK_DECOR", "0") == "1"   # décor net (décision) ; INK_DECOR=1 : ancien trait tremblé
 
 
 def ink_wrap(frag):

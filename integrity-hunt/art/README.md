@@ -36,7 +36,7 @@ UPDATE_BASELINES=1 python3 -m pytest tests -q   # après un changement visuel vo
 | Fichier | Ce qui est vérifié |
 |---|---|
 | `tests/test_toon.py` | Pour chaque personnage du registre `CHARACTERS` et chaque expression : yeux dans la tête ; pupilles dans les yeux et sous la paupière ; verres de lunettes séparés, chaque œil dans son verre, pont qui relie les deux verres ; nez devant le verre du fond et derrière le verre proche ; mains et accessoires attachés (poignet, cadeau, boucle d'oreille) ; SVG valide, sans NaN ni filtre de tremblé ; ids uniques et références résolues quand plusieurs personnages partagent un document ; rendu d'un seul tenant (aucun morceau qui flotte) ; aucun changement visuel par rapport aux images de `tests/baselines/`. |
-| `tests/test_toonperson.py` | Personnages de scène du nouveau générateur, dans toutes les poses (`ARMS`), assis, de dos, en marche, en fauteuil, en sieste, avec chaque coiffure, chapeau et tenue : SVG valide et net (aucun filtre) ; rendu d'un seul tenant ; **jonctions** (contours fermés, aucun trait qui dépasse) ; **perspective** (pied du fond plus haut, ombre au sol projetée avec la pente des lignes de fuite de la pièce) ; **lumière** (ombre propre du buste à droite de l'écran, quel que soit le sens du personnage) ; **nez et lunettes** (de trois quarts, le nez passe devant le verre du fond et en cache la partie qu'il recouvre ; il ne cache rien du verre proche), sur 13 variantes (nez pointu, expressions, miroir, tête penchée, assis, moustache, foulard, chapeau, barbe). Bloc 01 : au moins 50 personnages du nouveau générateur, aucun pris dans le filtre de tremblé, décor toujours tremblé. |
+| `tests/test_toonperson.py` | Personnages de scène du nouveau générateur, dans toutes les poses (`ARMS`), assis, de dos, en marche, en fauteuil, en sieste, avec chaque coiffure, chapeau et tenue : SVG valide et net (aucun filtre) ; rendu d'un seul tenant ; **jonctions** (contours fermés, aucun trait qui dépasse) ; **perspective** (pied du fond plus haut, ombre au sol projetée avec la pente des lignes de fuite de la pièce) ; **lumière** (ombre propre du buste à droite de l'écran, quel que soit le sens du personnage) ; **nez et lunettes** (de trois quarts, le nez passe devant le verre du fond et en cache la partie qu'il recouvre ; il ne cache rien du verre proche), sur 13 variantes (nez pointu, expressions, miroir, tête penchée, assis, moustache, foulard, chapeau, barbe). `head_at()` : un point de la tête tombe bien sur la tête dessinée, quelle que soit la pose. Blocs : au moins 40 personnages du nouveau générateur, aucun trait tremblé (ni décor ni personnages). |
 | `tests/lines.py` | Outil d'analyse des traits utilisé par les tests de jonction : contours ouverts, traits qui dépassent, raccords manqués de peu, bouts qui dépassent après un croisement. |
 | `tests/test_pipeline.py` | Assemblage du master sans erreur ; master et fragments de blocs valides ; zones cliquables dans le master et dans leur bloc ; situations à risque sans chevauchement ; corrupteur présent ; toutes les poses du générateur `kit.py` se calculent. |
 
@@ -85,7 +85,7 @@ Deuxième méthode, construite sur le modèle du pen « CSS Cartoon » d'Alvaro 
 
 ### Dans les scènes : `ToonPerson` (`kit/toonperson.py`)
 
-Le bloc 01 dessine ses 55 personnages avec le nouveau générateur. Il suffit de deux lignes en tête de bloc : `from toonperson import use_toon` puis `Person = use_toon()`. Le bloc 02 utilise encore l'ancien générateur.
+Les blocs 01 et 02 dessinent tous leurs personnages avec le nouveau générateur. Il suffit de deux lignes en tête de bloc : `from toonperson import use_toon` puis `Person = use_toon()`.
 
 - **Même interface que `kit.Person`** : mêmes paramètres, mêmes poses (`ARMS`), même squelette ; seul le dessin change.
 - **Tête du nouveau générateur**, ramenée à l'échelle du corps. La tête et le cou tournent ensemble autour de la base du cou, ce qui garde l'oreille et le cou raccordés quand le personnage penche la tête.
@@ -95,7 +95,8 @@ Le bloc 01 dessine ses 55 personnages avec le nouveau générateur. Il suffit de
   - les membres du fond sont plus sombres et dessinés derrière ;
   - l'ombre au sol est un disque du sol projeté.
 - **Lumière unique en haut à gauche** de la scène : l'ombre propre est toujours à droite de l'écran.
-- **Net :** `ink_wrap()` (`kit/kit.py`) n'applique le tremblé « encre » qu'au décor. Les personnages, balisés `<!--toon-->`, y échappent. Pour essayer un décor net lui aussi : `INK_DECOR=0 python3 assemble.py`. Comparaison : `previews/comparaison_decor_rdc.jpg` et `previews/comparaison_decor_etage.jpg`.
+- **Tout est net (décision du 4 décembre 2026) :** ni le décor ni les personnages n'ont plus de trait tremblé. Comparaison qui a servi au choix : `previews/comparaison_decor_rdc.jpg` et `previews/comparaison_decor_etage.jpg`. L'ancien tremblé du décor reste disponible : `INK_DECOR=1 python3 assemble.py`.
+- **Accessoires sur la tête :** `p.head_at(x, y)` donne, après `render`, la position à l'écran d'un point de la boîte 100 de la tête (yeux vers y = 50, front vers y = 30). Les accessoires suivent ainsi la tête, même penchée ou en miroir (exemple : le masque de nuit du voyageur, bloc 02).
 - **Lunettes :** le verre du fond est masqué par le nez (`Canvas.hide`), qui avance devant lui en vue de trois quarts.
 - **Limite :** à l'échelle de la scène, les mains restent simplifiées (poing, main ouverte, doigt tendu). Elles n'ont pas le détail des deux personnages de `kit/toon.py`.
 
@@ -118,7 +119,7 @@ Le bloc 01 dessine ses 55 personnages avec le nouveau générateur. Il suffit de
 | **Ligne 2** | B05 Admin ouest bas : salles de réunion [05], bureaux admin [09] | B06 Hall d'accueil des partenaires [07] et parvis | B07 Restaurant et terrasse | B08 Site de production |
 | **Ligne 3** | B09 Allées et parking vélos [10] | B10 Jardins et circulation | B11 Quai logistique [03] | B12 Entrepôt |
 
-**Fusion (`assemble.py`) :** chaque bloc est découpé à son emprise, puis le tremblé « encre » est appliqué au décor seulement (`ink_wrap`, les personnages du nouveau générateur restent nets). Le grain papier est appliqué une seule fois sur l'ensemble. Trois règles de raccord :
+**Fusion (`assemble.py`) :** chaque bloc est découpé à son emprise, sans tremblé (décor net). Le grain papier est appliqué une seule fois sur l'ensemble. Trois règles de raccord :
 1. **Cloison à la couture :** à l'intérieur d'un bâtiment, une cloison coupée tombe pile sur la limite des blocs (bloc 01 | bloc 02 : `ADMIN_SPLIT_X`). Le bloc de droite dessine sa section et sa face. Le bloc de gauche ne place rien dans les 40 unités qui la précèdent.
 2. **Objets de raccord :** un objet à cheval sur deux blocs (édicule du toit, arbre…) est défini une seule fois dans `campus.py` et appelé par les deux blocs. Le découpage reconstitue l'objet entier.
 3. **Structures continues** (toit, dalles, ciel) : chaque bloc les dessine avec les mêmes fonctions et les mêmes paramètres, un peu au-delà de son emprise.

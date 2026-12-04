@@ -488,7 +488,20 @@ class ToonPerson(Person):
         g = (f'<g class="toon"><defs>{"".join(cv.defs)}</defs>'
              f'<g transform="translate({f(x)},{f(y)}) scale({f(s * facing)},{f(s)})">{"".join(parts)}</g></g>')
         self.screen_hands = {k: (x + v[0] * s * facing, y + v[1] * s) for k, v in self.hands.items()}
+        self._place = (x, y, facing, s)
         return "<!--toon-->" + g + "<!--/toon-->"
+
+    def head_at(self, hx, hy):
+        """Position à l'écran d'un point de la boîte 100 de la tête (après render) : pour poser un accessoire
+        (masque, casque, voile…) sur la tête quelle que soit sa pose. Repères : yeux (41..59, 50), front (44, 30),
+        haut du crâne (41, 14), bouche (54, 74)."""
+        r, bx, by, cx, cy, le, kx, ky, m = self._head_tf
+        x, y, facing, s = self._place
+        if m:
+            hx = 88 - hx
+        p = rot(((hx - 44) * kx, (hy - 56) * ky), le)
+        p = rot((p[0] + cx, p[1] + cy), r, (bx, by))
+        return (x + p[0] * s * facing, y + p[1] * s)
 
     def _head_group(self, cv):
         """(cou, tête) placés sur le buste. La tête du pen (boîte 100) est ramenée à l'échelle du squelette."""
@@ -515,6 +528,7 @@ class ToonPerson(Person):
         bx, by = self._tw((1, -B["T"] + 2))
         tr = (f'rotate({f(r)} {f(bx)} {f(by)}) translate({f(cx)},{f(cy)}) rotate({f(self.lean_eff)}) '
               f'scale({f(k * sx)},{f(k * sy)}) translate(-44,-56)')
+        self._head_tf = (r, bx, by, cx, cy, self.lean_eff, k * sx, k * sy, bool(mirror))
         neck_g = f'<g transform="{tr}{mirror}">{neck}</g>' if neck else ""
         head_g = f'<g transform="{tr}{mirror}">{hd}</g>'
         if self.back:

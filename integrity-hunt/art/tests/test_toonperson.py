@@ -6,7 +6,7 @@
 - perspective : pied du fond plus haut, ombre au sol projetée comme le sol de la pièce ;
 - lumière : ombre propre du côté droit de l'écran, quel que soit le sens du personnage ;
 - nez et lunettes : de trois quarts, le nez passe devant le verre du fond et derrière le verre proche ;
-- bloc 01 : les personnages échappent au filtre de tremblé, le décor le garde.
+- blocs : tous les personnages viennent du nouveau générateur ; décor et personnages nets (pas de tremblé).
 """
 import os
 import re
@@ -121,6 +121,19 @@ def test_lumiere_venue_du_haut_a_gauche(facing):
     assert right < left - 8, f"ombre propre du mauvais côté (gauche {left:.0f}, droite {right:.0f})"
 
 
+@pytest.mark.parametrize("kw,facing", [(dict(), 1), (dict(), -1), (dict(lean=20), 1), (dict(look=-1, arms="offer"), 1),
+                                       (dict(head_tilt=15), -1), (dict(sit=True, arms="type"), 1)])
+def test_head_at_suit_la_tete(kw, facing):
+    """head_at() (pour poser masque, casque, voile…) tombe bien sur la tête dessinée : le point (35, 50)
+    est dans le blanc de l'œil proche, quelle que soit la pose."""
+    p = person(3, **dict(dict(arms="down", glasses=False, expr="neutral"), **kw))
+    svg = no_shadow(p.render(0, 0, facing, 1.0))
+    x, y = p.head_at(35, 50)
+    img = np.asarray(render(doc(svg, px=8), f"tp_head_at_{len(kw)}_{facing}_{sorted(kw)}", 1)).astype(int)
+    c = img[int(round((y + 185) * 8)), int(round((x + 60) * 8))]
+    assert (c > 235).all(), f"head_at(35, 50) n'est pas dans l'œil : couleur {c} en ({x:.1f}, {y:.1f})"
+
+
 GLASSES = [dict(), dict(nose="pointy"), dict(expr="smile"), dict(expr="surprised"), dict(expr="worried"), dict(look=-1, arms="offer"),
            dict(lean=20), dict(head_tilt=15), dict(sit=True, arms="type"), dict(mustache="handlebar"), dict(hair="hijab"),
            dict(hat="fedora"), dict(beard=True, nose="pointy")]
@@ -140,21 +153,21 @@ def test_le_nez_passe_devant_le_verre_du_fond(i, kw):
         assert hidden > 30, "cas de base : le nez devrait recouvrir une partie du verre du fond"
 
 
-@pytest.fixture(scope="module")
-def bloc01():
-    subprocess.run([sys.executable, os.path.join(ART, "blocks", "bloc01_admin.py")], check=True, capture_output=True)
-    return open(os.path.join(ART, "blocks", "bloc01.svg"), encoding="utf-8").read()
+BLOCKS = {"01": "bloc01_admin.py", "02": "bloc02_admin_est.py"}
 
 
-def test_bloc01_personnages_nets_et_decor_tremble(bloc01):
-    root = ET.fromstring(bloc01)
-    parent = {c: p for p in root.iter() for c in p}
+@pytest.fixture(scope="module", params=sorted(BLOCKS))
+def bloc(request):
+    n = request.param
+    subprocess.run([sys.executable, os.path.join(ART, "blocks", BLOCKS[n])], check=True, capture_output=True)
+    return n, open(os.path.join(ART, "blocks", f"bloc{n}.svg"), encoding="utf-8").read()
+
+
+def test_bloc_nouveau_generateur_et_decor_net(bloc):
+    """Tous les personnages d'un bloc viennent du nouveau générateur ; ni eux ni le décor ne sont tremblés."""
+    n, svg = bloc
+    root = ET.fromstring(svg)
     toons = [e for e in root.iter() if e.get("class") == "toon"]
-    assert len(toons) >= 50, f"seulement {len(toons)} personnages du nouveau générateur dans le bloc 01"
-    for e in toons:
-        a = parent.get(e)
-        while a is not None:
-            assert "filter" not in a.attrib, "un personnage est pris dans le filtre de tremblé"
-            a = parent.get(a)
-    assert bloc01.count('filter="url(#ink)"') > 0, "le décor a perdu son trait d'encre"
-    assert "<!--toon-->" not in re.sub(r'<g filter="url\(#ink\)">', "", bloc01).split("</defs>", 1)[0]
+    assert len(toons) >= 40, f"bloc {n} : seulement {len(toons)} personnages du nouveau générateur"
+    assert 'filter="url(#ink)"' not in svg, f"bloc {n} : il reste du trait tremblé"
+    assert "<!--toon-->" in svg

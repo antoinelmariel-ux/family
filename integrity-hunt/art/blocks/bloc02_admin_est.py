@@ -17,6 +17,9 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "kit"))
 from campus import *  # noqa
+from toonperson import use_toon
+
+Person = use_toon()   # bloc dessiné avec le nouveau générateur : tous les personnages sont des ToonPerson
 
 B = Block(2, 1, 0, "Bâtiment administratif est : toit, Direction commerciale internationale, RH")
 zone, art = B.zone, B.art
@@ -239,8 +242,15 @@ zone("h-avion", "humour", "Un avion en papier traverse le bureau", x - 140, y - 
 # HUMOUR : le voyageur en décalage horaire
 p_jet = rand_person(525, hair="receding", jacket="#2f4858", tie="#a44a3f", arms={"L": [(-17, -84), (-18, -63)], "R": [(24, -80), (34, -64)]},
                     walk=0.6, expr="o", sleep=False)
-put(C, p_jet, 2830, 50, 1, extra=lambda hds, x, y: suitcase(hds["R"][0] + 2, y)
-    + path(f"M{x-12},{y-158} Q{x+4},{y-140} {x+20},{y-158}", "#c8553d", sw=5) + zzz(x + 26, y - 190, 0.7))
+
+
+def sleep_mask(p):
+    """Masque de nuit remonté sur le front (posé sur la tête, quelle que soit sa pose)."""
+    (ax, ay), (mx, my), (bx, by) = p.head_at(18, 33), p.head_at(44, 25), p.head_at(70, 31)
+    return path(f"M{ax:.1f},{ay:.1f} Q{2 * mx - (ax + bx) / 2:.1f},{2 * my - (ay + by) / 2:.1f} {bx:.1f},{by:.1f}", "none", stroke="#c8553d", sw=4.5)
+
+
+put(C, p_jet, 2830, 50, 1, extra=lambda hds, x, y: suitcase(hds["R"][0] + 2, y) + sleep_mask(p_jet) + zzz(x + 26, y - 190, 0.7))
 zone("h-voyageur", "humour", "Un voyageur en plein décalage horaire", *C.p(2780, 50, 240), *C.p(2930, 30))
 
 # SITUATION 08 — l'intermédiaire douteux --------------------------------------------------

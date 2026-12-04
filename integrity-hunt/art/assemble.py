@@ -1,7 +1,7 @@
 """Assemblage des blocs en un master unique.
 
 Pour chaque bloc listé : reprend blocNN.frag.svg (repère global), le découpe à son emprise
-(clipPath), applique le tremblé « encre » au décor seulement (ink_wrap : les personnages du nouveau générateur restent nets), puis le grain papier sur l'ensemble.
+(clipPath), décor et personnages nets (ink_wrap : tremblé du décor seulement avec INK_DECOR=1), puis le grain papier sur l'ensemble.
 Produit : master.svg, master.zones.json (toutes les zones, repère global) et previews/master.jpg.
 
 Usage : python3 assemble.py            (régénère les blocs puis assemble)
