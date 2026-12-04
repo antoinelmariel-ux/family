@@ -1,0 +1,69 @@
+# Maintenance du jeu
+
+Le jeu est **généré** : on ne modifie pas `dist/` à la main, on modifie les sources puis on relance la génération.
+
+```
+python3 tools/build.py          # régénère tout dist/ (6 langues, pages et monofichiers), environ 1 s
+python3 -m pytest tests -q      # vérifie le résultat (environ 10 s ; le parcours navigateur demande node + Playwright)
+```
+
+`build.py` refuse de générer si une langue n'a pas tous ses textes, et liste ce qui manque.
+
+## Modifier un texte
+
+Tous les textes sont dans `content/<langue>.json` :
+
+| Clé | Contenu |
+|---|---|
+| `ui` | Interface : accueil, règles, suspect, bonus, barre d'outils, fiches, liste, bilan |
+| `areas` | Nom de chaque bloc de l'illustration (lu par les lecteurs d'écran : « Scène 12 : centre de congrès ») |
+| `risks.s01` … `risks.s10` | Pour chaque situation : `title`, `scene` (ce que montre l'image), `why`, `reflex`, `hint` (indice de la liste) |
+| `decoys` | Fausses pistes : `[titre, explication]` |
+| `fun` | Détails amusants : une phrase |
+| `badge` | Les six apparitions du collègue qui cherche son badge |
+
+Les marqueurs entre accolades (`{n}`, `{area}`) doivent rester tels quels : ils sont remplacés à la génération (`{n}` devient par exemple le compteur).
+
+**Espagnol du Mexique** : `content/es-MX.json` ne contient que ce qui diffère de `es.json` (vocabulaire). Une clé absente est reprise de `es.json`. Pour une liste (`ui.rules`), il faut recopier la liste entière.
+
+## Compléter les références du Code de conduite et le contact Compliance
+
+Aujourd'hui, chaque fiche affiche deux emplacements en pointillés : `ui.code_placeholder` et `ui.help_placeholder`. Ils sont communs aux dix fiches. Quand la Compliance aura fourni les références :
+
+1. ajouter dans chaque `risks.sXX` une clé (par exemple `code`) avec la référence propre à la situation ;
+2. dans `tools/build.py`, fonction `panel()`, afficher `r["code"]` à la place de `u["code_placeholder"]`, et, si besoin, un lien (`<a href="…">`) vers la ressource interne ;
+3. ajouter la clé à la vérification `check()` pour qu'aucune langue ne l'oublie.
+
+## Modifier ou ajouter une zone cliquable
+
+Les zones viennent de l'illustration : chaque script de bloc (`art/blocks/blocNN_*.py`) les déclare avec `zone(id, type, libellé, x0, y0, x1, y1)`. `python3 art/assemble.py` les rassemble dans `art/master.zones.json`.
+
+Après un changement de l'illustration ou des zones :
+
+```
+python3 art/assemble.py          # illustration complète et zones
+python3 tools/make_assets.py     # images du jeu (assets/)
+python3 tools/build.py           # pages
+```
+
+Une nouvelle zone doit avoir un texte dans chaque langue (section `decoys`, `fun`, `badge` ou `risks` selon son type), sinon `build.py` s'arrête et indique ce qui manque.
+
+## Ajouter une langue
+
+1. Copier `content/en.json` en `content/<code>.json`, traduire, et mettre à jour `lang` et `name`.
+2. Ajouter la langue à la liste `LANGS` en tête de `tools/build.py` (dossier de sortie, code `lang` HTML, nom du fichier).
+3. Ajouter la langue à `LANGS` dans `tests/test_jeu.py`.
+
+## Comment fonctionne la page (sans JavaScript)
+
+| Fonction | Mécanisme |
+|---|---|
+| Scène trouvée | Une case à cocher par scène (`#t-<id>`), invisible, cliquée à travers la zone. Une fois cochée, elle le reste jusqu'à « Recommencer ». |
+| Fiche ouverte ou fermée | Une seconde case par scène (`#c-<id>`, cochée par défaut). La fiche s'affiche quand les deux sont cochées ; « Retour à l'illustration » décoche la seconde ; un clic sur la zone la recoche. |
+| Compteur | Compteurs CSS (`counter-increment` sur les cases cochées), affichés après les zones dans le document. |
+| Accueil, liste, bilan | Ancres (`#etape-1` … `#etape-4`, `#liste`, `#bilan`) et sélecteur `:target`. Sans ancre, l'accueil s'affiche. |
+| Fin de partie, liste, solutions | Sélecteur `:has()` sur le formulaire (règles générées par `build.py`). |
+| Loupe | Une grille de petites cases couvre l'illustration ; la case survolée affiche un disque qui reprend l'image agrandie au bon endroit. La loupe saute de case en case (environ 30 px à ×1) au lieu de suivre le pointeur au pixel près. |
+| Recommencer | Bouton `reset` du formulaire. |
+
+Navigateurs : il faut un navigateur récent (sélecteur `:has()` : Chrome et Edge 105+, Safari 15.4+, Firefox 121+). La page n'a été testée automatiquement que dans Chromium.

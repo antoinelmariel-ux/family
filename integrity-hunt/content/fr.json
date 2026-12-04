@@ -44,7 +44,6 @@
     "found_short": "{n} / 10",
     "decoys_label": "Fausses pistes",
     "fun_label": "Détails amusants",
-    "badge_label": "Badge",
     "bonus_tally_badge": "Apparitions du collègue au badge",
     "zoom": "Zoom",
     "loupe": "Loupe",
@@ -89,7 +88,6 @@
     "end_bonus": "Votre exploration",
     "end_badge_found": "Vous avez suivi le collègue jusqu'à ce qu'il retrouve son badge.",
     "continue": "Continuer à explorer",
-    "found_mark": "Découverte",
     "no_js": "Ce jeu fonctionne sans JavaScript ni connexion à un service extérieur. Aucune donnée n'est collectée.",
     "draft_note": "Version de travail : textes à valider par la Compliance et le Juridique."
   },

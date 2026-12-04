@@ -372,6 +372,9 @@ Ce journal sera tenu dans `docs/decisions.md`.
 | 2026-12-03 | Création du dossier projet `integrity-hunt/`, indépendant des autres fichiers du dépôt | — |
 | 2026-12-03 | Illustration produite par blocs assemblables (kit commun, script `art/assemble.py`) | Demande du porteur |
 | 2026-12-03 | **Un personnage corrupteur récurrent**, reconnaissable à des invariants et déguisé selon la scène, est présent dans les 10 situations (voir `art/README.md`) | Demande du porteur |
+| 2026-12-04 | Six langues : français, anglais, allemand, espagnol, espagnol du Mexique (écarts de vocabulaire seulement, sur la base de l'espagnol), néerlandais de Belgique. Tutoiement en espagnol, vouvoiement ailleurs | Demande du porteur ; pertinence de l'espagnol du Mexique et du flamand pour les effectifs : à confirmer |
+| 2026-12-04 | Jeu sans JavaScript : état porté par des cases à cocher lues en CSS (`:has()`), écrans par ancres (`:target`), compteur en compteurs CSS, loupe en CSS (grille de cases au survol, souris uniquement) | Contrainte du brief |
+| 2026-12-04 | Les extraits des fiches sont des recadrages CSS de l'illustration (pas d'images supplémentaires) | Poids du monofichier |
 
 ---
 

@@ -252,10 +252,8 @@ a { color: var(--navy); }
   grid-row: span 2; width: 2em; height: 2em; display: grid; place-items: center; border-radius: 50%;
   background: var(--line); font-weight: 800;
 }
-.items .fd { display: none; }
-.items li.found .fd { display: block; }
-.items li.found .nf { display: none; }
-.items li.found .num { background: var(--rust); color: #fff; }
+.items .fd { display: none; }   /* affiché quand la situation est trouvée (règles de build.py) */
+.items p:last-child { margin-bottom: 0; }
 .items .nf .st { color: var(--ink-2); font-style: italic; }
 .items details { margin-top: 4px; }
 .items summary { cursor: pointer; color: var(--navy); font-weight: 600; }
@@ -269,7 +267,6 @@ a { color: var(--navy); }
 .sig { font: italic 700 1.15rem Georgia, serif; color: var(--rust); }
 .lessons > li { grid-template-columns: 2.2em 1fr; }
 .lessons .num { grid-row: auto; }
-.lessons li.found .num { background: var(--green); color: #fff; }
 .badge-done { display: none; color: var(--plum); font-weight: 700; }
 
 /* bandeau de fin : apparaît quand les dix situations sont trouvées (règle ajoutée par build.py) */

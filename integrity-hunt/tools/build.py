@@ -306,7 +306,7 @@ def build_page(cur, hl, c, mono, langs_meta, zones, css, img):
 <div class="map"><div class="cnt">
 <div class="cells" aria-hidden="true">{cells}</div>
 {zhtml}
-<div class="status" aria-label="{esc(u["found_label"])}">
+<div class="status">
 <span class="lbl">{esc(u["found_label"])}</span>
 <span class="val">{fill(u["found_short"], n=nrisk)}</span>
 <span class="pips" aria-hidden="true">{pips}</span>
