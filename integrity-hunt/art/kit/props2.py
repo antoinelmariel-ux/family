@@ -61,6 +61,28 @@ def tablet_photo(x, y, w=40, h=30, **kw):
     return rect(x, y, w, h, "#2e2e36", sw=1.3, rx=3) + holiday_photo(x + 3, y + 3, w - 6, h - 6, frame=False, **kw)
 
 
+def tablet_speech(x, y, w=46, h=34):
+    """Tablette, écran tourné vers le spectateur : vidéo d'une prise de parole du corrupteur (pupitre, micro),
+    avec une bulle « cœur + fiole » : il vient de parler en faveur du laboratoire."""
+    o = rect(x, y, w, h, "#2e2e36", sw=1.3, rx=3)
+    ix, iy, iw, ih = x + 3, y + 3, w - 6, h - 6
+    o += rect(ix, iy, iw, ih, "#e8eef2", sw=0)
+    r = ih * 0.16
+    hx, hy = ix + iw * 0.3, iy + ih * 0.5
+    o += path(f"M{hx-r*1.6},{iy+ih} q0,{-r*2.2} {r*1.6},{-r*2.2} q{r*1.6},0 {r*1.6},{r*2.2} Z", "#3a3a42", sw=0.7)  # épaules
+    o += tiny_head(hx, hy, r, FOX_SKIN, FOX_HAIR, fox=True)
+    o += path(f"M{hx-r*1.3},{iy+ih} l{r*0.4},{-r*1.7} l{r*1.8},0 l{r*0.4},{r*1.7} Z", "#8a6a4a", sw=0.8)            # pupitre
+    o += line(hx + r * 0.4, iy + ih - r * 1.7, hx + r * 0.9, hy + r * 1.3, stroke=INK, sw=0.8) + circle(hx + r * 0.95, hy + r * 1.2, 1.1, INK, sw=0)
+    bx, by, bw, bh = ix + iw * 0.55, iy + 2, iw * 0.42, ih * 0.5                                                      # bulle
+    o += rect(bx, by, bw, bh, "#ffffff", sw=0.8, rx=3) + path(f"M{bx+4},{by+bh} l-3,4 l7,-4 Z", "#ffffff", sw=0.8)
+    cx, cy, k = bx + bw * 0.3, by + bh * 0.52, bh * 0.16
+    o += path(f"M{cx},{cy+k*1.6} l{-k*1.5},{-k*1.5} a{k*0.75},{k*0.75} 0 0 1 {k*1.5},{-k*1.1} a{k*0.75},{k*0.75} 0 0 1 {k*1.5},{k*1.1} Z",
+              "#e10943", sw=0.6)                                                                                       # cœur
+    fx, fy = bx + bw * 0.72, by + bh * 0.25
+    o += path(f"M{fx-1},{fy} l0,{bh*0.2} l{-bh*0.15},{bh*0.3} l{bh*0.3+2},0 l{-bh*0.15},{-bh*0.3} l0,{-bh*0.2} Z", "#9fd0e6", sw=0.6)  # fiole
+    return o + rect(x, y, w, h, "none", sw=1.3, rx=3)
+
+
 def scissors(x, y, s=1.0, ang=0, col="#c8553d"):
     g = (path("M0,0 L30,-6 L31,-4 L3,2 Z", "#d5dadf", sw=1.1) + path("M0,0 L30,6 L31,4 L3,-2 Z", "#c3c9cf", sw=1.1)
          + ellipse(-9, -6, 7, 4.5, "none", stroke=col, sw=3) + ellipse(-9, 6, 7, 4.5, "none", stroke=col, sw=3)

@@ -194,7 +194,7 @@ Les blocs 01 à 04 dessinent tous leurs personnages avec le nouveau générateur
 
 ## Bloc 06 — contenu
 
-- **Situation 07, le don intéressé (hall d'accueil) :** le corrupteur, représentant associatif (bonnet, écharpe), tend un chèque géant de « 20000 € » ; en retour, le manager lui montre un bon de commande. Une enveloppe épaisse traîne à leurs pieds.
+- **Situation 07, le don intéressé (hall d'accueil) :** un collaborateur tient un chèque géant de soutien de « 20000 € » ; le corrupteur, responsable de l'association (bonnet, écharpe), lui montre sur sa tablette la prise de parole qu'il vient de faire en faveur du laboratoire (pupitre, bulle avec un cœur et une fiole). Une enveloppe épaisse traîne à leurs pieds.
 - **Leurres :** une réunion normale de sélection des fournisseurs (jumelle de 05, sans photo ni connivence) ; un manager remet un trophée à une collaboratrice applaudie par ses collègues (jumelle de 07).
 - **Humour :** un livreur disparaît derrière une pile de colis plus haute que lui ; un écran entièrement couvert de notes repositionnables.
 - **Décor :** accueil, salon d'attente, mur du logo, parvis avec mâts et drapeaux sans texte.

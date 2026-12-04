@@ -381,6 +381,7 @@ Ce journal sera tenu dans `docs/decisions.md`.
 | 2026-12-04 | Plus de personnages aux deux bras levés : gestes `reach` et `cheer` à un seul bras, `shrug` mains ouvertes à la taille ; personnage récurrent du vestiaire (bloc 04) vu de dos, une main dans une blouse | Retour du porteur : on aurait dit des gens braqués |
 | 2026-12-04 | Un fichier HTML autonome par langue (`dist/integrity-hunt-<langue>.html`), sans choix de langue dans le jeu ; abandon de la version en plusieurs fichiers et de la page de choix de langue | Demande du porteur |
 | 2026-12-04 | Textes des situations revus par le porteur (s02, s03, s05, s07, s08, s09), reportés dans les 6 langues ; seuil de la situation 09 porté à 20000 € (demandes à 19000 €), dans les textes et dans l'illustration ; « direction commerciale internationale » devient « direction internationale » | Relecture du porteur |
+| 2026-12-04 | Situation 07 redessinée selon le nouveau texte du porteur : un collaborateur tient le chèque géant ; le corrupteur, responsable de l'association, lui montre sur sa tablette sa prise de parole en faveur du laboratoire (le bon de commande disparaît) | Relecture du porteur |
 
 ---
 

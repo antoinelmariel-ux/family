@@ -114,7 +114,7 @@ In der Finanzabteilung.
 
 **1. Die Szene**
 
-In der Empfangshalle für Partner hält der Vertreter eines Vereins einen riesigen Spendenscheck; die Führungskraft, die ihn überreicht, zeigt ihm gleichzeitig eine Bestellung.
+In der Empfangshalle für Partner hält ein Mitarbeiter einen riesigen Spendenscheck; gleichzeitig zeigt ihm der Verantwortliche des Vereins einen Auftritt, bei dem er sich soeben für das Labor ausgesprochen hat.
 
 **2. Warum das ein Risiko ist**
 

@@ -114,7 +114,7 @@ Au service financier.
 
 **1. La scène**
 
-Dans le hall d'accueil des partenaires, le représentant d'une association tient un chèque géant de soutien ; le manager qui le lui remet lui montre en même temps un bon de commande.
+Dans le hall d'accueil des partenaires, un collaborateur tient un chèque géant de soutien ; le responsable de l'association lui montre en même temps une prise de parole en faveur du laboratoire qu'il vient de faire.
 
 **2. Pourquoi c'est un risque**
 

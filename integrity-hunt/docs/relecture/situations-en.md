@@ -114,7 +114,7 @@ In the Finance department.
 
 **1. The scene**
 
-In the partners' lobby, an association representative holds a giant donation cheque; the manager handing it over is showing him a purchase order at the same time.
+In the partners' lobby, an employee holds a giant support cheque; at the same time, the head of the association shows him a speech he has just given in favour of the laboratory.
 
 **2. Why it is a risk**
 

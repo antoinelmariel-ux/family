@@ -1,8 +1,9 @@
 """Bloc 06 — Bâtiment administratif, aile est, bas (coupe) : étage N0 (sélection des fournisseurs, open space),
 rez-de-chaussée (hall d'accueil des partenaires), parvis devant la façade.
 
-Situation à risque : 07 (don intéressé à l'accueil des partenaires) : le corrupteur, déguisé en représentant
-associatif, remet un chèque géant ; le manager lui montre en retour un bon de commande.
+Situation à risque : 07 (don intéressé à l'accueil des partenaires) : un collaborateur tient un chèque géant de
+soutien ; le corrupteur, déguisé en responsable associatif, lui montre sur sa tablette la prise de parole en faveur
+du laboratoire qu'il vient de faire.
 Leurres : réunion normale de sélection des fournisseurs (jumelle de la situation 05) ; un manager remet un
 trophée à une collaboratrice (jumelle de la situation 07).
 Humour : un livreur derrière une pile de colis plus haute que lui ; un écran couvert de notes repositionnables.
@@ -145,19 +146,21 @@ R1.add(320, R1.box(3240, 290, 50, 30, 36, "#e8d5b0"))
 
 # SITUATION 07 — le don intéressé ---------------------------------------------------------------
 SX, SZ = 3560, 200
-p_mgr = Person(634, hair="receding", hair_color=HAIR["gris"], skin=SKIN[1], top="#f4efe6", jacket="#2f4858", tie="#e0a458", badge="#3d5a80",
-               age=1, build=1.12, arms="offer", expr="grin", look=1)
-put(R1, p_mgr, SX, SZ, 1, extra=lambda hds, x, y: purchase_order(hds["R"][0] - 4, hds["R"][1] - 30, 30, 38, rot=8))
-p07 = corrupter("associatif", arms="give2", expr="sly", look=-1)
 
 
 def cheque(hds, x, y):
     cx = (hds["L"][0] + hds["R"][0]) / 2
     cy = min(hds["L"][1], hds["R"][1])
-    return big_cheque(cx - 90, cy - 40, 112, 50)
+    return big_cheque(cx - 50, cy - 40, 112, 50)
 
 
-put(R1, p07, SX + 210, SZ - 10, -1, extra=cheque)
+# le collaborateur tient le chèque géant de soutien
+p_mgr = Person(634, hair="receding", hair_color=HAIR["gris"], skin=SKIN[1], top="#f4efe6", jacket="#2f4858", tie="#e0a458", badge="#3d5a80",
+               age=1, build=1.12, arms="give2", expr="grin", look=1)
+put(R1, p_mgr, SX, SZ, 1, extra=cheque)
+# le responsable de l'association (le corrupteur) lui montre sa prise de parole en faveur du laboratoire
+p07 = corrupter("associatif", arms="hold_doc", expr="sly", look=-1)
+put(R1, p07, SX + 210, SZ - 10, -1, extra=lambda hds, x, y: tablet_speech(hds["R"][0] - 30, hds["R"][1] - 30, 46, 34))
 x, y = R1.p(SX + 260, SZ - 30)
 R1.add(SZ - 31, envelope(x - 6, y - 18, 30, 18, rot=-6, thick=True))
 zone("s07", "risque", "Le don intéressé", *R1.p(SX - 70, SZ, 250), *R1.p(SX + 300, SZ - 40))
