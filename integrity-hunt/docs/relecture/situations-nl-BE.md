@@ -60,11 +60,11 @@ Op de laadkade, bij een pakket dat vastzit.
 
 **1. De scène**
 
-Naast een stand op het wetenschappelijke congres stopt een afgevaardigde een zorgverlener twee tickets toe, voor een voetbalmatch en voor de opera, zonder enig verband met het programma.
+Naast een stand op het wetenschappelijke congres stopt een afgevaardigde een zorgverlener twee tickets toe, voor een voetbalmatch en voor de opera.
 
 **2. Waarom het een risico is**
 
-Geschenken aan zorgverleners zijn verboden. Alleen bepaalde wettelijk voorziene voordelen zijn toegestaan, onder strikt gereglementeerde voorwaarden, zodat ze niet bedoeld zijn om hun beslissingen te beïnvloeden.
+Geschenken aan zorgverleners zijn in principe verboden. Alleen bepaalde strikt gereglementeerde voordelen zijn toegestaan, en ze mogen nooit bedoeld zijn om hun beslissingen te beïnvloeden.
 
 **3. De juiste reflex**
 

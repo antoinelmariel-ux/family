@@ -35,8 +35,8 @@
       "hint": "En el andén de carga, cerca de un paquete retenido."
     },
     "s04": {
-      "scene": "Junto a un stand del congreso científico, un representante médico le pasa a un profesional de la salud dos boletos, para un partido y para la ópera, sin ninguna relación con el programa.",
-      "why": "Los regalos a los profesionales de la salud están prohibidos. Solo se permiten determinadas ventajas previstas por la ley, en condiciones estrictamente reguladas, para que no tengan como fin influir en sus decisiones.",
+      "scene": "Junto a un stand del congreso científico, un representante médico le pasa a un profesional de la salud dos boletos, para un partido y para la ópera.",
+      "why": "Los regalos a los profesionales de la salud están prohibidos por principio. Solo se permiten determinadas ventajas estrictamente reguladas, que nunca deben tener como fin influir en sus decisiones.",
       "reflex": "Ofrece a un profesional de la salud solo lo que permiten las normas, en relación con el programa científico. Si tienes dudas, pide consejo.",
       "hint": "En el congreso científico, en la zona de stands."
     },

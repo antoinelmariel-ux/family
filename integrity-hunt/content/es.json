@@ -118,8 +118,8 @@
     },
     "s04": {
       "title": "La invitación inapropiada",
-      "scene": "Junto a un estand del congreso científico, un delegado le pasa a un profesional sanitario dos entradas, para un partido y para la ópera, sin ninguna relación con el programa.",
-      "why": "Los regalos a los profesionales sanitarios están prohibidos. Solo se permiten determinadas ventajas previstas por la ley, en condiciones estrictamente reguladas, para que no tengan como fin influir en sus decisiones.",
+      "scene": "Junto a un estand del congreso científico, un delegado le pasa a un profesional sanitario dos entradas, para un partido y para la ópera.",
+      "why": "Los regalos a los profesionales sanitarios están prohibidos por principio. Solo se permiten determinadas ventajas estrictamente reguladas, que nunca deben tener como fin influir en sus decisiones.",
       "reflex": "Ofrece a un profesional sanitario solo lo que permiten las normas, en relación con el programa científico. Si tienes dudas, pide consejo.",
       "hint": "En el congreso científico, en la zona de estands."
     },

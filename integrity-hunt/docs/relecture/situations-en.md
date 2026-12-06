@@ -60,11 +60,11 @@ On the loading dock, near a parcel that is held up.
 
 **1. The scene**
 
-Next to a stand at the scientific congress, a sales representative slips a healthcare professional two tickets, for a football match and for the opera, with no link to the programme.
+Next to a stand at the scientific congress, a sales representative slips a healthcare professional two tickets, for a football match and for the opera.
 
 **2. Why it is a risk**
 
-Gifts to healthcare professionals are prohibited. Only certain benefits provided for by law are permitted, under strictly regulated conditions, so that they do not aim to influence their decisions.
+Gifts to healthcare professionals are prohibited in principle. Only certain strictly regulated benefits are permitted, and they must never aim to influence their decisions.
 
 **3. The right reflex**
 

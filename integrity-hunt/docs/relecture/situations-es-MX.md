@@ -60,11 +60,11 @@ En el andén de carga, cerca de un paquete retenido.
 
 **1. La escena**
 
-Junto a un stand del congreso científico, un representante médico le pasa a un profesional de la salud dos boletos, para un partido y para la ópera, sin ninguna relación con el programa.
+Junto a un stand del congreso científico, un representante médico le pasa a un profesional de la salud dos boletos, para un partido y para la ópera.
 
 **2. Por qué es un riesgo**
 
-Los regalos a los profesionales de la salud están prohibidos. Solo se permiten determinadas ventajas previstas por la ley, en condiciones estrictamente reguladas, para que no tengan como fin influir en sus decisiones.
+Los regalos a los profesionales de la salud están prohibidos por principio. Solo se permiten determinadas ventajas estrictamente reguladas, que nunca deben tener como fin influir en sus decisiones.
 
 **3. El reflejo correcto**
 

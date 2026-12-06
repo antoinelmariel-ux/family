@@ -118,8 +118,8 @@
     },
     "s04": {
       "title": "Die unangemessene Einladung",
-      "scene": "Am Rand eines Standes auf dem wissenschaftlichen Kongress steckt ein Außendienstmitarbeiter einer Fachkraft aus dem Gesundheitswesen zwei Karten zu, für ein Fußballspiel und für die Oper, ohne jeden Bezug zum Programm.",
-      "why": "Geschenke an Fachkreise des Gesundheitswesens sind verboten. Nur bestimmte gesetzlich vorgesehene Vorteile sind zulässig, unter streng geregelten Bedingungen, damit sie nicht darauf abzielen, deren Entscheidungen zu beeinflussen.",
+      "scene": "Am Rand eines Standes auf dem wissenschaftlichen Kongress steckt ein Außendienstmitarbeiter einer Fachkraft aus dem Gesundheitswesen zwei Karten zu, für ein Fußballspiel und für die Oper.",
+      "why": "Geschenke an Fachkreise des Gesundheitswesens sind grundsätzlich verboten. Nur bestimmte, streng geregelte Vorteile sind zulässig, und sie dürfen niemals darauf abzielen, deren Entscheidungen zu beeinflussen.",
       "reflex": "Bieten Sie Fachkreisen nur an, was die Regeln erlauben, mit Bezug zum wissenschaftlichen Programm. Holen Sie im Zweifel Rat ein.",
       "hint": "Auf dem wissenschaftlichen Kongress, bei den Ständen."
     },

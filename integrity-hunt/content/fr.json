@@ -118,8 +118,8 @@
     },
     "s04": {
       "title": "L'invitation inappropriée",
-      "scene": "En marge d'un stand du congrès scientifique, un délégué glisse à un professionnel de santé deux billets, pour un match et pour l'opéra, sans aucun lien avec le programme.",
-      "why": "Les cadeaux aux professionnels de santé sont interdits. Seuls certains avantages prévus par la loi sont permis dans des conditions strictement encadrées pour ne pas viser à influencer leurs décisions.",
+      "scene": "En marge d'un stand du congrès scientifique, un délégué glisse à un professionnel de santé deux billets, pour un match et pour l'opéra.",
+      "why": "Les cadeaux aux professionnels de santé sont interdits par principe. Seuls certains avantages strictement encadrés sont permis, sans jamais viser à influencer leurs décisions.",
       "reflex": "Ne proposez à un professionnel de santé que ce que les règles autorisent, en lien avec le programme scientifique. En cas de doute, demandez conseil.",
       "hint": "Au congrès scientifique, du côté des stands."
     },
