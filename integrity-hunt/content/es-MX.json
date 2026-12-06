@@ -27,7 +27,8 @@
   },
   "risks": {
     "s01": {
-      "hint": "En el departamento de Compras, en los pisos superiores del edificio de oficinas."
+      "hint": "En Compras, en los pisos superiores del edificio de oficinas.",
+      "scene": "En Compras, un comprador compara tres ofertas de la competencia. Un proveedor, con un gafete de visitante, le tiende discretamente un paquete de regalo, sujeto a la altura de la cintura."
     },
     "s03": {
       "scene": "En el andén de carga, un paquete está retenido, marcado con un sello de aduanas. Un agente de carga extiende la mano, con el sello listo; un empleado saca a medias un fajo de billetes de un sobre.",
@@ -35,16 +36,17 @@
     },
     "s04": {
       "scene": "Junto a un stand del congreso científico, un representante médico le pasa a un profesional de la salud dos boletos, para un partido y para la ópera, sin ninguna relación con el programa.",
-      "why": "Las ventajas e invitaciones ofrecidas a los profesionales de la salud están estrictamente reguladas y nunca deben tener como fin influir en sus decisiones.",
+      "why": "Los regalos a los profesionales de la salud están prohibidos. Solo se permiten determinadas ventajas previstas por la ley, en condiciones estrictamente reguladas, para que no tengan como fin influir en sus decisiones.",
       "reflex": "Ofrece a un profesional de la salud solo lo que permiten las normas, en relación con el programa científico. Si tienes dudas, pide consejo.",
       "hint": "En el congreso científico, en la zona de stands."
     },
     "s10": {
       "scene": "En los andadores, detrás de un seto, un hombre con impermeable le entrega un sobre a un empleado. Una testigo lo vio todo; su compañero le hace una seña para que se calle.",
-      "hint": "En los andadores del campus, en el exterior."
+      "hint": "En los andadores, en el exterior."
     },
     "s09": {
-      "scene": "En las oficinas, tres solicitudes de compra idénticas de 19,000 €, justo por debajo del umbral de 20,000 € colgado en la pared. Un vendedor corta un pedido con unas tijeras."
+      "scene": "En las oficinas, tres solicitudes de compra idénticas de 19,000 €, justo por debajo del umbral de 20,000 € colgado en la pared. Un vendedor corta un pedido con unas tijeras.",
+      "reflex": "Nunca aceptes fraccionar un gasto para acelerar su validación eludiendo el proceso de aprobación: somete su monto total a la persona autorizada para aprobarlo."
     }
   },
   "decoys": {

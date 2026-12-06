@@ -97,73 +97,73 @@
   "risks": {
     "s01": {
       "title": "Het geschenk van de leverancier",
-      "scene": "Bij de aankoopdienst vergelijkt een aankoper drie concurrerende offertes. Een leverancier met een oranje bezoekerskoord geeft hem discreet een cadeaupakje, laag vastgehouden.",
+      "scene": "Bij Aankoop vergelijkt een aankoper drie concurrerende offertes. Een leverancier met een bezoekersbadge geeft hem discreet een cadeaupakje, laag vastgehouden.",
       "why": "Een geschenk tijdens een selectieprocedure kan de onafhankelijkheid van de beslissing in het gedrang brengen, of die indruk wekken.",
       "reflex": "Beslis niet alleen of u het aanvaardt: raadpleeg de regels over geschenken en uitnodigingen en vraag bij twijfel advies.",
-      "hint": "Bij de aankoopdienst, op de bovenverdiepingen van het kantoorgebouw."
+      "hint": "Bij Aankoop, op de bovenverdiepingen van het kantoorgebouw."
     },
     "s02": {
       "title": "De vriendendienstaanwerving",
-      "scene": "Bij de personeelsdienst geeft een zakenpartner een manager het cv van een jongeman die sterk op hem lijkt, terwijl hij zwaait met het contract van een lopende samenwerking.",
-      "why": "Een aanwervingsbeslissing mag nooit het verkrijgen of behouden van een zakelijk voordeel mogelijk maken of belonen.",
+      "scene": "Bij Human Resources geeft een zakenpartner een manager het cv van een jongeman die sterk op hem lijkt, terwijl hij zwaait met het contract van een lopende samenwerking.",
+      "why": "Een aanwervingsbeslissing mag nooit een voorwaarde zijn voor het verkrijgen of behouden van een zakelijk voordeel: dat is een corruptiedaad die het bedrijf ertoe kan brengen een partner te kiezen die minder aansluit bij zijn behoeften.",
       "reflex": "Behandel elke kandidatuur volgens de gewone aanwervingsprocedure, los van de zakenrelatie, en meld elke vorm van druk.",
-      "hint": "Bij de personeelsdienst."
+      "hint": "Bij Human Resources."
     },
     "s03": {
       "title": "De smeergeldbetaling",
       "scene": "Op de laadkade zit een pakket vast, met een douanestempel erop. Een expediteur steekt zijn hand uit, de stempel in de aanslag; een medewerker trekt een bundel bankbiljetten half uit een omslag.",
-      "why": "Een onrechtmatig voordeel toekennen om een administratieve formaliteit te versnellen, is een verboden smeergeldbetaling (facilitation payment).",
+      "why": "Een geldsom betalen om een administratieve formaliteit te versnellen, is een verboden smeergeldbetaling (facilitation payment, onrechtmatig voordeel).",
       "reflex": "Betaal niets buiten de officiële, verantwoorde kosten. Wordt het u gevraagd, weiger dan en meld het.",
       "hint": "Op de laadkade, bij een pakket dat vastzit."
     },
     "s04": {
       "title": "De ongepaste uitnodiging",
       "scene": "Naast een stand op het wetenschappelijke congres stopt een afgevaardigde een zorgverlener twee tickets toe, voor een voetbalmatch en voor de opera, zonder enig verband met het programma.",
-      "why": "Voordelen en uitnodigingen voor zorgverleners zijn strikt gereglementeerd en mogen nooit bedoeld zijn om hun beslissingen te beïnvloeden.",
+      "why": "Geschenken aan zorgverleners zijn verboden. Alleen bepaalde wettelijk voorziene voordelen zijn toegestaan, onder strikt gereglementeerde voorwaarden, zodat ze niet bedoeld zijn om hun beslissingen te beïnvloeden.",
       "reflex": "Bied een zorgverlener alleen aan wat de regels toelaten, in verband met het wetenschappelijke programma. Vraag bij twijfel advies.",
       "hint": "Op het wetenschappelijke congres, bij de stands."
     },
     "s05": {
       "title": "Het belangenconflict",
       "scene": "In een vergaderzaal stelt een dienstverlener zijn offerte voor aan de personen die de aanbesteding beheren. Een van hen knipoogt naar hem; voor haar ligt een vakantiefoto waarop ze samen poseren.",
-      "why": "Een belangenconflict is niet noodzakelijk een daad van corruptie, maar het moet worden herkend, gemeld en beheerd volgens de interne regels.",
-      "reflex": "Meld de band vóór de selectie en trek u terug uit de beslissing.",
+      "why": "Een belangenconflict is niet noodzakelijk een corruptiedaad, maar het moet worden geïdentificeerd, gemeld en beheerd volgens de interne regels, omdat het de onpartijdigheid van de genomen beslissingen in het gedrang kan brengen.",
+      "reflex": "Meld de belangenband vóór de selectie en trek u terug uit de beslissing.",
       "hint": "In een vergaderzaal van het kantoorgebouw."
     },
     "s06": {
       "title": "De fictieve dienst",
-      "scene": "Bij de financiële dienst staat een medewerkster op het punt een grote factuur af te stempelen. De consultant toont een rapport met blanco pagina's, en zijn doos met opleveringen is leeg.",
-      "why": "Een fictieve of onvoldoende verantwoorde dienst kan onder meer de betaling van een onrechtmatig voordeel verbergen.",
+      "scene": "Bij Boekhouding staat een medewerkster op het punt een grote factuur af te stempelen. De consultant toont een rapport met blanco pagina's, en zijn doos met opleveringen is leeg.",
+      "why": "Een onvoldoende gestaafde dienst kan met name een fictieve dienst zijn om de betaling van een onrechtmatig voordeel te verbergen in ruil voor een gunst of een gunstige beslissing.",
       "reflex": "Controleer vóór u een betaling goedkeurt of de dienst echt geleverd werd en gedocumenteerd is.",
-      "hint": "Bij de financiële dienst."
+      "hint": "Bij Boekhouding."
     },
     "s07": {
       "title": "De berekende gift",
       "scene": "In de onthaalhal voor partners houdt een medewerker een reuzencheque als steun vast; tegelijk toont de verantwoordelijke van de vereniging hem een toespraak die hij net ten gunste van het laboratorium heeft gehouden.",
-      "why": "Een gift mag nooit worden gebruikt om een gunstige beslissing of een onrechtmatige tegenprestatie te verkrijgen.",
-      "reflex": "Een gift volgt zijn eigen goedkeuringsprocedure en gaat nooit gepaard met een commerciële tegenprestatie. Hij mag niet door de verkoopafdeling worden geïnitieerd. Vraag bij twijfel advies.",
+      "why": "Een gift toekennen om een gunstige beslissing of een onrechtmatige tegenprestatie te verkrijgen, is een strafbare corruptiedaad.",
+      "reflex": "Een gift geeft geen aanleiding tot enige commerciële tegenprestatie. Hij volgt op een verzoek van een derde en wordt goedgekeurd en uitbetaald volgens een specifieke procedure met Medical of Public Affairs, zonder tussenkomst van de verkoopafdeling. Vraag bij twijfel advies.",
       "hint": "In de onthaalhal voor partners."
     },
     "s08": {
       "title": "De twijfelachtige tussenpersoon",
-      "scene": "Bij de internationale afdeling toont een tussenpersoon op zijn tablet een foto waarop hij een ambtenaar de hand schudt. Op tafel ligt een document met een reusachtig „%”.",
-      "why": "Een beroep doen op een tussenpersoon is een bijzonder risicovolle situatie op het vlak van corruptie. Waarschuwingssignalen moeten vóór elke samenwerking worden beoordeeld.",
-      "reflex": "Uitgespeelde relaties met overheidsfunctionarissen, ongewone commissie: dat zijn waarschuwingssignalen. Laat tussenpersonen in alle gevallen beoordelen vóór elke samenwerking.",
-      "hint": "Bij de internationale afdeling."
+      "scene": "Bij Internationale Operaties toont een tussenpersoon op zijn tablet een foto waarop hij een ambtenaar de hand schudt. Op tafel ligt een document met een reusachtig „%”.",
+      "why": "Een beroep doen op een tussenpersoon is een bijzonder risicovolle situatie op het vlak van corruptie, omdat die tussenpersoon niet integer zou kunnen handelen en namens het bedrijf steekpenningen zou kunnen betalen, soms zonder dat het bedrijf het weet. Waarschuwingssignalen moeten vóór elke samenwerking worden beoordeeld.",
+      "reflex": "Pronken met zeer nauwe banden met overheidsfunctionarissen, ongewone commissie: dat zijn voorbeelden van waarschuwingssignalen. Laat tussenpersonen in alle gevallen beoordelen vóór elke samenwerking.",
+      "hint": "Bij Internationale Operaties."
     },
     "s09": {
       "title": "De omzeilde controles",
       "scene": "In de bureaus liggen drie identieke aankoopaanvragen van 19.000 €, net onder de drempel van 20.000 € die aan de muur hangt. Een verkoper knipt een bestelling in stukken.",
-      "why": "Interne controles helpen corruptierisico's te voorkomen en op te sporen. Ze bewust omzeilen is een waarschuwingssignaal.",
-      "reflex": "Splits nooit een uitgave op om een goedkeuringsniveau te ontwijken: dien ze volledig in, op het juiste niveau.",
+      "why": "Interne controles helpen corruptierisico's te voorkomen en op te sporen. Het opsplitsen van bestellingen leidt tot het omzeilen van het goedkeuringsproces en is een waarschuwingssignaal.",
+      "reflex": "Ga er nooit mee akkoord een uitgave op te splitsen om de goedkeuring te versnellen door het goedkeuringsproces te omzeilen: leg het volledige bedrag voor aan de bevoegde goedkeurder.",
       "hint": "In de bureaus op het gelijkvloers."
     },
     "s10": {
       "title": "Het stilzwijgen",
       "scene": "Op de wandelpaden geeft een man in regenjas achter een haag een omslag aan een medewerker. Een getuige heeft alles gezien; haar collega gebaart dat ze moet zwijgen.",
-      "why": "U hoeft niet zelf alle antwoorden te hebben of een onderzoek te voeren om advies te vragen of een verontrustende situatie te goeder trouw te melden.",
+      "why": "Een zorgwekkende situatie niet melden kan er met name voor zorgen dat een corruptiedaad onopgemerkt blijft en zich herhaalt. Ze moet te goeder trouw worden gemeld, zonder te wachten tot u meer weet en zonder zelf een onderzoek te voeren.",
       "reflex": "Houd een verontrustende situatie niet voor uzelf: vraag advies of gebruik het meldkanaal.",
-      "hint": "Op de wandelpaden van de campus, buiten."
+      "hint": "Op de wandelpaden, buiten."
     }
   },
   "decoys": {

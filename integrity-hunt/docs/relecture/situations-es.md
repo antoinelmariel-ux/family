@@ -6,7 +6,7 @@ Textes affichés dans la fiche de chaque situation, dans l'ordre de lecture du j
 
 **1. La escena**
 
-En Compras, un comprador compara tres ofertas de la competencia. Un proveedor, con un cordón de visitante naranja, le tiende discretamente un paquete de regalo, sujeto a la altura de la cintura.
+En Compras, un comprador compara tres ofertas de la competencia. Un proveedor, con una acreditación de visitante, le tiende discretamente un paquete de regalo, sujeto a la altura de la cintura.
 
 **2. Por qué es un riesgo**
 
@@ -18,7 +18,7 @@ No decidas tú solo si aceptarlo: consulta las normas sobre regalos e invitacion
 
 **Pista (Las diez situaciones)**
 
-En el departamento de Compras, en las plantas superiores del edificio de oficinas.
+En Compras, en las plantas superiores del edificio de oficinas.
 
 ## 2/10 — La contratación de favor
 
@@ -28,7 +28,7 @@ En Recursos Humanos, un socio comercial entrega a una responsable el currículum
 
 **2. Por qué es un riesgo**
 
-Una decisión de contratación nunca debe permitir ni recompensar la obtención o el mantenimiento de una ventaja comercial.
+Una decisión de contratación nunca debe condicionar la obtención o el mantenimiento de una ventaja comercial: es un acto de corrupción que puede llevar a la empresa a elegir un socio menos adecuado a sus necesidades.
 
 **3. El reflejo correcto**
 
@@ -36,7 +36,7 @@ Trata cada candidatura según el proceso de selección habitual, sin relación c
 
 **Pista (Las diez situaciones)**
 
-En el departamento de Recursos Humanos.
+En Recursos Humanos.
 
 ## 3/10 — El pago de facilitación
 
@@ -46,7 +46,7 @@ En el muelle de carga, un paquete está retenido, marcado con un sello de aduana
 
 **2. Por qué es un riesgo**
 
-Entregar una ventaja indebida para acelerar un trámite administrativo constituye un pago de facilitación prohibido.
+Entregar una suma de dinero para acelerar un trámite administrativo constituye un pago de facilitación prohibido (ventaja indebida).
 
 **3. El reflejo correcto**
 
@@ -64,7 +64,7 @@ Junto a un estand del congreso científico, un delegado le pasa a un profesional
 
 **2. Por qué es un riesgo**
 
-Las ventajas e invitaciones ofrecidas a los profesionales sanitarios están estrictamente reguladas y nunca deben tener como fin influir en sus decisiones.
+Los regalos a los profesionales sanitarios están prohibidos. Solo se permiten determinadas ventajas previstas por la ley, en condiciones estrictamente reguladas, para que no tengan como fin influir en sus decisiones.
 
 **3. El reflejo correcto**
 
@@ -82,11 +82,11 @@ En una sala de reuniones, un proveedor presenta su oferta a las personas a cargo
 
 **2. Por qué es un riesgo**
 
-Un conflicto de intereses no es necesariamente un acto de corrupción, pero debe identificarse, declararse y gestionarse conforme a las normas internas.
+Un conflicto de intereses no es necesariamente un acto de corrupción, pero debe identificarse, declararse y gestionarse conforme a las normas internas, porque podría comprometer la imparcialidad de las decisiones tomadas.
 
 **3. El reflejo correcto**
 
-Declara la relación antes de la selección y apártate de la decisión.
+Declara el vínculo de interés antes de la selección y apártate de la decisión.
 
 **Pista (Las diez situaciones)**
 
@@ -96,11 +96,11 @@ En una sala de reuniones del edificio de oficinas.
 
 **1. La escena**
 
-En el departamento financiero, una empleada está a punto de sellar una factura importante. El consultor presenta un informe con las páginas en blanco, y su caja de entregables está vacía.
+En Contabilidad, una empleada está a punto de sellar una factura importante. El consultor presenta un informe con las páginas en blanco, y su caja de entregables está vacía.
 
 **2. Por qué es un riesgo**
 
-Un servicio ficticio o insuficientemente justificado puede, en particular, encubrir la entrega de una ventaja indebida.
+Un servicio insuficientemente justificado puede ser, en particular, un servicio ficticio para ocultar el pago de una ventaja indebida a cambio de un favor o de una decisión favorable.
 
 **3. El reflejo correcto**
 
@@ -108,7 +108,7 @@ Antes de aprobar un pago, comprueba que el servicio se ha prestado realmente y q
 
 **Pista (Las diez situaciones)**
 
-En el departamento financiero.
+En Contabilidad.
 
 ## 7/10 — La donación interesada
 
@@ -118,11 +118,11 @@ En el vestíbulo de recepción de socios, un empleado sostiene un cheque gigante
 
 **2. Por qué es un riesgo**
 
-Una donación nunca debe utilizarse para obtener una decisión favorable o una contrapartida indebida.
+Otorgar una donación para obtener una decisión favorable o una contrapartida indebida es un acto de corrupción sancionable.
 
 **3. El reflejo correcto**
 
-Una donación sigue su propio procedimiento de aprobación y no va acompañada de ninguna contrapartida comercial. No puede ser iniciada por el área Comercial. Si tienes dudas, pide consejo.
+Una donación no da lugar a ninguna contrapartida comercial. Responde a la solicitud de un tercero y se aprueba y abona según un procedimiento específico en el que intervienen el área Médica o Asuntos Públicos, sin intervención del área Comercial. Si tienes dudas, pide consejo.
 
 **Pista (Las diez situaciones)**
 
@@ -132,19 +132,19 @@ En el vestíbulo de recepción de socios.
 
 **1. La escena**
 
-En la dirección internacional, un intermediario enseña en su tableta una foto en la que estrecha la mano de un funcionario. Sobre la mesa, un documento marcado con un enorme «%».
+En Operaciones Internacionales, un intermediario enseña en su tableta una foto en la que estrecha la mano de un funcionario. Sobre la mesa, un documento marcado con un enorme «%».
 
 **2. Por qué es un riesgo**
 
-Recurrir a un intermediario es una situación de riesgo especialmente alto en materia de corrupción. Las señales de alerta deben evaluarse antes de cualquier colaboración.
+Recurrir a un intermediario es una situación de riesgo especialmente alto en materia de corrupción, porque este podría carecer de integridad y pagar un soborno por cuenta de la empresa, a veces sin que ella lo sepa. Las señales de alerta deben evaluarse antes de cualquier colaboración.
 
 **3. El reflejo correcto**
 
-Contactos exhibidos con funcionarios públicos, comisión inusual: son señales de alerta. En todos los casos, haz evaluar a los intermediarios antes de cualquier colaboración.
+Presumir de relaciones muy cercanas con funcionarios públicos, comisión inusual: son ejemplos de señales de alerta. En todos los casos, haz evaluar a los intermediarios antes de cualquier colaboración.
 
 **Pista (Las diez situaciones)**
 
-En la dirección internacional.
+En Operaciones Internacionales.
 
 ## 9/10 — La elusión de los controles
 
@@ -154,11 +154,11 @@ En las oficinas, tres solicitudes de compra idénticas de 19 000 €, justo por
 
 **2. Por qué es un riesgo**
 
-Los controles internos ayudan a prevenir y detectar los riesgos de corrupción. Eludirlos de forma deliberada es una señal de alerta.
+Los controles internos contribuyen a prevenir y detectar los riesgos de corrupción. Fraccionar los pedidos lleva a eludir el proceso de aprobación y constituye una señal de alerta.
 
 **3. El reflejo correcto**
 
-Nunca fracciones un gasto para evitar un nivel de aprobación: preséntalo completo, al nivel que corresponde.
+Nunca aceptes fraccionar un gasto para acelerar su validación eludiendo el proceso de aprobación: somete su importe total a la persona autorizada para aprobarlo.
 
 **Pista (Las diez situaciones)**
 
@@ -172,7 +172,7 @@ En los paseos, detrás de un seto, un hombre con gabardina entrega un sobre a un
 
 **2. Por qué es un riesgo**
 
-No hace falta tener todas las respuestas ni llevar a cabo una investigación para pedir consejo o comunicar de buena fe una situación preocupante.
+No informar de una situación preocupante puede, en particular, dejar que un acto de corrupción pase desapercibido y se repita. Debe comunicarse de buena fe, sin esperar a saber más ni intentar investigar por tu cuenta.
 
 **3. El reflejo correcto**
 
@@ -180,4 +180,4 @@ No te guardes una situación preocupante: pide consejo o utiliza el canal de den
 
 **Pista (Las diez situaciones)**
 
-En los paseos del campus, en el exterior.
+En los paseos, en el exterior.

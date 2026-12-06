@@ -6,7 +6,7 @@ Textes affichés dans la fiche de chaque situation, dans l'ordre de lecture du j
 
 **1. Die Szene**
 
-Im Einkauf vergleicht ein Einkäufer drei konkurrierende Angebote. Ein Lieferant mit orangefarbenem Besucherband reicht ihm diskret ein Geschenkpaket, tief gehalten.
+Im Einkauf vergleicht ein Einkäufer drei konkurrierende Angebote. Ein Lieferant mit Besucherausweis reicht ihm diskret ein Geschenkpaket, tief gehalten.
 
 **2. Warum das ein Risiko ist**
 
@@ -18,17 +18,17 @@ Entscheiden Sie nicht allein über die Annahme: Prüfen Sie die Regeln zu Gesche
 
 **Hinweis (Die zehn Situationen)**
 
-In der Einkaufsabteilung, in den oberen Etagen des Verwaltungsgebäudes.
+Im Einkauf, in den oberen Etagen des Verwaltungsgebäudes.
 
 ## 2/10 — Die Gefälligkeitseinstellung
 
 **1. Die Szene**
 
-In der Personalabteilung reicht ein Geschäftspartner einer Führungskraft den Lebenslauf eines jungen Mannes, der ihm sehr ähnlich sieht, und schwenkt dabei den Vertrag einer laufenden Zusammenarbeit.
+Im Personalbereich reicht ein Geschäftspartner einer Führungskraft den Lebenslauf eines jungen Mannes, der ihm sehr ähnlich sieht, und schwenkt dabei den Vertrag einer laufenden Zusammenarbeit.
 
 **2. Warum das ein Risiko ist**
 
-Eine Einstellungsentscheidung darf niemals die Erlangung oder Sicherung eines geschäftlichen Vorteils ermöglichen oder belohnen.
+Eine Einstellungsentscheidung darf niemals an die Erlangung oder Sicherung eines geschäftlichen Vorteils geknüpft sein: Das ist ein Korruptionsdelikt, das dazu führen kann, dass das Unternehmen einen Partner wählt, der seinen Bedürfnissen weniger entspricht.
 
 **3. Der richtige Reflex**
 
@@ -36,7 +36,7 @@ Behandeln Sie jede Bewerbung im üblichen Einstellungsverfahren, ohne Bezug zur 
 
 **Hinweis (Die zehn Situationen)**
 
-In der Personalabteilung.
+Im Personalbereich.
 
 ## 3/10 — Die Beschleunigungszahlung
 
@@ -46,7 +46,7 @@ An der Laderampe hängt ein Paket fest, versehen mit einem Zollstempel. Ein Sped
 
 **2. Warum das ein Risiko ist**
 
-Die Gewährung eines ungerechtfertigten Vorteils, um eine Verwaltungsformalität zu beschleunigen, stellt eine verbotene Beschleunigungszahlung dar.
+Die Zahlung eines Geldbetrags, um eine Verwaltungsformalität zu beschleunigen, stellt eine verbotene Beschleunigungszahlung dar (ungerechtfertigter Vorteil).
 
 **3. Der richtige Reflex**
 
@@ -64,7 +64,7 @@ Am Rand eines Standes auf dem wissenschaftlichen Kongress steckt ein Außendiens
 
 **2. Warum das ein Risiko ist**
 
-Vorteile und Einladungen für Fachkreise des Gesundheitswesens sind streng geregelt und dürfen niemals darauf abzielen, deren Entscheidungen zu beeinflussen.
+Geschenke an Fachkreise des Gesundheitswesens sind verboten. Nur bestimmte gesetzlich vorgesehene Vorteile sind zulässig, unter streng geregelten Bedingungen, damit sie nicht darauf abzielen, deren Entscheidungen zu beeinflussen.
 
 **3. Der richtige Reflex**
 
@@ -82,11 +82,11 @@ In einem Besprechungsraum stellt ein Dienstleister sein Angebot den für die Aus
 
 **2. Warum das ein Risiko ist**
 
-Ein Interessenkonflikt ist nicht zwangsläufig ein Korruptionsdelikt, muss aber erkannt, offengelegt und gemäß den internen Regeln gehandhabt werden.
+Ein Interessenkonflikt ist nicht zwangsläufig ein Korruptionsdelikt, muss aber gemäß den internen Regeln erkannt, offengelegt und gehandhabt werden, da er die Unparteilichkeit der getroffenen Entscheidungen beeinträchtigen könnte.
 
 **3. Der richtige Reflex**
 
-Legen Sie die Beziehung vor der Auswahl offen und ziehen Sie sich aus der Entscheidung zurück.
+Legen Sie die Interessenbindung vor der Auswahl offen und ziehen Sie sich aus der Entscheidung zurück.
 
 **Hinweis (Die zehn Situationen)**
 
@@ -96,11 +96,11 @@ In einem Besprechungsraum des Verwaltungsgebäudes.
 
 **1. Die Szene**
 
-In der Finanzabteilung will eine Mitarbeiterin gerade eine hohe Rechnung abstempeln. Der Berater präsentiert einen Bericht mit leeren Seiten, und seine Kiste mit den Liefergegenständen ist leer.
+In der Buchhaltung will eine Mitarbeiterin gerade eine hohe Rechnung abstempeln. Der Berater präsentiert einen Bericht mit leeren Seiten, und seine Kiste mit den Liefergegenständen ist leer.
 
 **2. Warum das ein Risiko ist**
 
-Eine fiktive oder unzureichend belegte Leistung kann insbesondere die Zahlung eines ungerechtfertigten Vorteils verschleiern.
+Eine unzureichend belegte Leistung kann insbesondere eine Scheinleistung sein, mit der die Zahlung eines ungerechtfertigten Vorteils im Austausch für eine Gefälligkeit oder eine günstige Entscheidung verschleiert wird.
 
 **3. Der richtige Reflex**
 
@@ -108,7 +108,7 @@ Prüfen Sie vor der Freigabe einer Zahlung, ob die Leistung tatsächlich erbrach
 
 **Hinweis (Die zehn Situationen)**
 
-In der Finanzabteilung.
+In der Buchhaltung.
 
 ## 7/10 — Die eigennützige Spende
 
@@ -118,11 +118,11 @@ In der Empfangshalle für Partner hält ein Mitarbeiter einen riesigen Spendensc
 
 **2. Warum das ein Risiko ist**
 
-Eine Spende darf niemals dazu dienen, eine günstige Entscheidung oder eine ungerechtfertigte Gegenleistung zu erhalten.
+Die Gewährung einer Spende, um eine günstige Entscheidung oder eine ungerechtfertigte Gegenleistung zu erhalten, ist ein strafbares Korruptionsdelikt.
 
 **3. Der richtige Reflex**
 
-Eine Spende folgt ihrem eigenen Freigabeverfahren und ist an keine geschäftliche Gegenleistung geknüpft. Sie darf nicht vom Vertrieb initiiert werden. Holen Sie im Zweifel Rat ein.
+Eine Spende ist an keine geschäftliche Gegenleistung geknüpft. Sie folgt auf die Anfrage eines Dritten und wird nach einem eigenen Verfahren unter Beteiligung von Medical oder Public Affairs freigegeben und ausgezahlt, ohne Mitwirkung des Vertriebs. Holen Sie im Zweifel Rat ein.
 
 **Hinweis (Die zehn Situationen)**
 
@@ -132,19 +132,19 @@ In der Empfangshalle für Partner.
 
 **1. Die Szene**
 
-In der internationalen Abteilung zeigt ein Vermittler auf seinem Tablet ein Foto, auf dem er einem Amtsträger die Hand schüttelt. Auf dem Tisch liegt ein Dokument mit einem riesigen „%“.
+Im Bereich Internationale Operationen zeigt ein Vermittler auf seinem Tablet ein Foto, auf dem er einem Amtsträger die Hand schüttelt. Auf dem Tisch liegt ein Dokument mit einem riesigen „%“.
 
 **2. Warum das ein Risiko ist**
 
-Der Einsatz eines Vermittlers ist im Hinblick auf Korruption eine besonders risikoreiche Situation. Warnsignale müssen vor jeder Zusammenarbeit bewertet werden.
+Der Einsatz eines Vermittlers ist im Hinblick auf Korruption eine besonders risikoreiche Situation, da dieser unredlich handeln und im Namen des Unternehmens Bestechungsgeld zahlen könnte, mitunter ohne dessen Wissen. Warnsignale müssen vor jeder Zusammenarbeit bewertet werden.
 
 **3. Der richtige Reflex**
 
-Zur Schau gestellte Beziehungen zu Amtsträgern, ungewöhnliche Provision: Das sind Warnsignale. Lassen Sie Vermittler in jedem Fall vor jeder Zusammenarbeit prüfen.
+Zur Schau gestellte, sehr enge Beziehungen zu Amtsträgern, ungewöhnliche Provision: Das sind Beispiele für Warnsignale. Lassen Sie Vermittler in jedem Fall vor jeder Zusammenarbeit prüfen.
 
 **Hinweis (Die zehn Situationen)**
 
-In der internationalen Abteilung.
+Im Bereich Internationale Operationen.
 
 ## 9/10 — Die umgangenen Kontrollen
 
@@ -154,11 +154,11 @@ In den Büros liegen drei identische Bestellanforderungen über 19.000 €, knap
 
 **2. Warum das ein Risiko ist**
 
-Interne Kontrollen tragen dazu bei, Korruptionsrisiken zu verhindern und aufzudecken. Ihre bewusste Umgehung ist ein Warnsignal.
+Interne Kontrollen tragen dazu bei, Korruptionsrisiken vorzubeugen und sie aufzudecken. Das Aufteilen von Bestellungen umgeht das Genehmigungsverfahren und ist ein Warnsignal.
 
 **3. Der richtige Reflex**
 
-Teilen Sie niemals eine Ausgabe auf, um eine Freigabestufe zu umgehen: Reichen Sie sie vollständig und auf der richtigen Stufe ein.
+Lassen Sie sich niemals darauf ein, eine Ausgabe aufzuteilen, um ihre Freigabe unter Umgehung des Genehmigungsverfahrens zu beschleunigen: Legen Sie den Gesamtbetrag der genehmigungsberechtigten Person vor.
 
 **Hinweis (Die zehn Situationen)**
 
@@ -172,7 +172,7 @@ Auf den Wegen übergibt ein Mann im Regenmantel hinter einer Hecke einem Mitarbe
 
 **2. Warum das ein Risiko ist**
 
-Man muss weder selbst alle Antworten haben noch ermitteln, um Rat einzuholen oder eine besorgniserregende Situation in gutem Glauben zu melden.
+Wer eine besorgniserregende Situation nicht meldet, lässt womöglich eine Korruptionshandlung unbemerkt und ermöglicht, dass sie sich wiederholt. Sie sollte in gutem Glauben gemeldet werden, ohne abzuwarten, bis man mehr weiß, und ohne selbst Nachforschungen anzustellen.
 
 **3. Der richtige Reflex**
 
@@ -180,4 +180,4 @@ Behalten Sie eine besorgniserregende Situation nicht für sich: Holen Sie Rat ei
 
 **Hinweis (Die zehn Situationen)**
 
-Auf den Wegen des Campus, im Freien.
+Auf den Wegen, im Freien.
