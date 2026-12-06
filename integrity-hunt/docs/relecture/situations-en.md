@@ -6,7 +6,7 @@ Textes affichés dans la fiche de chaque situation, dans l'ordre de lecture du j
 
 **1. The scene**
 
-In Procurement, a buyer is comparing three competing bids. A supplier wearing an orange visitor lanyard discreetly hands him a gift-wrapped package, held low.
+In Procurement, a buyer is comparing three competing bids. A supplier wearing a visitor badge discreetly hands him a gift-wrapped package, held low.
 
 **2. Why it is a risk**
 
@@ -18,7 +18,7 @@ Don't decide on your own whether to accept it: check the rules on gifts and hosp
 
 **Hint (The ten situations)**
 
-In the Procurement department, on the upper floors of the office building.
+In Procurement, on the upper floors of the office building.
 
 ## 2/10 — The favour hire
 
@@ -28,7 +28,7 @@ In Human Resources, a business partner hands a manager the CV of a young man who
 
 **2. Why it is a risk**
 
-A hiring decision must never enable or reward obtaining or keeping a business advantage.
+A hiring decision must never be a condition for obtaining or keeping a business advantage: this is an act of corruption that may lead the company to choose a partner less suited to its needs.
 
 **3. The right reflex**
 
@@ -36,7 +36,7 @@ Handle every application through the usual recruitment process, with no link to 
 
 **Hint (The ten situations)**
 
-In the Human Resources department.
+In Human Resources.
 
 ## 3/10 — The facilitation payment
 
@@ -46,7 +46,7 @@ On the loading dock, a parcel is held up, marked with a customs stamp. A freight
 
 **2. Why it is a risk**
 
-Paying an undue advantage to speed up an administrative formality is a prohibited facilitation payment.
+Paying a sum of money to speed up an administrative formality is a prohibited facilitation payment (an undue advantage).
 
 **3. The right reflex**
 
@@ -64,7 +64,7 @@ Next to a stand at the scientific congress, a sales representative slips a healt
 
 **2. Why it is a risk**
 
-Benefits and invitations offered to healthcare professionals are strictly regulated and must never aim to influence their decisions.
+Gifts to healthcare professionals are prohibited. Only certain benefits provided for by law are permitted, under strictly regulated conditions, so that they do not aim to influence their decisions.
 
 **3. The right reflex**
 
@@ -82,11 +82,11 @@ In a meeting room, a service provider presents his bid to the people in charge o
 
 **2. Why it is a risk**
 
-A conflict of interest is not necessarily an act of corruption, but it must be identified, declared and managed in line with internal rules.
+A conflict of interest is not necessarily an act of corruption, but it must be identified, declared and managed in line with internal rules, because it could compromise the impartiality of the decisions taken.
 
 **3. The right reflex**
 
-Declare the relationship before the selection and step back from the decision.
+Declare the interest before the selection and step back from the decision.
 
 **Hint (The ten situations)**
 
@@ -96,11 +96,11 @@ In a meeting room in the office building.
 
 **1. The scene**
 
-In the Finance department, an employee is about to stamp a large invoice. The consultant shows a report full of blank pages, and his box of deliverables is empty.
+In Accounting, an employee is about to stamp a large invoice. The consultant shows a report full of blank pages, and his box of deliverables is empty.
 
 **2. Why it is a risk**
 
-A fictitious or insufficiently documented service may, in particular, conceal the payment of an undue advantage.
+An insufficiently justified service may in particular be a fictitious service used to conceal the payment of an undue advantage in exchange for a favour or a favourable decision.
 
 **3. The right reflex**
 
@@ -108,7 +108,7 @@ Before approving a payment, check that the service was actually provided and tha
 
 **Hint (The ten situations)**
 
-In the Finance department.
+In Accounting.
 
 ## 7/10 — The self-serving donation
 
@@ -118,11 +118,11 @@ In the partners' lobby, an employee holds a giant support cheque; at the same ti
 
 **2. Why it is a risk**
 
-A donation must never be used to obtain a favourable decision or an undue benefit in return.
+Granting a donation to obtain a favourable decision or an undue benefit in return is a punishable act of corruption.
 
 **3. The right reflex**
 
-A donation follows its own approval procedure and never comes with a commercial counterpart. It cannot be initiated by Sales. If in doubt, ask for advice.
+A donation never gives rise to any commercial counterpart. It follows a request from a third party and is approved, then paid, under a dedicated procedure involving Medical or Public Affairs, without any involvement from Sales. If in doubt, ask for advice.
 
 **Hint (The ten situations)**
 
@@ -132,19 +132,19 @@ In the partners' lobby.
 
 **1. The scene**
 
-In the international department, an intermediary shows a photo on his tablet of himself shaking hands with an official. On the table, a document marked with a huge "%".
+In International Operations, an intermediary shows a photo on his tablet of himself shaking hands with an official. On the table, a document marked with a huge "%".
 
 **2. Why it is a risk**
 
-Using an intermediary is a particularly high-risk situation when it comes to corruption. Red flags must be assessed before any collaboration.
+Using an intermediary is a particularly high-risk situation when it comes to corruption, because the intermediary could lack integrity and pay a bribe on the company's behalf, sometimes without its knowledge. Red flags must be assessed before any collaboration.
 
 **3. The right reflex**
 
-Highlighted connections with public officials, unusual commission: these are red flags. In all cases, have intermediaries assessed before any collaboration.
+Boasting of very close ties with public officials, unusual commission: these are examples of red flags. In all cases, have intermediaries assessed before any collaboration.
 
 **Hint (The ten situations)**
 
-In the international department.
+In International Operations.
 
 ## 9/10 — Getting around the controls
 
@@ -154,11 +154,11 @@ In the offices, three identical purchase requests for €19,000, just below the 
 
 **2. Why it is a risk**
 
-Internal controls help prevent and detect corruption risks. Deliberately getting around them is a red flag.
+Internal controls help prevent and detect corruption risks. Splitting orders circumvents the approval process and is a red flag.
 
 **3. The right reflex**
 
-Never split an expense to avoid an approval level: submit it in full, at the right level.
+Never agree to split an expense to speed up its approval by circumventing the approval process: submit the full amount to the authorised approver.
 
 **Hint (The ten situations)**
 
@@ -172,7 +172,7 @@ On the walkways, behind a hedge, a man in a raincoat hands an envelope to an emp
 
 **2. Why it is a risk**
 
-You don't need to have all the answers yourself, or to investigate, to ask for advice or report a worrying situation in good faith.
+Failing to report a worrying situation may, in particular, allow an act of corruption to go unnoticed and happen again. It should be reported in good faith, without waiting to know more or trying to investigate it yourself.
 
 **3. The right reflex**
 
@@ -180,4 +180,4 @@ Don't keep a worrying situation to yourself: ask for advice or use the whistlebl
 
 **Hint (The ten situations)**
 
-On the campus walkways, outdoors.
+On the walkways, outdoors.

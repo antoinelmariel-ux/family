@@ -6,7 +6,7 @@ Textes affichés dans la fiche de chaque situation, dans l'ordre de lecture du j
 
 **1. De scène**
 
-Bij de aankoopdienst vergelijkt een aankoper drie concurrerende offertes. Een leverancier met een oranje bezoekerskoord geeft hem discreet een cadeaupakje, laag vastgehouden.
+Bij Aankoop vergelijkt een aankoper drie concurrerende offertes. Een leverancier met een bezoekersbadge geeft hem discreet een cadeaupakje, laag vastgehouden.
 
 **2. Waarom het een risico is**
 
@@ -18,17 +18,17 @@ Beslis niet alleen of u het aanvaardt: raadpleeg de regels over geschenken en ui
 
 **Hint (De tien situaties)**
 
-Bij de aankoopdienst, op de bovenverdiepingen van het kantoorgebouw.
+Bij Aankoop, op de bovenverdiepingen van het kantoorgebouw.
 
 ## 2/10 — De vriendendienstaanwerving
 
 **1. De scène**
 
-Bij de personeelsdienst geeft een zakenpartner een manager het cv van een jongeman die sterk op hem lijkt, terwijl hij zwaait met het contract van een lopende samenwerking.
+Bij Human Resources geeft een zakenpartner een manager het cv van een jongeman die sterk op hem lijkt, terwijl hij zwaait met het contract van een lopende samenwerking.
 
 **2. Waarom het een risico is**
 
-Een aanwervingsbeslissing mag nooit het verkrijgen of behouden van een zakelijk voordeel mogelijk maken of belonen.
+Een aanwervingsbeslissing mag nooit een voorwaarde zijn voor het verkrijgen of behouden van een zakelijk voordeel: dat is een corruptiedaad die het bedrijf ertoe kan brengen een partner te kiezen die minder aansluit bij zijn behoeften.
 
 **3. De juiste reflex**
 
@@ -36,7 +36,7 @@ Behandel elke kandidatuur volgens de gewone aanwervingsprocedure, los van de zak
 
 **Hint (De tien situaties)**
 
-Bij de personeelsdienst.
+Bij Human Resources.
 
 ## 3/10 — De smeergeldbetaling
 
@@ -46,7 +46,7 @@ Op de laadkade zit een pakket vast, met een douanestempel erop. Een expediteur s
 
 **2. Waarom het een risico is**
 
-Een onrechtmatig voordeel toekennen om een administratieve formaliteit te versnellen, is een verboden smeergeldbetaling (facilitation payment).
+Een geldsom betalen om een administratieve formaliteit te versnellen, is een verboden smeergeldbetaling (facilitation payment, onrechtmatig voordeel).
 
 **3. De juiste reflex**
 
@@ -64,7 +64,7 @@ Naast een stand op het wetenschappelijke congres stopt een afgevaardigde een zor
 
 **2. Waarom het een risico is**
 
-Voordelen en uitnodigingen voor zorgverleners zijn strikt gereglementeerd en mogen nooit bedoeld zijn om hun beslissingen te beïnvloeden.
+Geschenken aan zorgverleners zijn verboden. Alleen bepaalde wettelijk voorziene voordelen zijn toegestaan, onder strikt gereglementeerde voorwaarden, zodat ze niet bedoeld zijn om hun beslissingen te beïnvloeden.
 
 **3. De juiste reflex**
 
@@ -82,11 +82,11 @@ In een vergaderzaal stelt een dienstverlener zijn offerte voor aan de personen d
 
 **2. Waarom het een risico is**
 
-Een belangenconflict is niet noodzakelijk een daad van corruptie, maar het moet worden herkend, gemeld en beheerd volgens de interne regels.
+Een belangenconflict is niet noodzakelijk een corruptiedaad, maar het moet worden geïdentificeerd, gemeld en beheerd volgens de interne regels, omdat het de onpartijdigheid van de genomen beslissingen in het gedrang kan brengen.
 
 **3. De juiste reflex**
 
-Meld de band vóór de selectie en trek u terug uit de beslissing.
+Meld de belangenband vóór de selectie en trek u terug uit de beslissing.
 
 **Hint (De tien situaties)**
 
@@ -96,11 +96,11 @@ In een vergaderzaal van het kantoorgebouw.
 
 **1. De scène**
 
-Bij de financiële dienst staat een medewerkster op het punt een grote factuur af te stempelen. De consultant toont een rapport met blanco pagina's, en zijn doos met opleveringen is leeg.
+Bij Boekhouding staat een medewerkster op het punt een grote factuur af te stempelen. De consultant toont een rapport met blanco pagina's, en zijn doos met opleveringen is leeg.
 
 **2. Waarom het een risico is**
 
-Een fictieve of onvoldoende verantwoorde dienst kan onder meer de betaling van een onrechtmatig voordeel verbergen.
+Een onvoldoende gestaafde dienst kan met name een fictieve dienst zijn om de betaling van een onrechtmatig voordeel te verbergen in ruil voor een gunst of een gunstige beslissing.
 
 **3. De juiste reflex**
 
@@ -108,7 +108,7 @@ Controleer vóór u een betaling goedkeurt of de dienst echt geleverd werd en ge
 
 **Hint (De tien situaties)**
 
-Bij de financiële dienst.
+Bij Boekhouding.
 
 ## 7/10 — De berekende gift
 
@@ -118,11 +118,11 @@ In de onthaalhal voor partners houdt een medewerker een reuzencheque als steun v
 
 **2. Waarom het een risico is**
 
-Een gift mag nooit worden gebruikt om een gunstige beslissing of een onrechtmatige tegenprestatie te verkrijgen.
+Een gift toekennen om een gunstige beslissing of een onrechtmatige tegenprestatie te verkrijgen, is een strafbare corruptiedaad.
 
 **3. De juiste reflex**
 
-Een gift volgt zijn eigen goedkeuringsprocedure en gaat nooit gepaard met een commerciële tegenprestatie. Hij mag niet door de verkoopafdeling worden geïnitieerd. Vraag bij twijfel advies.
+Een gift geeft geen aanleiding tot enige commerciële tegenprestatie. Hij volgt op een verzoek van een derde en wordt goedgekeurd en uitbetaald volgens een specifieke procedure met Medical of Public Affairs, zonder tussenkomst van de verkoopafdeling. Vraag bij twijfel advies.
 
 **Hint (De tien situaties)**
 
@@ -132,19 +132,19 @@ In de onthaalhal voor partners.
 
 **1. De scène**
 
-Bij de internationale afdeling toont een tussenpersoon op zijn tablet een foto waarop hij een ambtenaar de hand schudt. Op tafel ligt een document met een reusachtig „%”.
+Bij Internationale Operaties toont een tussenpersoon op zijn tablet een foto waarop hij een ambtenaar de hand schudt. Op tafel ligt een document met een reusachtig „%”.
 
 **2. Waarom het een risico is**
 
-Een beroep doen op een tussenpersoon is een bijzonder risicovolle situatie op het vlak van corruptie. Waarschuwingssignalen moeten vóór elke samenwerking worden beoordeeld.
+Een beroep doen op een tussenpersoon is een bijzonder risicovolle situatie op het vlak van corruptie, omdat die tussenpersoon niet integer zou kunnen handelen en namens het bedrijf steekpenningen zou kunnen betalen, soms zonder dat het bedrijf het weet. Waarschuwingssignalen moeten vóór elke samenwerking worden beoordeeld.
 
 **3. De juiste reflex**
 
-Uitgespeelde relaties met overheidsfunctionarissen, ongewone commissie: dat zijn waarschuwingssignalen. Laat tussenpersonen in alle gevallen beoordelen vóór elke samenwerking.
+Pronken met zeer nauwe banden met overheidsfunctionarissen, ongewone commissie: dat zijn voorbeelden van waarschuwingssignalen. Laat tussenpersonen in alle gevallen beoordelen vóór elke samenwerking.
 
 **Hint (De tien situaties)**
 
-Bij de internationale afdeling.
+Bij Internationale Operaties.
 
 ## 9/10 — De omzeilde controles
 
@@ -154,11 +154,11 @@ In de bureaus liggen drie identieke aankoopaanvragen van 19.000 €, net onder d
 
 **2. Waarom het een risico is**
 
-Interne controles helpen corruptierisico's te voorkomen en op te sporen. Ze bewust omzeilen is een waarschuwingssignaal.
+Interne controles helpen corruptierisico's te voorkomen en op te sporen. Het opsplitsen van bestellingen leidt tot het omzeilen van het goedkeuringsproces en is een waarschuwingssignaal.
 
 **3. De juiste reflex**
 
-Splits nooit een uitgave op om een goedkeuringsniveau te ontwijken: dien ze volledig in, op het juiste niveau.
+Ga er nooit mee akkoord een uitgave op te splitsen om de goedkeuring te versnellen door het goedkeuringsproces te omzeilen: leg het volledige bedrag voor aan de bevoegde goedkeurder.
 
 **Hint (De tien situaties)**
 
@@ -172,7 +172,7 @@ Op de wandelpaden geeft een man in regenjas achter een haag een omslag aan een m
 
 **2. Waarom het een risico is**
 
-U hoeft niet zelf alle antwoorden te hebben of een onderzoek te voeren om advies te vragen of een verontrustende situatie te goeder trouw te melden.
+Een zorgwekkende situatie niet melden kan er met name voor zorgen dat een corruptiedaad onopgemerkt blijft en zich herhaalt. Ze moet te goeder trouw worden gemeld, zonder te wachten tot u meer weet en zonder zelf een onderzoek te voeren.
 
 **3. De juiste reflex**
 
@@ -180,4 +180,4 @@ Houd een verontrustende situatie niet voor uzelf: vraag advies of gebruik het me
 
 **Hint (De tien situaties)**
 
-Op de wandelpaden van de campus, buiten.
+Op de wandelpaden, buiten.

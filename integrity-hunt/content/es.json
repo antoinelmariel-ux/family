@@ -97,73 +97,73 @@
   "risks": {
     "s01": {
       "title": "El regalo del proveedor",
-      "scene": "En Compras, un comprador compara tres ofertas de la competencia. Un proveedor, con un cordón de visitante naranja, le tiende discretamente un paquete de regalo, sujeto a la altura de la cintura.",
+      "scene": "En Compras, un comprador compara tres ofertas de la competencia. Un proveedor, con una acreditación de visitante, le tiende discretamente un paquete de regalo, sujeto a la altura de la cintura.",
       "why": "Un regalo ofrecido durante un proceso de selección puede comprometer, o parecer que compromete, la independencia de la decisión.",
       "reflex": "No decidas tú solo si aceptarlo: consulta las normas sobre regalos e invitaciones y, si tienes dudas, pide consejo.",
-      "hint": "En el departamento de Compras, en las plantas superiores del edificio de oficinas."
+      "hint": "En Compras, en las plantas superiores del edificio de oficinas."
     },
     "s02": {
       "title": "La contratación de favor",
       "scene": "En Recursos Humanos, un socio comercial entrega a una responsable el currículum de un joven que se le parece mucho, mientras agita el contrato de una colaboración en curso.",
-      "why": "Una decisión de contratación nunca debe permitir ni recompensar la obtención o el mantenimiento de una ventaja comercial.",
+      "why": "Una decisión de contratación nunca debe condicionar la obtención o el mantenimiento de una ventaja comercial: es un acto de corrupción que puede llevar a la empresa a elegir un socio menos adecuado a sus necesidades.",
       "reflex": "Trata cada candidatura según el proceso de selección habitual, sin relación con la relación comercial, y comunica cualquier presión.",
-      "hint": "En el departamento de Recursos Humanos."
+      "hint": "En Recursos Humanos."
     },
     "s03": {
       "title": "El pago de facilitación",
       "scene": "En el muelle de carga, un paquete está retenido, marcado con un sello de aduanas. Un transitario tiende la mano, con el sello preparado; un empleado saca a medias un fajo de billetes de un sobre.",
-      "why": "Entregar una ventaja indebida para acelerar un trámite administrativo constituye un pago de facilitación prohibido.",
+      "why": "Entregar una suma de dinero para acelerar un trámite administrativo constituye un pago de facilitación prohibido (ventaja indebida).",
       "reflex": "No pagues nada fuera de las tasas oficiales y justificadas. Si te lo piden, niégate y comunícalo.",
       "hint": "En el muelle de carga, cerca de un paquete retenido."
     },
     "s04": {
       "title": "La invitación inapropiada",
       "scene": "Junto a un estand del congreso científico, un delegado le pasa a un profesional sanitario dos entradas, para un partido y para la ópera, sin ninguna relación con el programa.",
-      "why": "Las ventajas e invitaciones ofrecidas a los profesionales sanitarios están estrictamente reguladas y nunca deben tener como fin influir en sus decisiones.",
+      "why": "Los regalos a los profesionales sanitarios están prohibidos. Solo se permiten determinadas ventajas previstas por la ley, en condiciones estrictamente reguladas, para que no tengan como fin influir en sus decisiones.",
       "reflex": "Ofrece a un profesional sanitario solo lo que permiten las normas, en relación con el programa científico. Si tienes dudas, pide consejo.",
       "hint": "En el congreso científico, en la zona de estands."
     },
     "s05": {
       "title": "El conflicto de intereses",
       "scene": "En una sala de reuniones, un proveedor presenta su oferta a las personas a cargo de la licitación. Una de ellas le guiña un ojo; delante de ella, una foto de vacaciones en la que posan juntos.",
-      "why": "Un conflicto de intereses no es necesariamente un acto de corrupción, pero debe identificarse, declararse y gestionarse conforme a las normas internas.",
-      "reflex": "Declara la relación antes de la selección y apártate de la decisión.",
+      "why": "Un conflicto de intereses no es necesariamente un acto de corrupción, pero debe identificarse, declararse y gestionarse conforme a las normas internas, porque podría comprometer la imparcialidad de las decisiones tomadas.",
+      "reflex": "Declara el vínculo de interés antes de la selección y apártate de la decisión.",
       "hint": "En una sala de reuniones del edificio de oficinas."
     },
     "s06": {
       "title": "El servicio ficticio",
-      "scene": "En el departamento financiero, una empleada está a punto de sellar una factura importante. El consultor presenta un informe con las páginas en blanco, y su caja de entregables está vacía.",
-      "why": "Un servicio ficticio o insuficientemente justificado puede, en particular, encubrir la entrega de una ventaja indebida.",
+      "scene": "En Contabilidad, una empleada está a punto de sellar una factura importante. El consultor presenta un informe con las páginas en blanco, y su caja de entregables está vacía.",
+      "why": "Un servicio insuficientemente justificado puede ser, en particular, un servicio ficticio para ocultar el pago de una ventaja indebida a cambio de un favor o de una decisión favorable.",
       "reflex": "Antes de aprobar un pago, comprueba que el servicio se ha prestado realmente y que está documentado.",
-      "hint": "En el departamento financiero."
+      "hint": "En Contabilidad."
     },
     "s07": {
       "title": "La donación interesada",
       "scene": "En el vestíbulo de recepción de socios, un empleado sostiene un cheque gigante de apoyo; al mismo tiempo, el responsable de la asociación le muestra una intervención a favor del laboratorio que acaba de hacer.",
-      "why": "Una donación nunca debe utilizarse para obtener una decisión favorable o una contrapartida indebida.",
-      "reflex": "Una donación sigue su propio procedimiento de aprobación y no va acompañada de ninguna contrapartida comercial. No puede ser iniciada por el área Comercial. Si tienes dudas, pide consejo.",
+      "why": "Otorgar una donación para obtener una decisión favorable o una contrapartida indebida es un acto de corrupción sancionable.",
+      "reflex": "Una donación no da lugar a ninguna contrapartida comercial. Responde a la solicitud de un tercero y se aprueba y abona según un procedimiento específico en el que intervienen el área Médica o Asuntos Públicos, sin intervención del área Comercial. Si tienes dudas, pide consejo.",
       "hint": "En el vestíbulo de recepción de socios."
     },
     "s08": {
       "title": "El intermediario dudoso",
-      "scene": "En la dirección internacional, un intermediario enseña en su tableta una foto en la que estrecha la mano de un funcionario. Sobre la mesa, un documento marcado con un enorme «%».",
-      "why": "Recurrir a un intermediario es una situación de riesgo especialmente alto en materia de corrupción. Las señales de alerta deben evaluarse antes de cualquier colaboración.",
-      "reflex": "Contactos exhibidos con funcionarios públicos, comisión inusual: son señales de alerta. En todos los casos, haz evaluar a los intermediarios antes de cualquier colaboración.",
-      "hint": "En la dirección internacional."
+      "scene": "En Operaciones Internacionales, un intermediario enseña en su tableta una foto en la que estrecha la mano de un funcionario. Sobre la mesa, un documento marcado con un enorme «%».",
+      "why": "Recurrir a un intermediario es una situación de riesgo especialmente alto en materia de corrupción, porque este podría carecer de integridad y pagar un soborno por cuenta de la empresa, a veces sin que ella lo sepa. Las señales de alerta deben evaluarse antes de cualquier colaboración.",
+      "reflex": "Presumir de relaciones muy cercanas con funcionarios públicos, comisión inusual: son ejemplos de señales de alerta. En todos los casos, haz evaluar a los intermediarios antes de cualquier colaboración.",
+      "hint": "En Operaciones Internacionales."
     },
     "s09": {
       "title": "La elusión de los controles",
       "scene": "En las oficinas, tres solicitudes de compra idénticas de 19 000 €, justo por debajo del umbral de 20 000 € colgado en la pared. Un vendedor corta un pedido con unas tijeras.",
-      "why": "Los controles internos ayudan a prevenir y detectar los riesgos de corrupción. Eludirlos de forma deliberada es una señal de alerta.",
-      "reflex": "Nunca fracciones un gasto para evitar un nivel de aprobación: preséntalo completo, al nivel que corresponde.",
+      "why": "Los controles internos contribuyen a prevenir y detectar los riesgos de corrupción. Fraccionar los pedidos lleva a eludir el proceso de aprobación y constituye una señal de alerta.",
+      "reflex": "Nunca aceptes fraccionar un gasto para acelerar su validación eludiendo el proceso de aprobación: somete su importe total a la persona autorizada para aprobarlo.",
       "hint": "En las oficinas de la planta baja."
     },
     "s10": {
       "title": "El silencio",
       "scene": "En los paseos, detrás de un seto, un hombre con gabardina entrega un sobre a un empleado. Una testigo lo ha visto todo; su compañero le hace un gesto para que se calle.",
-      "why": "No hace falta tener todas las respuestas ni llevar a cabo una investigación para pedir consejo o comunicar de buena fe una situación preocupante.",
+      "why": "No informar de una situación preocupante puede, en particular, dejar que un acto de corrupción pase desapercibido y se repita. Debe comunicarse de buena fe, sin esperar a saber más ni intentar investigar por tu cuenta.",
       "reflex": "No te guardes una situación preocupante: pide consejo o utiliza el canal de denuncias.",
-      "hint": "En los paseos del campus, en el exterior."
+      "hint": "En los paseos, en el exterior."
     }
   },
   "decoys": {
