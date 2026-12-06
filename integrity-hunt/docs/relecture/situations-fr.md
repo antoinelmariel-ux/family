@@ -60,11 +60,11 @@ Sur le quai logistique, près d'un colis bloqué.
 
 **1. La scène**
 
-En marge d'un stand du congrès scientifique, un délégué glisse à un professionnel de santé deux billets, pour un match et pour l'opéra, sans aucun lien avec le programme.
+En marge d'un stand du congrès scientifique, un délégué glisse à un professionnel de santé deux billets, pour un match et pour l'opéra.
 
 **2. Pourquoi c'est un risque**
 
-Les cadeaux aux professionnels de santé sont interdits. Seuls certains avantages prévus par la loi sont permis dans des conditions strictement encadrées pour ne pas viser à influencer leurs décisions.
+Les cadeaux aux professionnels de santé sont interdits par principe. Seuls certains avantages strictement encadrés sont permis, sans jamais viser à influencer leurs décisions.
 
 **3. Le bon réflexe**
 

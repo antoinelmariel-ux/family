@@ -60,11 +60,11 @@ An der Laderampe, bei einem festgehaltenen Paket.
 
 **1. Die Szene**
 
-Am Rand eines Standes auf dem wissenschaftlichen Kongress steckt ein Außendienstmitarbeiter einer Fachkraft aus dem Gesundheitswesen zwei Karten zu, für ein Fußballspiel und für die Oper, ohne jeden Bezug zum Programm.
+Am Rand eines Standes auf dem wissenschaftlichen Kongress steckt ein Außendienstmitarbeiter einer Fachkraft aus dem Gesundheitswesen zwei Karten zu, für ein Fußballspiel und für die Oper.
 
 **2. Warum das ein Risiko ist**
 
-Geschenke an Fachkreise des Gesundheitswesens sind verboten. Nur bestimmte gesetzlich vorgesehene Vorteile sind zulässig, unter streng geregelten Bedingungen, damit sie nicht darauf abzielen, deren Entscheidungen zu beeinflussen.
+Geschenke an Fachkreise des Gesundheitswesens sind grundsätzlich verboten. Nur bestimmte, streng geregelte Vorteile sind zulässig, und sie dürfen niemals darauf abzielen, deren Entscheidungen zu beeinflussen.
 
 **3. Der richtige Reflex**
 

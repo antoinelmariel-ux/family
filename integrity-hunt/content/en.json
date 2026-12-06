@@ -118,8 +118,8 @@
     },
     "s04": {
       "title": "The inappropriate invitation",
-      "scene": "Next to a stand at the scientific congress, a sales representative slips a healthcare professional two tickets, for a football match and for the opera, with no link to the programme.",
-      "why": "Gifts to healthcare professionals are prohibited. Only certain benefits provided for by law are permitted, under strictly regulated conditions, so that they do not aim to influence their decisions.",
+      "scene": "Next to a stand at the scientific congress, a sales representative slips a healthcare professional two tickets, for a football match and for the opera.",
+      "why": "Gifts to healthcare professionals are prohibited in principle. Only certain strictly regulated benefits are permitted, and they must never aim to influence their decisions.",
       "reflex": "Only offer a healthcare professional what the rules allow, linked to the scientific programme. If in doubt, ask for advice.",
       "hint": "At the scientific congress, near the stands."
     },

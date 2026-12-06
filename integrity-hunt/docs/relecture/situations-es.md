@@ -60,11 +60,11 @@ En el muelle de carga, cerca de un paquete retenido.
 
 **1. La escena**
 
-Junto a un estand del congreso científico, un delegado le pasa a un profesional sanitario dos entradas, para un partido y para la ópera, sin ninguna relación con el programa.
+Junto a un estand del congreso científico, un delegado le pasa a un profesional sanitario dos entradas, para un partido y para la ópera.
 
 **2. Por qué es un riesgo**
 
-Los regalos a los profesionales sanitarios están prohibidos. Solo se permiten determinadas ventajas previstas por la ley, en condiciones estrictamente reguladas, para que no tengan como fin influir en sus decisiones.
+Los regalos a los profesionales sanitarios están prohibidos por principio. Solo se permiten determinadas ventajas estrictamente reguladas, que nunca deben tener como fin influir en sus decisiones.
 
 **3. El reflejo correcto**
 
