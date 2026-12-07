@@ -12,7 +12,7 @@
     "previous": "Anterior",
     "start": "Empezar a explorar",
     "skip_intro": "Saltar la introducción",
-    "step": "Paso {n} de 4",
+    "step": "Paso {n} de 5",
     "rules_title": "Las reglas del juego",
     "rules": [
       "Con el ratón, pasa por encima de la imagen para identificar las escenas que te parezcan sospechosas.",
@@ -78,7 +78,14 @@
     "end_lessons": "Lo que hay que recordar",
     "end_bonus": "Tu exploración",
     "end_badge_found": "Has seguido al compañero hasta que ha encontrado su credencial.",
-    "continue": "Seguir explorando"
+    "continue": "Seguir explorando",
+    "tools_title": "Para explorar la escena",
+    "tools_loupe_title": "La lupa",
+    "tools_loupe_text": "Con el ratón, la lupa amplía lo que tengas debajo del puntero. El botón «{loupe}» de la barra de herramientas la activa o la desactiva.",
+    "tools_loupe_alt": "Ilustración: una lupa redonda amplía tres veces la parte de la imagen que está bajo el puntero.",
+    "tools_zoom_title": "El zoom",
+    "tools_zoom_text": "Los botones ×1 a ×4 amplían la ilustración. Después, desplázate (rueda del ratón, barras de desplazamiento o deslizando el dedo) para recorrerla.",
+    "tools_zoom_alt": "Ilustración: con el botón ×3, la imagen se amplía tres veces; hay que desplazarse para recorrerla."
   },
   "areas": {
     "01": "edificio de oficinas, ala oeste, plantas superiores",
@@ -133,7 +140,7 @@
     "s06": {
       "title": "El servicio ficticio",
       "scene": "En Contabilidad, una empleada está a punto de sellar una factura importante. El consultor presenta un informe con las páginas en blanco, y su caja de entregables está vacía.",
-      "why": "Un servicio insuficientemente justificado puede ser, en particular, un servicio ficticio para ocultar el pago de una ventaja indebida a cambio de un favor o de una decisión favorable.",
+      "why": "Un servicio pagado pero no prestado, o sin interés real para la empresa, puede constituir, en particular, un servicio ficticio destinado a ocultar el pago de una ventaja indebida a cambio de un favor o de una decisión favorable.",
       "reflex": "Antes de aprobar un pago, comprueba que el servicio se ha prestado realmente y que está documentado.",
       "hint": "En Contabilidad."
     },

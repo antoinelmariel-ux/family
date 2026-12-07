@@ -24,6 +24,10 @@ Tous les textes sont dans `content/<langue>.json` :
 
 La règle 4 existe en deux versions : `ui.rules` (dernier point, pour l'accueil, où le suspect est sur l'écran suivant) et `ui.rules_last_sheet` (pour la fenêtre « Règles », où il est présenté plus bas). Modifier les deux ensemble.
 
+**Nom du jeu en français** : `ui.brand_note` (« * La chasse à l'intégrité ») n'existe qu'en français. Quand il est présent, un astérisque suit le nom du jeu et la note s'affiche en petit sur le premier écran de l'accueil et en bas de la fenêtre « Règles ». Les autres langues n'ont pas besoin de cette clé (`OPTIONAL_UI` dans `build.py`).
+
+**Étapes de l'accueil** : leur nombre est la constante `NSTEPS` de `build.py` ; le texte `ui.step` (« Étape {n} sur 5 ») doit suivre. Les illustrations de l'étape « outils » sont des recadrages de l'image, réglés par `TOOLS_LOUPE` et `TOOLS_ZOOM`.
+
 Les marqueurs entre accolades (`{n}`, `{area}`) doivent rester tels quels : ils sont remplacés à la génération (`{n}` devient par exemple le compteur).
 
 **Espagnol du Mexique** : `content/es-MX.json` ne contient que ce qui diffère de `es.json` (vocabulaire). Une clé absente est reprise de `es.json`. Pour une liste (`ui.rules`), il faut recopier la liste entière.
@@ -71,7 +75,7 @@ Une nouvelle zone doit avoir un texte dans chaque langue (section `decoys`, `fun
 | Scène trouvée | Une case à cocher par scène (`#t-<id>`), invisible, cliquée à travers la zone. Une fois cochée, elle le reste jusqu'à « Recommencer ». |
 | Fiche ouverte ou fermée | Une seconde case par scène (`#c-<id>`, cochée par défaut). La fiche s'affiche quand les deux sont cochées ; « Retour à l'illustration » décoche la seconde ; un clic sur la zone la recoche. |
 | Compteur | Compteurs CSS (`counter-increment` sur les cases cochées), affichés après les zones dans le document. |
-| Accueil | Visible tant que la case `#intro` est cochée (elle l'est au chargement) ; c'est le bouton « Passer l'introduction / Commencer l'exploration ». Les étapes suivent les boutons radio `#step-1` … `#step-4` (pastilles 1 à 4, flèches du clavier) ; « Précédent » et « Suivant » sont des étiquettes de ces boutons. |
+| Accueil | Visible tant que la case `#intro` est cochée (elle l'est au chargement) ; c'est le bouton « Passer l'introduction / Commencer l'exploration ». Les étapes suivent les boutons radio `#step-1` … `#step-5` (pastilles 1 à 5, flèches du clavier) ; « Précédent » et « Suivant » sont des étiquettes de ces boutons. |
 | Règles, liste, bilan | Fenêtres natives du navigateur (attribut `popover`), ouvertes et fermées par des boutons `popovertarget`. Touche Échap et clic à côté pour fermer. |
 | Fin de partie, liste, solutions | Sélecteur `:has()` sur le formulaire (règles générées par `build.py`). |
 | Aucun lien | La page ne contient aucun lien (`href`) : SharePoint (et d'autres hébergeurs) affiche les pages HTML dans un cadre isolé où les liens partent vers un nouvel onglet. Il n'y a pas non plus de choix de langue : un fichier par langue. Un test le vérifie. |

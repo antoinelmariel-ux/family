@@ -100,7 +100,7 @@ Bij Boekhouding staat een medewerkster op het punt een grote factuur af te stemp
 
 **2. Waarom het een risico is**
 
-Een onvoldoende gestaafde dienst kan met name een fictieve dienst zijn om de betaling van een onrechtmatig voordeel te verbergen in ruil voor een gunst of een gunstige beslissing.
+Een dienst die betaald maar niet uitgevoerd werd, of die geen echt nut heeft voor het bedrijf, kan met name een fictieve dienst zijn die bedoeld is om de betaling van een onrechtmatig voordeel te verbergen in ruil voor een gunst of een gunstige beslissing.
 
 **3. De juiste reflex**
 

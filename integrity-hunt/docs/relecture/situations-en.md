@@ -100,7 +100,7 @@ In Accounting, an employee is about to stamp a large invoice. The consultant sho
 
 **2. Why it is a risk**
 
-An insufficiently justified service may in particular be a fictitious service used to conceal the payment of an undue advantage in exchange for a favour or a favourable decision.
+A service that is paid for but not performed, or of no real value to the company, may in particular be a fictitious service intended to conceal the payment of an undue advantage in exchange for a favour or a favourable decision.
 
 **3. The right reflex**
 

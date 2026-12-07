@@ -22,6 +22,11 @@ import shutil
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(ROOT, "dist")
 W, H = 10400, 4620          # taille de l'illustration complète (repère des zones)
+NSTEPS = 5                  # étapes de l'accueil : titre, règles, suspect, outils (loupe, zoom), défi bonus
+OPTIONAL_UI = {"brand_note"}  # textes propres à une langue (ex. : traduction du nom du jeu, en français seulement)
+# illustrations de l'étape « outils » : un coin du laboratoire sans aucune zone cliquable (rien n'est dévoilé)
+TOOLS_LOUPE = (8150, 380, 1100, 560), (8738, 705), 0.28, 3      # vue, centre de la loupe, diamètre (part de la largeur), grossissement
+TOOLS_ZOOM = (8100, 300, 1400, 720), (8487, 630, 467, 240)       # vue à ×1, partie affichée à ×3
 CELL = 200                  # pas de la grille de la loupe, en unités de l'illustration
 COLS, ROWS = W // CELL, -(-H // CELL)
 
@@ -77,6 +82,39 @@ def crop_box(x, y, w, h, ratio=4 / 3):
     dy = max(0, -y0) - max(0, y1 - H)
     x0, x1, y0, y1 = max(0, x0 + dx), min(W, x1 + dx), max(0, y0 + dy), min(H, y1 + dy)
     return x0, y0, x1 - x0, y1 - y0
+
+
+def crop_bg(x, y, w, h):
+    """Recadrage CSS de l'illustration (fond var(--img)) sur la zone (x, y, w, h) du repère complet."""
+    return (f"background-size:{100 * W / w:.3f}% auto;"
+            f"background-position:{100 * x / (W - w):.3f}% {100 * y / (H - h):.3f}%")
+
+
+def tools_html(u):
+    """Étape « outils » : la loupe et le zoom, chacun avec une petite illustration en CSS (recadrages de l'image)."""
+    (bx, by, bw, bh), (cx, cy), d, m = TOOLS_LOUPE
+    wl = bw * d / m
+    cursor = ('<svg class="cursor" viewBox="0 0 20 28" aria-hidden="true" style="left:{l:.1f}%;top:{t:.1f}%">'
+              '<path d="M2 2 L2 22 L7 17 L11 26 L15 24 L11 15 L18 15 Z" fill="#fff" stroke="#1b1b1b" stroke-width="2" '
+              'stroke-linejoin="round"/></svg>').format(l=100 * (cx - bx) / bw + 4, t=100 * (cy - by) / bh + 6)
+    loupe = (f'<div class="ill" role="img" aria-label="{esc(u["tools_loupe_alt"])}" style="aspect-ratio:{bw}/{bh};{crop_bg(bx, by, bw, bh)}">'
+             f'<i class="lens" style="width:{100 * d:.0f}%;left:{100 * (cx - bx) / bw:.1f}%;top:{100 * (cy - by) / bh:.1f}%;'
+             f'{crop_bg(cx - wl / 2, cy - wl / 2, wl, wl)}"></i>{cursor}</div>')
+    (zx, zy, zw, zh), (fx, fy, fw, fh) = TOOLS_ZOOM
+    on = ' class="on"'
+    pills = "".join(f'<span{on if v == "3" else ""}>{lbl}</span>' for v, lbl in ZOOMS)
+    move = ('<svg class="move" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 L26 10 H22 V18 H30 V14 L37 20 L30 26 V22 H22 V30 H26 '
+            'L20 37 L14 30 H18 V22 H10 V26 L3 20 L10 14 V18 H18 V10 H14 Z" fill="#fff" stroke="#143455" stroke-width="2" '
+            'stroke-linejoin="round"/></svg>')
+    zoom = (f'<div role="img" aria-label="{esc(u["tools_zoom_alt"])}"><div class="zpills" aria-hidden="true">{pills}</div>'
+            f'<div class="zrow"><div class="ill" style="aspect-ratio:{zw}/{zh};{crop_bg(zx, zy, zw, zh)}">'
+            f'<i class="zframe" style="left:{100 * (fx - zx) / zw:.1f}%;top:{100 * (fy - zy) / zh:.1f}%;'
+            f'width:{100 * fw / zw:.1f}%;height:{100 * fh / zh:.1f}%"></i></div>'
+            f'<span class="zarrow" aria-hidden="true">→</span>'
+            f'<div class="ill" style="aspect-ratio:{fw}/{fh};{crop_bg(fx, fy, fw, fh)}">{move}</div></div></div>')
+    loupe_text = fill(u["tools_loupe_text"], loupe=esc(u["loupe"]))
+    return (f'<div class="tools2"><div class="tool"><h3>{esc(u["tools_loupe_title"])}</h3>{loupe}<p>{loupe_text}</p></div>'
+            f'<div class="tool"><h3>{esc(u["tools_zoom_title"])}</h3>{zoom}<p>{esc(u["tools_zoom_text"])}</p></div></div>')
 
 
 def shot(bbox, label):
@@ -173,7 +211,7 @@ def dynamic_css():
         f"{all_found} .end-some {{ display: none; }}",
         ".game:has(#t-r-recurrent-6:checked) .badge-done { display: block; }",
     ]
-    for n in range(1, 5):
+    for n in range(1, NSTEPS + 1):
         rules.append(f".game:has(#step-{n}:checked) .onb .s-{n} {{ display: block; }}")
         rules.append(f".game:has(#step-{n}:checked) .onb .nav .on-{n} {{ display: inline-flex; }}")
     for v, _ in ZOOMS[1:]:
@@ -183,6 +221,10 @@ def dynamic_css():
         rules.append(f".game:has(#t-{s}:checked) #li-{s} .fd {{ display: block; }}")
         rules.append(f".game:has(#t-{s}:checked) #li-{s} .nf {{ display: none; }}")
         rules.append(f".game:has(#t-{s}:checked) :is(#li-{s}, #le-{s}) .num {{ background: var(--rust); color: #fff; }}")
+    # dernière étape : « Passer l'introduction » devient « Commencer »
+    last = f".game:has(#step-{NSTEPS}:checked) .go"
+    rules.append(f"{last} {{ order: 3; margin-right: 0; background: var(--ink); color: #fff; }}")
+    rules.append(f"{last} .t-skip {{ display: none; }}\n{last} .t-start {{ display: inline; }}")
     rules.append("".join(f".cells i:nth-child({k + 1}){{--cx:{k}}}" for k in range(COLS)))
     return "\n".join(rules)
 
@@ -201,15 +243,20 @@ def build_page(hl, c, zones, css, img):
     # Aucun lien interne (#…) : certains hébergeurs (SharePoint) les détournent vers un nouvel onglet.
     stepper = "".join(
         f'<label class="stp"><input type="radio" name="step" id="step-{n}"{" checked" if n == 1 else ""} '
-        f'aria-label="{esc(fill(u["step"], n=str(n)))}"><span>{n}</span></label>' for n in range(1, 5))
+        f'aria-label="{esc(fill(u["step"], n=str(n)))}"><span>{n}</span></label>' for n in range(1, NSTEPS + 1))
     onb_nav = (f'<label class="btn go"><input type="checkbox" id="intro" checked>'
                f'<span class="t-skip">{esc(u["skip_intro"])}</span><span class="t-start">{esc(u["start"])} →</span></label>'
-               + "".join(f'<label class="btn on-{n}" for="step-{n - 1}" aria-hidden="true">← {esc(u["previous"])}</label>' for n in range(2, 5))
-               + "".join(f'<label class="btn primary on-{n}" for="step-{n + 1}" aria-hidden="true">{esc(u["next"])} →</label>' for n in range(1, 4)))
+               + "".join(f'<label class="btn on-{n}" for="step-{n - 1}" aria-hidden="true">← {esc(u["previous"])}</label>' for n in range(2, NSTEPS + 1))
+               + "".join(f'<label class="btn primary on-{n}" for="step-{n + 1}" aria-hidden="true">{esc(u["next"])} →</label>' for n in range(1, NSTEPS)))
     rules = "".join(f"<li>{esc(r)}</li>" for r in u["rules"])
     # dans la fenêtre « Règles », le suspect est présenté plus bas, pas « sur l'écran suivant »
     rules_sheet = "".join(f"<li>{esc(r)}</li>" for r in u["rules"][:-1]) + f"<li>{esc(u['rules_last_sheet'])}</li>"
     traits = "".join(f"<li>{esc(t)}</li>" for t in u["suspect_traits"])
+    # nom du jeu : en français, astérisque renvoyant à sa traduction (mention discrète, obligation légale)
+    note = u.get("brand_note", "")
+    brand = esc(u["brand"]) + ('<span class="ast">*</span>' if note else "")
+    brand_note = f'<p class="brand-note">{esc(note)}</p>' if note else ""
+    tools = tools_html(u)
     pips = "".join(f'<i class="pip-{s}"></i>' for s in RISKS)
 
     items, lessons = [], []
@@ -260,10 +307,11 @@ def build_page(hl, c, zones, css, img):
 <div class="onb-card">
 <div class="stepper" role="radiogroup" aria-label="{esc(u["title"])}">{stepper}</div>
 <section class="step s-1" id="etape-1" aria-labelledby="t1">
-<p class="eyebrow">{esc(u["brand"])}</p>
+<p class="eyebrow">{brand}</p>
 <h1 id="t1">{esc(u["title"])}</h1>
 <p class="hook">{esc(u["hook"])}</p>
 <p>{esc(u["subtitle"])}</p>
+{brand_note}
 </section>
 <section class="step s-2" id="etape-2" aria-labelledby="t2">
 <h2 id="t2">{esc(u["rules_title"])}</h2>
@@ -274,7 +322,11 @@ def build_page(hl, c, zones, css, img):
 {suspect}
 </section>
 <section class="step s-4" id="etape-4" aria-labelledby="t4">
-<h2 id="t4">{esc(u["bonus_title"])}</h2>
+<h2 id="t4">{esc(u["tools_title"])}</h2>
+{tools}
+</section>
+<section class="step s-5" id="etape-5" aria-labelledby="t5">
+<h2 id="t5">{esc(u["bonus_title"])}</h2>
 {bonus}
 </section>
 <div class="nav">{onb_nav}</div>
@@ -282,7 +334,7 @@ def build_page(hl, c, zones, css, img):
 </div>
 
 <header class="bar" id="outils" aria-label="{esc(u["tools"])}">
-<p class="brand"><small>{esc(u["brand"])}</small>{esc(u["title"])}</p>
+<p class="brand"><small>{brand}</small>{esc(u["title"])}</p>
 <fieldset class="zoom"><legend>{esc(u["zoom"])}</legend>{zoom}</fieldset>
 <label class="tog loupe-tog"><input type="checkbox" id="loupe" checked><span>{esc(u["loupe"])}</span></label>
 <button type="button" class="btn" popovertarget="liste">{esc(u["list"])}</button>
@@ -295,8 +347,11 @@ def build_page(hl, c, zones, css, img):
 <ol class="rules">{rules_sheet}</ol>
 <h2>{esc(u["suspect_title"])}</h2>
 {suspect}
+<h2>{esc(u["tools_title"])}</h2>
+{tools}
 <h2>{esc(u["bonus_title"])}</h2>
 {bonus}
+{brand_note}
 <div class="row"><button type="button" class="btn primary" popovertarget="aide" popovertargetaction="hide">{esc(u["continue"])}</button></div>
 </section>
 
@@ -392,7 +447,7 @@ def check(contents, zones):
     problems = []
     for d, c in contents.items():
         for key in ref["ui"]:
-            if key not in c["ui"]:
+            if key not in c["ui"] and key not in OPTIONAL_UI:
                 problems.append(f"{d}: ui.{key} manquant")
             elif isinstance(ref["ui"][key], list) and len(ref["ui"][key]) != len(c["ui"][key]):
                 problems.append(f"{d}: ui.{key} n'a pas le même nombre d'éléments")

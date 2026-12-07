@@ -100,7 +100,7 @@ En Contabilidad, una empleada está a punto de sellar una factura importante. El
 
 **2. Por qué es un riesgo**
 
-Un servicio insuficientemente justificado puede ser, en particular, un servicio ficticio para ocultar el pago de una ventaja indebida a cambio de un favor o de una decisión favorable.
+Un servicio pagado pero no prestado, o sin interés real para la empresa, puede constituir, en particular, un servicio ficticio destinado a ocultar el pago de una ventaja indebida a cambio de un favor o de una decisión favorable.
 
 **3. El reflejo correcto**
 

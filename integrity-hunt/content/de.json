@@ -12,7 +12,7 @@
     "previous": "Zurück",
     "start": "Erkundung starten",
     "skip_intro": "Einführung überspringen",
-    "step": "Schritt {n} von 4",
+    "step": "Schritt {n} von 5",
     "rules_title": "Die Spielregeln",
     "rules": [
       "Fahren Sie mit der Maus über das Bild, um die Szenen zu erkennen, die Ihnen verdächtig vorkommen.",
@@ -78,7 +78,14 @@
     "end_lessons": "Das Wichtigste in Kürze",
     "end_bonus": "Ihre Erkundung",
     "end_badge_found": "Sie haben den Kollegen begleitet, bis er seinen Ausweis wiedergefunden hat.",
-    "continue": "Weiter erkunden"
+    "continue": "Weiter erkunden",
+    "tools_title": "Die Szene erkunden",
+    "tools_loupe_title": "Die Lupe",
+    "tools_loupe_text": "Mit der Maus vergrößert die Lupe, was Sie überfahren. Mit der Schaltfläche „{loupe}“ in der Werkzeugleiste schalten Sie sie ein oder aus.",
+    "tools_loupe_alt": "Illustration: Eine runde Lupe vergrößert den Bildausschnitt unter dem Mauszeiger dreifach.",
+    "tools_zoom_title": "Der Zoom",
+    "tools_zoom_text": "Die Schaltflächen ×1 bis ×4 vergrößern die Illustration. Scrollen Sie dann (Mausrad, Bildlaufleisten oder Wischen mit dem Finger), um sich darin zu bewegen.",
+    "tools_zoom_alt": "Illustration: Mit der Schaltfläche ×3 wird das Bild dreifach vergrößert; durch Scrollen bewegt man sich darin."
   },
   "areas": {
     "01": "Verwaltungsgebäude, Westflügel, obere Etagen",
@@ -133,7 +140,7 @@
     "s06": {
       "title": "Die Scheinleistung",
       "scene": "In der Buchhaltung will eine Mitarbeiterin gerade eine hohe Rechnung abstempeln. Der Berater präsentiert einen Bericht mit leeren Seiten, und seine Kiste mit den Liefergegenständen ist leer.",
-      "why": "Eine unzureichend belegte Leistung kann insbesondere eine Scheinleistung sein, mit der die Zahlung eines ungerechtfertigten Vorteils im Austausch für eine Gefälligkeit oder eine günstige Entscheidung verschleiert wird.",
+      "why": "Eine bezahlte, aber nicht erbrachte oder für das Unternehmen wertlose Leistung kann insbesondere eine Scheinleistung sein, mit der die Zahlung eines ungerechtfertigten Vorteils im Austausch für eine Gefälligkeit oder eine günstige Entscheidung verschleiert werden soll.",
       "reflex": "Prüfen Sie vor der Freigabe einer Zahlung, ob die Leistung tatsächlich erbracht wurde und dokumentiert ist.",
       "hint": "In der Buchhaltung."
     },

@@ -100,7 +100,7 @@ In der Buchhaltung will eine Mitarbeiterin gerade eine hohe Rechnung abstempeln.
 
 **2. Warum das ein Risiko ist**
 
-Eine unzureichend belegte Leistung kann insbesondere eine Scheinleistung sein, mit der die Zahlung eines ungerechtfertigten Vorteils im Austausch für eine Gefälligkeit oder eine günstige Entscheidung verschleiert wird.
+Eine bezahlte, aber nicht erbrachte oder für das Unternehmen wertlose Leistung kann insbesondere eine Scheinleistung sein, mit der die Zahlung eines ungerechtfertigten Vorteils im Austausch für eine Gefälligkeit oder eine günstige Entscheidung verschleiert werden soll.
 
 **3. Der richtige Reflex**
 

@@ -100,7 +100,7 @@ Dans une salle de réunion du bâtiment administratif.
 
 **2. Pourquoi c'est un risque**
 
-Une prestation insuffisamment justifiée peut notamment être une prestation fictive pour dissimuler le versement d'un avantage indu en échange d'un service ou d'une décision favorable.
+Une prestation payée mais non exécutée ou sans réel intérêt pour l'entreprise peut notamment constituer une prestation fictive visant à dissimuler le versement d'un avantage indu en échange d'un service ou d'une décision favorable.
 
 **3. Le bon réflexe**
 
