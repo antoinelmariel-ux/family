@@ -81,10 +81,10 @@
     "continue": "Weiter erkunden",
     "tools_title": "Die Szene erkunden",
     "tools_loupe_title": "Die Lupe",
-    "tools_loupe_text": "Mit der Maus vergrößert die Lupe, was Sie überfahren. Mit der Schaltfläche „{loupe}“ in der Werkzeugleiste schalten Sie sie ein oder aus.",
+    "tools_loupe_text": "Um die Erkundung zu erleichtern, vergrößert eine Lupe das Bild automatisch, wenn Sie mit der Maus darüberfahren. Sie können sie über das Menü oben auf dem Bildschirm ausschalten.",
     "tools_loupe_alt": "Illustration: Eine runde Lupe vergrößert den Bildausschnitt unter dem Mauszeiger dreifach.",
     "tools_zoom_title": "Der Zoom",
-    "tools_zoom_text": "Die Schaltflächen ×1 bis ×4 vergrößern die Illustration. Scrollen Sie dann (Mausrad, Bildlaufleisten oder Wischen mit dem Finger), um sich darin zu bewegen.",
+    "tools_zoom_text": "Oben auf dem Bildschirm können Sie die Szene mit den Schaltflächen ×1 bis ×4 vergrößern, um sie ohne Lupe zu erkunden.",
     "tools_zoom_alt": "Illustration: Mit der Schaltfläche ×3 wird das Bild dreifach vergrößert; durch Scrollen bewegt man sich darin."
   },
   "areas": {

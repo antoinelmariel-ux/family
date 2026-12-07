@@ -81,10 +81,10 @@
     "continue": "Verder verkennen",
     "tools_title": "De scène verkennen",
     "tools_loupe_title": "Het vergrootglas",
-    "tools_loupe_text": "Met de muis vergroot het vergrootglas wat u aanwijst. Met de knop „{loupe}” in de werkbalk zet u het aan of uit.",
+    "tools_loupe_text": "Om het verkennen te vergemakkelijken, vergroot een vergrootglas de afbeelding automatisch wanneer u eroverheen beweegt. U kunt het uitschakelen via het menu bovenaan het scherm.",
     "tools_loupe_alt": "Illustratie: een rond vergrootglas vergroot het deel van de afbeelding onder de muisaanwijzer drie keer.",
     "tools_zoom_title": "De zoom",
-    "tools_zoom_text": "Met de knoppen ×1 tot ×4 vergroot u de illustratie. Scrol daarna (muiswiel, schuifbalken of met uw vinger) om er rond te kijken.",
+    "tools_zoom_text": "Bovenaan het scherm kunt u de scène met de knoppen ×1 tot ×4 vergroten om ze zonder vergrootglas te verkennen.",
     "tools_zoom_alt": "Illustratie: met de knop ×3 wordt de afbeelding drie keer vergroot; door te scrollen beweegt u erin."
   },
   "areas": {
