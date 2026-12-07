@@ -12,7 +12,7 @@
     "previous": "Vorige",
     "start": "Begin met verkennen",
     "skip_intro": "Inleiding overslaan",
-    "step": "Stap {n} van 4",
+    "step": "Stap {n} van 5",
     "rules_title": "De spelregels",
     "rules": [
       "Beweeg met de muis over de afbeelding om de scènes te herkennen die u verdacht lijken.",
@@ -78,7 +78,14 @@
     "end_lessons": "Wat u moet onthouden",
     "end_bonus": "Uw verkenning",
     "end_badge_found": "U hebt de collega gevolgd tot hij zijn badge terugvond.",
-    "continue": "Verder verkennen"
+    "continue": "Verder verkennen",
+    "tools_title": "De scène verkennen",
+    "tools_loupe_title": "Het vergrootglas",
+    "tools_loupe_text": "Met de muis vergroot het vergrootglas wat u aanwijst. Met de knop „{loupe}” in de werkbalk zet u het aan of uit.",
+    "tools_loupe_alt": "Illustratie: een rond vergrootglas vergroot het deel van de afbeelding onder de muisaanwijzer drie keer.",
+    "tools_zoom_title": "De zoom",
+    "tools_zoom_text": "Met de knoppen ×1 tot ×4 vergroot u de illustratie. Scrol daarna (muiswiel, schuifbalken of met uw vinger) om er rond te kijken.",
+    "tools_zoom_alt": "Illustratie: met de knop ×3 wordt de afbeelding drie keer vergroot; door te scrollen beweegt u erin."
   },
   "areas": {
     "01": "kantoorgebouw, westvleugel, bovenverdiepingen",
@@ -133,7 +140,7 @@
     "s06": {
       "title": "De fictieve dienst",
       "scene": "Bij Boekhouding staat een medewerkster op het punt een grote factuur af te stempelen. De consultant toont een rapport met blanco pagina's, en zijn doos met opleveringen is leeg.",
-      "why": "Een onvoldoende gestaafde dienst kan met name een fictieve dienst zijn om de betaling van een onrechtmatig voordeel te verbergen in ruil voor een gunst of een gunstige beslissing.",
+      "why": "Een dienst die betaald maar niet uitgevoerd werd, of die geen echt nut heeft voor het bedrijf, kan met name een fictieve dienst zijn die bedoeld is om de betaling van een onrechtmatig voordeel te verbergen in ruil voor een gunst of een gunstige beslissing.",
       "reflex": "Controleer vóór u een betaling goedkeurt of de dienst echt geleverd werd en gedocumenteerd is.",
       "hint": "Bij Boekhouding."
     },

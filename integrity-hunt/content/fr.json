@@ -12,7 +12,7 @@
     "previous": "Précédent",
     "start": "Commencer l'exploration",
     "skip_intro": "Passer l'introduction",
-    "step": "Étape {n} sur 4",
+    "step": "Étape {n} sur 5",
     "rules_title": "Les règles du jeu",
     "rules": [
       "Avec une souris, survolez l'image pour identifier les scènes qui vous paraissent suspectes.",
@@ -78,7 +78,15 @@
     "end_lessons": "Ce qu'il faut retenir",
     "end_bonus": "Votre exploration",
     "end_badge_found": "Vous avez suivi le collègue jusqu'à ce qu'il retrouve son badge.",
-    "continue": "Continuer à explorer"
+    "continue": "Continuer à explorer",
+    "tools_title": "Pour explorer la scène",
+    "tools_loupe_title": "La loupe",
+    "tools_loupe_text": "Avec une souris, la loupe grossit ce que vous survolez. Le bouton « {loupe} » de la barre d'outils l'active ou la désactive.",
+    "tools_loupe_alt": "Illustration : une loupe ronde grossit trois fois la partie de l'image survolée par la souris.",
+    "tools_zoom_title": "Le zoom",
+    "tools_zoom_text": "Les boutons ×1 à ×4 agrandissent l'illustration. Faites-la ensuite défiler (molette, barres de défilement ou glissement du doigt) pour vous y promener.",
+    "tools_zoom_alt": "Illustration : avec le bouton ×3, l'image est agrandie trois fois ; on la fait défiler pour s'y déplacer.",
+    "brand_note": "* La chasse à l'intégrité"
   },
   "areas": {
     "01": "bâtiment administratif, aile ouest, étages",
@@ -133,7 +141,7 @@
     "s06": {
       "title": "La prestation fictive",
       "scene": "À la Comptabilité, une collaboratrice s'apprête à tamponner une facture importante. Le consultant présente un rapport aux pages blanches, et son carton de livrables est vide.",
-      "why": "Une prestation insuffisamment justifiée peut notamment être une prestation fictive pour dissimuler le versement d'un avantage indu en échange d'un service ou d'une décision favorable.",
+      "why": "Une prestation payée mais non exécutée ou sans réel intérêt pour l'entreprise peut notamment constituer une prestation fictive visant à dissimuler le versement d'un avantage indu en échange d'un service ou d'une décision favorable.",
       "reflex": "Avant de valider un paiement, vérifiez que la prestation a réellement été fournie et qu'elle est documentée.",
       "hint": "À la Comptabilité."
     },

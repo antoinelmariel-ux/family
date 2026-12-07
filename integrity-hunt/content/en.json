@@ -12,7 +12,7 @@
     "previous": "Back",
     "start": "Start exploring",
     "skip_intro": "Skip the introduction",
-    "step": "Step {n} of 4",
+    "step": "Step {n} of 5",
     "rules_title": "How to play",
     "rules": [
       "Using your mouse, hover over the picture to spot the scenes that look suspicious to you.",
@@ -78,7 +78,14 @@
     "end_lessons": "Key takeaways",
     "end_bonus": "Your exploration",
     "end_badge_found": "You followed the colleague until he found his badge.",
-    "continue": "Keep exploring"
+    "continue": "Keep exploring",
+    "tools_title": "Exploring the scene",
+    "tools_loupe_title": "The magnifier",
+    "tools_loupe_text": "With a mouse, the magnifier enlarges whatever you hover over. The “{loupe}” button in the toolbar turns it on or off.",
+    "tools_loupe_alt": "Illustration: a round magnifier enlarges three times the part of the picture under the mouse pointer.",
+    "tools_zoom_title": "Zoom",
+    "tools_zoom_text": "The ×1 to ×4 buttons enlarge the illustration. Then scroll (mouse wheel, scroll bars or finger swipe) to move around it.",
+    "tools_zoom_alt": "Illustration: with the ×3 button, the picture is enlarged three times; scroll to move around it."
   },
   "areas": {
     "01": "office building, west wing, upper floors",
@@ -133,7 +140,7 @@
     "s06": {
       "title": "The fictitious service",
       "scene": "In Accounting, an employee is about to stamp a large invoice. The consultant shows a report full of blank pages, and his box of deliverables is empty.",
-      "why": "An insufficiently justified service may in particular be a fictitious service used to conceal the payment of an undue advantage in exchange for a favour or a favourable decision.",
+      "why": "A service that is paid for but not performed, or of no real value to the company, may in particular be a fictitious service intended to conceal the payment of an undue advantage in exchange for a favour or a favourable decision.",
       "reflex": "Before approving a payment, check that the service was actually provided and that it is documented.",
       "hint": "In Accounting."
     },

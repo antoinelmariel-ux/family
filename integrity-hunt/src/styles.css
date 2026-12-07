@@ -331,9 +331,32 @@ a { color: var(--navy); }
 .go input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
 .go:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
 .go .t-start { display: none; }
-.game:has(#step-4:checked) .go { order: 3; margin-right: 0; background: var(--ink); color: #fff; }
-.game:has(#step-4:checked) .go .t-skip { display: none; }
-.game:has(#step-4:checked) .go .t-start { display: inline; }
+
+/* étape « outils » : la loupe et le zoom, illustrés par des recadrages de l'image */
+.tools2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+.tool h3 { margin: 0 0 .45em; color: var(--ink); font-size: 1.05rem; }
+.tool p { margin: .6em 0 0; }
+.ill {
+  position: relative; width: 100%; overflow: hidden; border-radius: 10px; border: 2px solid var(--line);
+  background-image: var(--img); background-repeat: no-repeat; background-color: var(--sand);
+}
+.lens {
+  position: absolute; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%);
+  background-image: var(--img); background-repeat: no-repeat; background-color: var(--sand);
+  border: 3px solid var(--ink); box-shadow: 0 4px 14px rgba(0, 0, 0, .35);
+}
+.ill .cursor { position: absolute; width: 16px; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .4)); }
+.zpills { display: inline-flex; margin: 0 0 8px; border: 2px solid var(--ink); border-radius: 999px; overflow: hidden; font-size: .78rem; font-weight: 700; color: var(--ink); background: #fff; }
+.zpills span { padding: .2em .55em; }
+.zpills span + span { border-left: 1px solid var(--ink); }
+.zpills .on { background: var(--ink); color: #fff; }
+.zrow { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 6px; align-items: center; }
+.zarrow { font-weight: 700; color: var(--ink); font-size: 1.2rem; }
+.zframe { position: absolute; border: 2px dashed var(--rust); border-radius: 3px; }
+.ill .move { position: absolute; left: 50%; top: 50%; width: 34px; transform: translate(-50%, -50%); filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .45)); }
+/* nom du jeu traduit (français) : mention discrète */
+.ast { font-size: .8em; vertical-align: super; line-height: 0; margin-left: 1px; }
+.brand-note { font-size: .72rem; color: var(--ink-2); margin: 12px 0 0; }
 
 /* ---------- petits écrans ---------- */
 @media (max-width: 900px) {
@@ -344,7 +367,7 @@ a { color: var(--navy); }
   .zoom span { padding: .3em .45em; min-width: 2.3em; }
 }
 @media (max-width: 640px) {
-  .pb, .duo, .rtop, .rkeys { grid-template-columns: 1fr; }
+  .pb, .duo, .rtop, .rkeys, .tools2 { grid-template-columns: 1fr; }
   .duo .portrait { max-width: 200px; }
   .onb-card, .panel, .sheet { padding: 16px 14px; }
   .zoom legend, .pips { display: none; }

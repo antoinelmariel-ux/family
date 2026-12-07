@@ -48,6 +48,8 @@ const crypto = require('crypto');
   await f.click('.onb .nav label.primary.on-2');
   await f.click('.onb .nav label.primary.on-3');
   r.step4 = await visible('#etape-4');
+  await f.click('.onb .nav label.primary.on-4');
+  r.step5 = await visible('#etape-5') && !(await visible('#etape-4'));
   await f.click('.onb .go');
   r.intro_closed = !(await visible('.onb'));
   r.counter0 = await counter();

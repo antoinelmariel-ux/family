@@ -108,7 +108,7 @@ def test_parcours_navigateur(path, mode):
     out = subprocess.run(["node", os.path.join(ROOT, "tests", "jeu_navigateur.js"), path, mode],
                          check=True, capture_output=True, text=True, timeout=180).stdout
     r = json.loads(out.strip().splitlines()[-1])
-    assert r["intro_default"] and r["step2"] and r["step4"] and r["intro_closed"]
+    assert r["intro_default"] and r["step2"] and r["step4"] and r["step5"] and r["intro_closed"]
     assert r["rules_open"] and r["list_open"] and r["list_closed"]
     assert r["popups"] == 0, "un bouton a ouvert un nouvel onglet"
     assert r["panel_open"] and r["panel_closed"] and r["still_found"] and r["mark"] and r["reopen"]
