@@ -81,10 +81,10 @@
     "continue": "Keep exploring",
     "tools_title": "Exploring the scene",
     "tools_loupe_title": "The magnifier",
-    "tools_loupe_text": "With a mouse, the magnifier enlarges whatever you hover over. The “{loupe}” button in the toolbar turns it on or off.",
+    "tools_loupe_text": "To make exploring easier, a magnifier automatically enlarges the picture as you hover over it. You can turn it off from the menu at the top of the screen.",
     "tools_loupe_alt": "Illustration: a round magnifier enlarges three times the part of the picture under the mouse pointer.",
     "tools_zoom_title": "Zoom",
-    "tools_zoom_text": "The ×1 to ×4 buttons enlarge the illustration. Then scroll (mouse wheel, scroll bars or finger swipe) to move around it.",
+    "tools_zoom_text": "At the top of the screen, the ×1 to ×4 buttons let you enlarge the scene to explore it without the magnifier.",
     "tools_zoom_alt": "Illustration: with the ×3 button, the picture is enlarged three times; scroll to move around it."
   },
   "areas": {

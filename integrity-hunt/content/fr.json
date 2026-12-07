@@ -81,10 +81,10 @@
     "continue": "Continuer à explorer",
     "tools_title": "Pour explorer la scène",
     "tools_loupe_title": "La loupe",
-    "tools_loupe_text": "Avec une souris, la loupe grossit ce que vous survolez. Le bouton « {loupe} » de la barre d'outils l'active ou la désactive.",
+    "tools_loupe_text": "Pour faciliter l'exploration, une loupe grossit automatiquement l'image au survol. Vous pouvez la désactiver depuis le menu en haut de l'écran.",
     "tools_loupe_alt": "Illustration : une loupe ronde grossit trois fois la partie de l'image survolée par la souris.",
     "tools_zoom_title": "Le zoom",
-    "tools_zoom_text": "Les boutons ×1 à ×4 agrandissent l'illustration. Faites-la ensuite défiler (molette, barres de défilement ou glissement du doigt) pour vous y promener.",
+    "tools_zoom_text": "En haut de l'écran, les boutons ×1 à ×4 permettent d'agrandir la scène pour l'explorer sans la loupe.",
     "tools_zoom_alt": "Illustration : avec le bouton ×3, l'image est agrandie trois fois ; on la fait défiler pour s'y déplacer.",
     "brand_note": "* La chasse à l'intégrité"
   },

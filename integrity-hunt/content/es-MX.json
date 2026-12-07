@@ -15,9 +15,7 @@
     "illustration_alt": "Ilustración en corte de un campus farmacéutico: edificio de oficinas, centro de congresos, laboratorio, comedor de la empresa, producción, jardines, andén de carga y almacén, animados por cientos de personajes.",
     "all_found_banner": "¡Felicidades, encontraste las diez situaciones!",
     "end_title_all": "¡Felicidades, encontraste las diez situaciones!",
-    "end_badge_found": "Seguiste al compañero hasta que encontró su gafete.",
-    "tools_loupe_text": "Con el mouse, la lupa amplía lo que tengas debajo del puntero. El botón «{loupe}» de la barra de herramientas la activa o la desactiva.",
-    "tools_zoom_text": "Los botones ×1 a ×4 amplían la ilustración. Después, desplázate (rueda del mouse, barras de desplazamiento o deslizando el dedo) para recorrerla."
+    "end_badge_found": "Seguiste al compañero hasta que encontró su gafete."
   },
   "areas": {
     "01": "edificio de oficinas, ala oeste, pisos superiores",

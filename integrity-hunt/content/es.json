@@ -81,10 +81,10 @@
     "continue": "Seguir explorando",
     "tools_title": "Para explorar la escena",
     "tools_loupe_title": "La lupa",
-    "tools_loupe_text": "Con el ratón, la lupa amplía lo que tengas debajo del puntero. El botón «{loupe}» de la barra de herramientas la activa o la desactiva.",
+    "tools_loupe_text": "Para facilitar la exploración, una lupa amplía automáticamente la imagen al pasar por encima. Puedes desactivarla desde el menú de la parte superior de la pantalla.",
     "tools_loupe_alt": "Ilustración: una lupa redonda amplía tres veces la parte de la imagen que está bajo el puntero.",
     "tools_zoom_title": "El zoom",
-    "tools_zoom_text": "Los botones ×1 a ×4 amplían la ilustración. Después, desplázate (rueda del ratón, barras de desplazamiento o deslizando el dedo) para recorrerla.",
+    "tools_zoom_text": "En la parte superior de la pantalla, los botones ×1 a ×4 permiten ampliar la escena para explorarla sin la lupa.",
     "tools_zoom_alt": "Ilustración: con el botón ×3, la imagen se amplía tres veces; hay que desplazarse para recorrerla."
   },
   "areas": {
