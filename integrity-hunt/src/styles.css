@@ -333,7 +333,10 @@ a { color: var(--navy); }
 .go .t-start { display: none; }
 
 /* étape « outils » : la loupe et le zoom, illustrés par des recadrages de l'image */
-.tools2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+/* les deux colonnes partagent les mêmes rangées (titre, illustration, texte) : les textes commencent à la même hauteur */
+.tools2 { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto auto; gap: 0 20px; }
+.tool { display: grid; grid-row: span 3; grid-template-rows: subgrid; }
+.tool > :nth-child(2) { align-self: center; }   /* l'illustration la plus basse est centrée dans sa rangée */
 .tool h3 { margin: 0 0 .45em; color: var(--ink); font-size: 1.05rem; }
 .tool p { margin: .6em 0 0; }
 .ill {
@@ -368,6 +371,7 @@ a { color: var(--navy); }
 }
 @media (max-width: 640px) {
   .pb, .duo, .rtop, .rkeys, .tools2 { grid-template-columns: 1fr; }
+  .tool + .tool h3 { margin-top: 16px; }
   .duo .portrait { max-width: 200px; }
   .onb-card, .panel, .sheet { padding: 16px 14px; }
   .zoom legend, .pips { display: none; }
