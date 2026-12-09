@@ -38,6 +38,7 @@ LANGS = [
     ("es", "es", "es", None),
     ("es-mx", "es-MX", "es-MX", "es"),
     ("nl-be", "nl-BE", "nl-BE", None),
+    ("cs", "cs", "cs", None),
 ]
 KIND = {"risque": "risk", "leurre": "decoy", "humour": "fun", "ambiance": "fun", "recurrent": "badge"}
 RISKS = [f"s{i:02d}" for i in range(1, 11)]
@@ -403,6 +404,19 @@ def build_page(hl, c, zones, css, img):
 
 FONTS = [("roboto-latin-400-normal", 400, "normal"), ("roboto-latin-700-normal", 700, "normal"),
          ("roboto-latin-400-italic", 400, "italic")]
+# sous-ensemble « latin étendu » (tchèque…) : embarqué seulement dans les pages qui en ont besoin.
+# Ses @font-face sont écrites après celles du latin : à plage égale, la dernière déclarée l'emporte.
+FONTS_EXT = [(n.replace("latin", "latin-ext"), w, st) for n, w, st in FONTS]
+LATIN_EXT_RANGE = ("U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,"
+                   "U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF")
+LATIN_EXTRA = set(map(chr, (0x0131, 0x0152, 0x0153, 0x02BB, 0x02BC, 0x02C6, 0x02DA, 0x02DC, 0x20AC, 0x2122, 0x2191, 0x2193,
+                            0x2212, 0x2215, 0xFEFF, 0xFFFD)))
+
+
+def needs_latin_ext(c):
+    """Vrai si les textes contiennent un caractère absent du sous-ensemble latin de Roboto."""
+    text = json.dumps(c, ensure_ascii=False)
+    return any(ord(ch) > 0xFF and not 0x2000 <= ord(ch) <= 0x206F and ch not in LATIN_EXTRA for ch in text)
 
 
 def data_uri(path, mime="image/webp"):
@@ -410,10 +424,13 @@ def data_uri(path, mime="image/webp"):
         return f"data:{mime};base64," + base64.b64encode(fh.read()).decode("ascii")
 
 
-def font_faces(urls):
+def font_faces(urls, ext=False):
     """Roboto embarquée (licence SIL OFL 1.1) : jamais chargée depuis un service extérieur."""
+    faces = [(n, w, st, "") for n, w, st in FONTS]
+    if ext:
+        faces += [(n, w, st, f" unicode-range: {LATIN_EXT_RANGE};") for n, w, st in FONTS_EXT]
     return "".join(f'@font-face {{ font-family: Roboto; font-style: {st}; font-weight: {w}; font-display: swap; '
-                   f'src: url("{urls[name]}") format("woff2"); }}\n' for name, w, st in FONTS)
+                   f'src: url("{urls[name]}") format("woff2");{rng} }}\n' for name, w, st, rng in faces)
 
 
 def main():
@@ -433,10 +450,11 @@ def main():
     os.makedirs(DIST)
     # un fichier autonome par langue (images et polices incluses), sans choix de langue dans le jeu
     img = {k: data_uri(os.path.join(ROOT, "assets", f"{k}.webp")) for k in ("campus", "suspect", "chercheur")}
-    img["fonts"] = font_faces({n: data_uri(os.path.join(ROOT, "assets", "fonts", n + ".woff2"), "font/woff2") for n, _, _ in FONTS})
+    fonts = {n: data_uri(os.path.join(ROOT, "assets", "fonts", n + ".woff2"), "font/woff2") for n, _, _ in FONTS + FONTS_EXT}
     for d, hl, _ in langs_meta:
+        page_img = dict(img, fonts=font_faces(fonts, needs_latin_ext(contents[d])))
         with open(os.path.join(DIST, f"integrity-hunt-{d}.html"), "w", encoding="utf-8") as fh:
-            fh.write(build_page(hl, contents[d], zones, css, img))
+            fh.write(build_page(hl, contents[d], zones, css, page_img))
     size = os.path.getsize(os.path.join(DIST, "integrity-hunt-fr.html")) // 1024
     print(f"{len(langs_meta)} langues : {', '.join(f'integrity-hunt-{d}.html' for d, _, _ in langs_meta)} — {size} Ko par fichier")
 

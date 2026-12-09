@@ -27,7 +27,7 @@ DIST = os.path.join(ROOT, "dist")
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import build  # noqa: E402
 
-LANGS = {"fr": "fr", "en": "en", "de": "de", "es": "es", "es-mx": "es-MX", "nl-be": "nl-BE"}
+LANGS = {"fr": "fr", "en": "en", "de": "de", "es": "es", "es-mx": "es-MX", "nl-be": "nl-BE", "cs": "cs"}
 ZONES = json.load(open(os.path.join(ROOT, "art", "master.zones.json"), encoding="utf-8"))["zones"]
 
 
