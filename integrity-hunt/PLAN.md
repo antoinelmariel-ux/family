@@ -385,6 +385,7 @@ Ce journal sera tenu dans `docs/decisions.md`.
 | 2026-12-06 | Deuxième relecture des textes des situations (document Word annoté) : « Pourquoi » et « Le bon réflexe » précisés pour la plupart des situations ; noms de services sans « service » ni « direction » (Achats, Ressources Humaines, Comptabilité, Opérations Internationales) ; reportée dans les 6 langues | Relecture Compliance |
 | 2026-12-06 | Situation 04 : commentaires de relecture appliqués (« sans aucun lien avec le programme » retiré de la scène ; « Pourquoi » : cadeaux interdits par principe, seuls certains avantages strictement encadrés permis) | Relecture Compliance, validée par le porteur |
 | 2026-12-07 | Accueil en 5 étapes : nouvelle étape « Pour explorer la scène » (loupe et zoom, illustrés par des recadrages du laboratoire, sans zone cliquable), reprise dans la fenêtre « Règles » ; nom du jeu suivi d'un astérisque en français, renvoyant à « La chasse à l'intégrité » (traduction proposée, obligation légale) ; texte « Pourquoi » de la situation 06 revu | Demande du porteur |
+| 2026-12-09 | Version tchèque (`content/cs.json`, `dist/integrity-hunt-cs.html`), traduite à partir des textes français en vigueur, à faire relire par un locuteur natif ; police Roboto « latin étendu » embarquée seulement dans les pages qui en ont besoin, les six autres fichiers restent inchangés | Demande du porteur |
 
 ---
 

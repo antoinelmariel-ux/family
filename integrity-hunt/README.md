@@ -1,12 +1,12 @@
 # The Integrity Hunt — « Où se cache le risque ? »
 
-Jeu d'observation anticorruption du LFB : une grande illustration d'un campus pharmaceutique où se cachent dix situations à risque. Page HTML/CSS autonome, **sans JavaScript**, en six langues : français, anglais, allemand, espagnol, espagnol du Mexique, néerlandais de Belgique.
+Jeu d'observation anticorruption du LFB : une grande illustration d'un campus pharmaceutique où se cachent dix situations à risque. Page HTML/CSS autonome, **sans JavaScript**, en sept langues : français, anglais, allemand, espagnol, espagnol du Mexique, néerlandais de Belgique, tchèque.
 
 Ce dossier est indépendant du reste du dépôt.
 
 ## Ouvrir le jeu
 
-- `dist/integrity-hunt-<langue>.html` : un fichier par langue (`integrity-hunt-fr.html`, `integrity-hunt-en.html`, `-de`, `-es`, `-es-mx`, `-nl-be`). Chaque fichier est autonome (images et polices incluses, environ 2,2 Mo) et ne propose aucun choix de langue : on diffuse à chaque public le fichier de sa langue.
+- `dist/integrity-hunt-<langue>.html` : un fichier par langue (`integrity-hunt-fr.html`, `integrity-hunt-en.html`, `-de`, `-es`, `-es-mx`, `-nl-be`, `-cs`). Chaque fichier est autonome (images et polices incluses, environ 2,3 Mo) et ne propose aucun choix de langue : on diffuse à chaque public le fichier de sa langue.
 
 Aucune connexion extérieure, aucun cookie, aucune donnée collectée. La progression n'est pas conservée d'une visite à l'autre.
 
@@ -33,7 +33,7 @@ Aucune connexion extérieure, aucun cookie, aucune donnée collectée. La progre
 | [`docs/MAINTENANCE.md`](docs/MAINTENANCE.md) | Modifier un texte, une zone ou une langue, puis régénérer |
 | `content/<langue>.json` | Tous les textes, une langue par fichier (`es-MX.json` ne contient que les écarts avec `es.json`) |
 | `src/styles.css` | Feuille de style du jeu (couleurs corporate LFB 2026 en tête de fichier) |
-| `assets/fonts/` | Police Roboto embarquée (licence SIL OFL 1.1, `OFL-Roboto.txt`) ; Arial à défaut |
+| `assets/fonts/` | Police Roboto embarquée (licence SIL OFL 1.1, `OFL-Roboto.txt`), sous-ensembles latin et latin étendu (tchèque) ; Arial à défaut |
 | `tools/build.py` | Génère `dist/` (Python standard, sans dépendance) |
 | `tools/make_assets.py` | Prépare les images (`assets/`) à partir de l'illustration |
 | `art/` | Illustration en blocs SVG et zones cliquables (voir [`art/README.md`](art/README.md)) |

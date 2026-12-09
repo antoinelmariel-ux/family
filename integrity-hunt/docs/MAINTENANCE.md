@@ -35,7 +35,7 @@ Les marqueurs entre accolades (`{n}`, `{area}`) doivent rester tels quels : ils 
 ## Faire relire les textes des situations
 
 ```
-python3 tools/export_textes.py fr      # ou en, de, es, es-MX, nl-BE
+python3 tools/export_textes.py fr      # ou en, de, es, es-MX, nl-BE, cs
 ```
 
 Produit `docs/relecture/situations-<langue>.md` et `.docx` : pour chaque situation, la scène, pourquoi c'est un risque, le bon réflexe et l'indice de la liste. Les corrections se reportent ensuite dans `content/<langue>.json` (le fichier Word n'est pas relu par le jeu), puis on relance `build.py`.
@@ -67,6 +67,8 @@ Une nouvelle zone doit avoir un texte dans chaque langue (section `decoys`, `fun
 1. Copier `content/en.json` en `content/<code>.json`, traduire, et mettre à jour `lang` et `name`.
 2. Ajouter la langue à la liste `LANGS` en tête de `tools/build.py` (suffixe du fichier produit, code `lang` HTML, nom du fichier de textes).
 3. Ajouter la langue à `LANGS` dans `tests/test_jeu.py`.
+
+**Polices et alphabets** : Roboto est embarquée en deux sous-ensembles (`assets/fonts/`, fichiers de `@fontsource/roboto` 5.3.1). Le sous-ensemble latin couvre le français, l'anglais, l'allemand, l'espagnol et le néerlandais. Le sous-ensemble « latin étendu » (č, ř, ě, ů…) n'est ajouté qu'aux pages dont les textes en ont besoin (`needs_latin_ext()` dans `build.py`), aujourd'hui le tchèque : il alourdit le fichier d'environ 60 Ko. Une langue dans un autre alphabet (grec, cyrillique…) demanderait d'ajouter le sous-ensemble correspondant de la même façon.
 
 ## Comment fonctionne la page (sans JavaScript)
 

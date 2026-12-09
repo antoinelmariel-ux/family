@@ -1,0 +1,298 @@
+{
+  "lang": "cs",
+  "name": "Čeština",
+  "ui": {
+    "page_title": "Kde se skrývá riziko korupce? — The Integrity Hunt",
+    "brand": "The Integrity Hunt",
+    "title": "Kde se skrývá riziko korupce?",
+    "hook": "Všechno vypadá normálně. Ale opravdu jste se dívali pozorně?",
+    "subtitle": "Prozkoumejte obyčejný den ve farmaceutické laboratoři. Skrývá se v něm deset rizikových situací. Je na vás, abyste je našli.",
+    "signature": "Korupce nemusí vždy vypadat jako korupce.",
+    "next": "Další",
+    "previous": "Zpět",
+    "start": "Začít s průzkumem",
+    "skip_intro": "Přeskočit úvod",
+    "step": "Krok {n} z 5",
+    "rules_title": "Pravidla hry",
+    "rules": [
+      "Pomocí myši přejíždějte po obrázku a hledejte scény, které vám připadají podezřelé.",
+      "Jakmile nějakou najdete, klikněte! Celkem jich je k nalezení 10.",
+      "Pozor na falešné stopy: některé scény vypadají jako rizikové situace, ale jsou naprosto v pořádku.",
+      "Abychom vám pomohli, na další obrazovce vám představíme podezřelého, který stojí za všemi nekalostmi."
+    ],
+    "rules_last_sheet": "Abychom vám pomohli, níže vám představíme podezřelého, který stojí za všemi nekalostmi.",
+    "suspect_title": "Podezřelý",
+    "suspect_lead": "Je všude, ale nikdy ve stejném převleku.",
+    "suspect_text": "V každé z deseti situací je osoba, která výhodu nabízí nebo o ni žádá, stejná postava v převleku. Poznáte ji podle těchto znaků:",
+    "suspect_traits": [
+      "dlouhý špičatý nos;",
+      "knír s nakroucenými konci;",
+      "uhlazené černé vlasy se stříbrným pramenem;",
+      "zlatý odznak ve tvaru liščí hlavy."
+    ],
+    "suspect_alt": "Portrét podezřelého: vysoký hubený muž v šedém obleku se čtyřmi očíslovanými značkami u jeho poznávacích znaků.",
+    "bonus_title": "Bonusová výzva",
+    "bonus_text": "Roztržitý kolega ztratil svůj průkaz. Baret, oranžová šála, zrzavé vlasy: sledujte ho při jeho šesti pátráních, dokud průkaz konečně nenajde. Všímejte si také mnoha vtipných detailů ukrytých v obrázku.",
+    "bonus_alt": "Kolega, který hledá svůj průkaz: baret, oranžová šála, zrzavé vlasy, ustaraný výraz.",
+    "tools": "Panel nástrojů",
+    "found_label": "Nalezené situace",
+    "found_short": "{n} / 10",
+    "decoys_label": "Falešné stopy",
+    "fun_label": "Vtipné detaily",
+    "bonus_tally_badge": "Výskyty kolegy s průkazem",
+    "zoom": "Zvětšení",
+    "loupe": "Lupa",
+    "list": "Seznam situací",
+    "rules_button": "Pravidla",
+    "restart": "Začít znovu",
+    "close": "Zpět na ilustraci",
+    "scene_aria": "Scéna {n}: {area}",
+    "illustration_alt": "Ilustrace farmaceutického areálu v řezu: administrativní budova, konferenční centrum, laboratoř, závodní jídelna, výrobní provoz, zahrady, nakládací rampa a sklad, oživené stovkami postav.",
+    "risk_kicker": "Riziková situace",
+    "risk_scene": "Scéna",
+    "risk_why": "Proč je to riziko",
+    "risk_reflex": "Správná reakce",
+    "extract_alt": "Zvětšený výřez scény",
+    "decoy_kicker": "Falešná stopa",
+    "decoy_lead": "Tady je všechno v pořádku.",
+    "decoy_context": "Rozhodující jsou kontext, záměr a okolnosti.",
+    "fun_kicker": "Vtipný detail",
+    "fun_lead": "Žádné riziko, jen něco pro pobavení.",
+    "badge_kicker": "Bonusová výzva",
+    "badge_count": "Výskyt {n} z 6",
+    "list_title": "Deset situací",
+    "list_intro": "Zde se zobrazují situace, které jste našli. U ostatních vám může pomoci nápověda.",
+    "not_found": "Zatím nenalezeno",
+    "hint": "Nápověda",
+    "review": "Znovu si přečíst vysvětlení",
+    "situation_n": "Situace {n}",
+    "solutions": "Zobrazit řešení v ilustraci",
+    "solutions_note": "Deset situací bude v obrázku zakroužkováno.",
+    "see_results": "Zobrazit shrnutí",
+    "all_found_banner": "Výborně, našli jste všech deset situací!",
+    "end_title_all": "Výborně, našli jste všech deset situací!",
+    "end_title_some": "Vaše shrnutí",
+    "end_score": "Nalezené situace: {n} z 10.",
+    "end_message": "Všech deset těchto situací pravděpodobně nikdy nezažijete v jediném dni. Jedna z nich vás ale potkat může. Poznali byste ji?",
+    "end_next": "Rozpoznat situaci je teprve první krok. Máte-li pochybnosti, nezůstávejte na to sami: požádejte o radu nebo situaci v dobré víře nahlaste.",
+    "end_lessons": "Co si zapamatovat",
+    "end_bonus": "Váš průzkum",
+    "end_badge_found": "Sledovali jste kolegu, dokud nenašel svůj průkaz.",
+    "continue": "Pokračovat v průzkumu",
+    "tools_title": "Jak prozkoumat scénu",
+    "tools_loupe_title": "Lupa",
+    "tools_loupe_text": "Pro snazší průzkum lupa automaticky zvětšuje obrázek, když po něm přejíždíte myší. Vypnout ji můžete v nabídce v horní části obrazovky.",
+    "tools_loupe_alt": "Ilustrace: kulatá lupa třikrát zvětšuje část obrázku pod ukazatelem myši.",
+    "tools_zoom_title": "Zvětšení",
+    "tools_zoom_text": "Tlačítka ×1 až ×4 v horní části obrazovky umožňují scénu zvětšit a prozkoumat ji bez lupy.",
+    "tools_zoom_alt": "Ilustrace: tlačítkem ×3 se obrázek třikrát zvětší; posouváním se v něm pohybujete."
+  },
+  "areas": {
+    "01": "administrativní budova, západní křídlo, horní patra",
+    "02": "administrativní budova, východní křídlo, horní patra",
+    "03": "konferenční centrum",
+    "04": "výzkumná laboratoř",
+    "05": "administrativní budova, západní křídlo, dolní patra",
+    "06": "administrativní budova, východní křídlo, vstupní hala",
+    "07": "závodní jídelna",
+    "08": "výrobní provoz",
+    "09": "cesty a kryté stání pro kola",
+    "10": "zahrady",
+    "11": "nakládací rampa",
+    "12": "sklad"
+  },
+  "risks": {
+    "s01": {
+      "title": "Dárek od dodavatele",
+      "scene": "V Nákupu porovnává nákupčí tři konkurenční nabídky. Dodavatel s návštěvnickým průkazem mu nenápadně podává dárkový balíček, který drží nízko.",
+      "why": "Dárek nabídnutý během výběrového řízení může ohrozit nezávislost rozhodnutí, nebo vyvolat dojem, že je ohrožena.",
+      "reflex": "Nerozhodujte o jeho přijetí sami: seznamte se s pravidly pro dary a pozvání, a máte-li pochybnosti, požádejte o radu.",
+      "hint": "U Nákupu, v horních patrech administrativní budovy."
+    },
+    "s02": {
+      "title": "Nábor z protekce",
+      "scene": "V HR podává obchodní partner manažerovi životopis mladého muže, který je mu velmi podobný, a přitom mává smlouvou o probíhající spolupráci.",
+      "why": "Rozhodnutí o přijetí zaměstnance nikdy nesmí podmiňovat získání nebo udržení obchodní výhody: jde o korupční jednání, které může vést k tomu, že si společnost zvolí partnera, jenž méně odpovídá jejím potřebám.",
+      "reflex": "Posuzujte každou žádost o zaměstnání podle obvyklého náborového postupu, bez vazby na obchodní vztah, a nahlaste jakýkoli nátlak.",
+      "hint": "V HR."
+    },
+    "s03": {
+      "title": "Urychlovací platba",
+      "scene": "Na nakládací rampě uvízl balík označený celním razítkem. Speditér natahuje ruku s připraveným razítkem; zaměstnanec vytahuje z obálky napůl svazek bankovek.",
+      "why": "Zaplacení peněžní částky za urychlení úředního úkonu je zakázaná urychlovací platba (neoprávněná výhoda).",
+      "reflex": "Neplaťte nic nad rámec oficiálních a odůvodněných poplatků. Pokud vás o to někdo požádá, odmítněte a nahlaste to.",
+      "hint": "Na nakládací rampě, u zadrženého balíku."
+    },
+    "s04": {
+      "title": "Nevhodné pozvání",
+      "scene": "U stánku na vědeckém kongresu zastrčí obchodní zástupce zdravotnickému odborníkovi dvě vstupenky, na fotbalový zápas a do opery.",
+      "why": "Dary zdravotnickým odborníkům jsou v zásadě zakázány. Povoleny jsou jen některé přísně regulované výhody, a ty nikdy nesmějí sledovat ovlivnění jejich rozhodnutí.",
+      "reflex": "Nabízejte zdravotnickému odborníkovi jen to, co pravidla dovolují, v souvislosti s vědeckým programem. Máte-li pochybnosti, požádejte o radu.",
+      "hint": "Na vědeckém kongresu, u stánků."
+    },
+    "s05": {
+      "title": "Střet zájmů",
+      "scene": "V zasedací místnosti představuje dodavatel svou nabídku lidem, kteří mají na starosti výběrové řízení. Jedna z nich na něj mrkne; před ní leží fotka z dovolené, na které pózují spolu.",
+      "why": "Střet zájmů nemusí být nutně korupčním jednáním, musí však být rozpoznán, ohlášen a řešen v souladu s interními pravidly, protože by mohl ohrozit nestrannost přijatých rozhodnutí.",
+      "reflex": "Ohlaste svůj zájem ještě před výběrem a z rozhodování se vyřaďte.",
+      "hint": "V zasedací místnosti administrativní budovy."
+    },
+    "s06": {
+      "title": "Fiktivní služba",
+      "scene": "V Účetnictví se zaměstnankyně chystá orazítkovat vysokou fakturu. Konzultant předkládá zprávu s prázdnými stránkami a jeho krabice s výstupy je prázdná.",
+      "why": "Zaplacená, ale neprovedená služba, nebo služba bez skutečného přínosu pro společnost, může být zejména fiktivní službou, jejímž cílem je zakrýt poskytnutí neoprávněné výhody výměnou za protislužbu nebo příznivé rozhodnutí.",
+      "reflex": "Než schválíte platbu, ověřte, že služba byla skutečně poskytnuta a je doložena.",
+      "hint": "V Účetnictví."
+    },
+    "s07": {
+      "title": "Dar s postranním úmyslem",
+      "scene": "Ve vstupní hale pro partnery drží zaměstnanec obří šek na podporu; předseda spolku mu přitom ukazuje své vystoupení, ve kterém se právě zastal laboratoře.",
+      "why": "Poskytnutí daru za účelem získání příznivého rozhodnutí nebo neoprávněné protislužby je trestné korupční jednání.",
+      "reflex": "Dar nikdy nezakládá žádnou obchodní protislužbu. Poskytuje se na žádost třetí strany a schvaluje a vyplácí se podle zvláštního postupu za účasti oddělení Medical nebo Public Affairs, bez zapojení obchodního oddělení. Máte-li pochybnosti, požádejte o radu.",
+      "hint": "Ve vstupní hale pro partnery."
+    },
+    "s08": {
+      "title": "Pochybný zprostředkovatel",
+      "scene": "V Mezinárodních operacích ukazuje zprostředkovatel na tabletu fotku, na které si podává ruku s úředníkem. Na stole leží dokument s obřím „%“.",
+      "why": "Využití zprostředkovatele je z hlediska korupce obzvlášť riziková situace, protože by mohl jednat nepoctivě a zaplatit úplatek jménem společnosti, někdy i bez jejího vědomí. Varovné signály je třeba vyhodnotit před zahájením jakékoli spolupráce.",
+      "reflex": "Chlubení se velmi blízkými vztahy s veřejnými činiteli, neobvyklá provize: to jsou příklady varovných signálů. V každém případě nechte zprostředkovatele prověřit před zahájením jakékoli spolupráce.",
+      "hint": "V Mezinárodních operacích."
+    },
+    "s09": {
+      "title": "Obcházení kontrol",
+      "scene": "V kancelářích leží tři stejné požadavky na nákup po 19 000 €, těsně pod limitem 20 000 € vyvěšeným na zdi. Prodejce stříhá objednávku nůžkami.",
+      "why": "Vnitřní kontroly pomáhají předcházet korupčním rizikům a odhalovat je. Dělení objednávek vede k obcházení schvalovacího procesu a je varovným signálem.",
+      "reflex": "Nikdy nepřistupujte na rozdělení výdaje kvůli rychlejšímu schválení a obejití schvalovacího procesu: předložte celou částku oprávněnému schvalovateli.",
+      "hint": "V kancelářích v přízemí administrativní budovy."
+    },
+    "s10": {
+      "title": "Mlčení",
+      "scene": "Na cestách areálu, za živým plotem, předává muž v plášti do deště obálku zaměstnanci. Svědkyně všechno viděla; její kolega jí naznačuje, ať mlčí.",
+      "why": "Pokud znepokojivou situaci nenahlásíte, může korupční jednání zůstat nepovšimnuto a opakovat se. Situaci je třeba nahlásit v dobré víře, bez čekání na další informace a bez snahy ji sám vyšetřovat.",
+      "reflex": "Nenechávejte si znepokojivou situaci pro sebe: požádejte o radu nebo použijte systém pro oznamování.",
+      "hint": "Na cestách, venku."
+    }
+  },
+  "decoys": {
+    "l-anniversaire": [
+      "Narozeniny mezi kolegy",
+      "Narozeninový dárek mezi kolegy, předaný otevřeně a bez jakékoli souvislosti s obchodním rozhodnutím."
+    ],
+    "l-echantillon": [
+      "Technický vzorek",
+      "Dodavatel předává k vyhodnocení technický vzorek s dodacím listem. To je běžná praxe."
+    ],
+    "l-felicitations": [
+      "Gratulace",
+      "Vedoucí gratuluje zaměstnanci k odvedené práci. Nejde o žádnou výhodu."
+    ],
+    "l-controle": [
+      "Kontrola dokumentů",
+      "Dokumenty pečlivě prověřené, odškrtnuté a schválené: tak funguje vnitřní kontrola."
+    ],
+    "l-maintenance": [
+      "Skutečná služba",
+      "Dodavatel skutečně provádí sjednanou službu, zde údržbu osvětlení. Práce je odvedena, faktura je oprávněná."
+    ],
+    "l-visio": [
+      "Videohovor",
+      "Pracovní videohovor se zahraničním partnerem v běžném prostředí."
+    ],
+    "l-candidats": [
+      "Uchazeči čekají",
+      "Uchazeči čekají na pohovor. Výběrové řízení probíhá obvyklým způsobem."
+    ],
+    "l-accueil": [
+      "Nový kolega",
+      "Nový zaměstnanec dostává uvítací balíček. Nic neobvyklého."
+    ],
+    "l-conference": [
+      "Přednáška",
+      "Zdravotnický odborník představuje publiku svou práci: právě to je smyslem vědeckého kongresu."
+    ],
+    "l-documentation": [
+      "Odborná dokumentace",
+      "Zástupce předává zdravotnickému odborníkovi odbornou dokumentaci: informace související s programem kongresu."
+    ],
+    "l-audit": [
+      "Audit kvality",
+      "Auditor kvality kontroluje a schvaluje laboratorní deníky."
+    ],
+    "l-photos": [
+      "Fotky z dovolené",
+      "Kolegové si o přestávce ukazují fotky z dovolené. Nejde o žádné rozhodnutí."
+    ],
+    "l-copies": [
+      "Tři kopie",
+      "Tři kopie stejného dokumentu připravené na poradu. Nemá to nic společného s dělením výdaje."
+    ],
+    "l-selection": [
+      "Výběr dodavatele",
+      "Porada k výběru dodavatele probíhá standardně, bez zjevné osobní vazby na uchazeče."
+    ],
+    "l-trophee": [
+      "Trofej",
+      "Vedoucí předává zaměstnankyni trofej jako ocenění, před jejími kolegy."
+    ],
+    "l-dejeuner": [
+      "Pracovní oběd",
+      "Skromný pracovní oběd: obložené chleby, voda a pracovní podklady."
+    ],
+    "l-technicien": [
+      "Externí technik",
+      "Externí technik skutečně pracuje na balicí lince spolu s operátorem."
+    ],
+    "l-kiosque": [
+      "Přestávka na kávu",
+      "Kolegové si povídají u kávy. Běžný rozhovor."
+    ],
+    "l-depart": [
+      "Rozlučka",
+      "Společný dárek pro kolegyni, která odchází do důchodu: přátelské gesto mezi kolegy."
+    ],
+    "l-garde": [
+      "Kontrola na vrátnici",
+      "Řidič si nechává zkontrolovat a orazítkovat přepravní doklady: běžný postup."
+    ],
+    "l-livraison": [
+      "Doručení zásilky",
+      "Kurýr předává balík proti podpisu: běžný postup při příjmu zboží."
+    ]
+  },
+  "fun": {
+    "h-vent": "List papíru odnášený větrem.",
+    "h-cafes": "Příliš mnoho kávy na jednoho člověka.",
+    "h-imprimante": "Zase zaseknutý papír v tiskárně.",
+    "h-pile": "Hromada složek, která se každou chvíli zřítí.",
+    "h-chat": "Kočka spí na skříni.",
+    "h-sieste": "Krátký šlofík v křesle.",
+    "h-ruches": "Včelař se svými úly na střeše.",
+    "h-voyageur": "Cestovatel s pořádným jet lagem.",
+    "h-avion": "Kanceláří prolétá papírová vlaštovka.",
+    "h-arrosage": "Rostlina, která dostala až příliš vody.",
+    "h-retardataire": "Opozdilec se po špičkách plíží do posluchárny.",
+    "h-lunettes": "Výzkumník hledá brýle… které má na hlavě.",
+    "h-serre": "Rostlina ve skleníku, která přerostla všechny meze.",
+    "h-micro-ondes": "Fronta na mikrovlnku.",
+    "h-chambre-froide": "Výzkumník vychází z chladírny celý ojíněný.",
+    "h-visio": "Kočka se uprostřed videohovoru usadí před kamerou.",
+    "h-plante": "Zalévá rostlinu… namalovanou na plakátu.",
+    "h-colis": "Kurýr mizí za hromadou balíků.",
+    "h-postit": "Obrazovka celá polepená lepicími papírky.",
+    "h-desserts": "Pět dezertů na jednom tácu.",
+    "h-pigeon": "Holub krade hranolek.",
+    "h-pizza": "Krabice od pizzy mezi krabičkami léků.",
+    "h-velo": "Zbylo jen jedno kolo, stále zamčené ke stojanu.",
+    "h-jardinier": "Zahradník stříhá živý plot do tvaru molekuly.",
+    "h-fleches": "Krabice, jejíž šipky „touto stranou nahoru“ míří dolů.",
+    "h-palette": "Malinký balíček na obrovské paletě."
+  },
+  "badge": {
+    "r-recurrent-1": "Hledá svůj průkaz pod květinou.",
+    "r-recurrent-2": "Prohrabává koš na papír.",
+    "r-recurrent-3": "Hledá ten svůj mezi průkazy na recepci kongresu.",
+    "r-recurrent-4": "Prohledává kapsy laboratorních plášťů.",
+    "r-recurrent-5": "Hledá pod stolem v jídelně.",
+    "r-recurrent-6": "Konečně! Jeho průkaz měla v zobáku kachna v kašně."
+  }
+}
